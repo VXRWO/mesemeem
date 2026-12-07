@@ -1,16 +1,29 @@
 :root {
-  --navy: #1b2a38;    /* текст, заголовки */
-  --brown: #4a352b;   /* полосы логотипа, мелкий текст, hover */
-  --orange: #c4582c;  /* главный акцент: кнопки, фокус */
-  --coal: #2a2a2a;    /* блок логотипа */
-  --slate: #5e7384;   /* вторичные элементы */
-  --gold: #b08d3d;    /* линии, активный пункт меню */
-  --steel: #c0c8d0;   /* второстепенные кнопки, разделители */
-  --sand: #d9c9a3;    /* шапка и подвал */
-  --mist: #e8ecef;    /* фон карточек и блоков */
+  --navy: #1b2a38;
+  /* текст, заголовки */
+  --brown: #4a352b;
+  /* полосы логотипа, мелкий текст, hover */
+  --orange: #c4582c;
+  /* главный акцент: кнопки, фокус */
+  --coal: #2a2a2a;
+  /* блок логотипа */
+  --slate: #5e7384;
+  /* вторичные элементы */
+  --gold: #b08d3d;
+  /* линии, активный пункт меню */
+  --steel: #c0c8d0;
+  /* второстепенные кнопки, разделители */
+  --sand: #d9c9a3;
+  /* шапка и подвал */
+  --mist: #e8ecef;
+  /* фон карточек и блоков */
   --paper: #fff;
+
+  /* границы */
+  --frame: #dee2e6;
+
   --r: 44px;
-  
+
   --font: "Golos Text", system-ui, sans-serif;
   --font-accent: "Noto Sans JP", "Golos Text", system-ui, sans-serif;
 }
@@ -31,6 +44,14 @@ body {
   background: var(--paper);
   line-height: 1.55;
   font-size: 17px;
+}
+
+h1 {
+  text-align: center;
+  font: 500 clamp(28px, 3.2vw, 36px) var(--font-accent);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  margin: 35px 0 25px;
 }
 
 a {
@@ -463,6 +484,7 @@ footer .brand {
 
 /* -- Мобильная версия -- */
 @media (max-width: 860px) {
+
   .top,
   footer {
     grid-template-columns: 1fr;
@@ -507,4 +529,134 @@ footer .brand {
     transition: none !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* СТРАНИЦА pushkin_card.html */
+.pushkin_menu {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 50px;
+  align-items: start;
+  padding: 0 32px;
+}
+
+/* САЙДБАР */
+
+.sidebar {
+  grid-column: 1;
+  justify-self: end;
+  width: 100%;
+  max-width: 280px;
+  position: sticky;
+  top: 30px;
+  background-color: var(--paper);
+  border: 1px solid var(--frame);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.sidebar h3 {
+  margin: 0;
+  padding: 14px 16px;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--navy);
+  border-bottom: 1px solid var(--frame);
+}
+
+.sidebar ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.sidebar a {
+  display: block;
+  padding: 11px 16px;
+  color: var(--navy);
+  text-decoration: none;
+  font-size: 14px;
+  line-height: 1.35;
+  transition: background-color 0.2s;
+}
+
+.sidebar a:hover {
+  color: var(--gold);
+}
+
+.sidebar a.active {
+  background-color: var(--sand);
+  border-color: var(--frame);
+  color: var(--navy);
+  font-weight: 500;
+}
+
+.sidebar li {
+  border-bottom: 1px solid var(--frame);
+}
+
+.sidebar li:last-child {
+  border-bottom: none;
+}
+
+.sidebar li:nth-child(odd) {
+  background-color: var(--frame);
+}
+
+/* КАРТОЧКИ МУЗЕЕВ */
+.museum-cards-grid {
+  grid-column: 2;
+  display: grid;
+  grid-template-columns: repeat(2, 400px);
+  gap: 24px;
+}
+
+/* Рамка и размеры самой карточки */
+.museum-card {
+  width: 400px;
+  border: 1px solid var(--frame);
+  border-radius: 8px;
+  overflow: hidden;
+  background-color: var(--paper);
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+/* Картинка в шапке карточки */
+.museum-card-img-top {
+  width: 100%;
+  height: 210px;
+  object-fit: cover;
+  display: block;
+  background-color: var(--paper);
+}
+
+/* Внутренние отступы для текста */
+.museum-card-body {
+  padding: 20px;
+}
+
+/* Заголовок */
+.museum-card-title {
+  margin-top: 0;
+  margin-bottom: 12px;
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--navy);
+}
+
+/* Кнопка */
+.btn-solid.theme-primary {
+  display: inline-block;
+  padding: 10px 14px;
+  background-color: var(--orange);
+  color: var(--paper);
+  text-decoration: none;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 500;
+  transition: background-color 0.2s;
+}
+
+.btn-solid.theme-primary:hover {
+  background-color: var(--brown);
 }

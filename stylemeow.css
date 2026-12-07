@@ -628,6 +628,11 @@ footer .brand {
   object-fit: cover;
   display: block;
   background-color: var(--paper);
+  transition: transform 0.3s ease;
+}
+
+.museum-card-img-top:hover {
+  transform: scale(1.1);
 }
 
 /* Внутренние отступы для текста */

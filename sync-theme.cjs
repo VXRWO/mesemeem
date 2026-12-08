@@ -1,0 +1,12 @@
+const fs = require('fs');
+const path = require('path');
+const root = path.resolve('meow.average');
+const main = path.join(root, 'glavnaya', 'stylemeow.css');
+const marker = '/* Seven primary sections';
+const previous = fs.readFileSync(main, 'utf8');
+if (!previous.includes(marker)) throw new Error('Navigation section not found');
+const theme = previous.slice(0, previous.indexOf(marker)) + fs.readFileSync(path.join(root, 'navigation.css'), 'utf8');
+const walk = dir => fs.readdirSync(dir, {withFileTypes: true}).flatMap(entry => entry.isDirectory() ? walk(path.join(dir, entry.name)) : [path.join(dir, entry.name)]);
+const styles = walk(root).filter(file => ['style.css', 'stylemeow.css'].includes(path.basename(file)));
+for (const file of styles) fs.writeFileSync(file, theme);
+console.log(`Synchronized ${styles.length} theme files.`);

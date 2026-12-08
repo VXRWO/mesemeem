@@ -1,0 +1,335 @@
+/* СТРАНИЦА pushkinskaya-carta.html */
+.pushkin_menu {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 50px;
+  align-items: start;
+  padding: 0 32px;
+}
+
+/* САЙДБАР */
+
+.sidebar {
+  grid-column: 1;
+  justify-self: end;
+  width: 100%;
+  max-width: 280px;
+  position: sticky;
+  top: 30px;
+  background-color: var(--paper);
+  border: 1px solid var(--frame);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.sidebar h3 {
+  margin: 0;
+  padding: 14px 16px;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--navy);
+  border-bottom: 1px solid var(--frame);
+}
+
+.sidebar ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.sidebar a {
+  display: block;
+  padding: 11px 16px;
+  color: var(--navy);
+  text-decoration: none;
+  font-size: 14px;
+  line-height: 1.35;
+  transition: background-color 0.2s;
+}
+
+.sidebar a:hover {
+  color: var(--gold);
+}
+
+.sidebar a.active {
+  background-color: var(--sand);
+  border-color: var(--frame);
+  color: var(--navy);
+  font-weight: 500;
+}
+
+.sidebar li {
+  border-bottom: 1px solid var(--frame);
+}
+
+.sidebar li:last-child {
+  border-bottom: none;
+}
+
+.sidebar li:nth-child(odd) {
+  background-color: var(--frame);
+}
+
+/* КАРТОЧКИ МУЗЕЕВ */
+.museum-cards-grid {
+  grid-column: 2;
+  display: grid;
+  grid-template-columns: repeat(2, 400px);
+  gap: 24px;
+}
+
+/* Рамка и размеры самой карточки */
+.museum-card {
+  width: 400px;
+  border: 1px solid var(--frame);
+  border-radius: 8px;
+  overflow: hidden;
+  background-color: var(--paper);
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+/* Картинка в шапке карточки */
+.museum-card-img-top {
+  width: 100%;
+  height: 210px;
+  object-fit: cover;
+  display: block;
+  background-color: var(--paper);
+  transition: transform 0.3s ease;
+}
+
+.museum-card-img-top:hover {
+  transform: scale(1.1);
+}
+
+/* Внутренние отступы для текста */
+.museum-card-body {
+  padding: 20px;
+}
+
+/* Заголовок */
+.museum-card-title {
+  margin-top: 0;
+  margin-bottom: 12px;
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--navy);
+}
+
+/* Кнопка */
+.btn-solid.theme-primary {
+  display: inline-block;
+  padding: 10px 14px;
+  background-color: var(--orange);
+  color: var(--paper);
+  text-decoration: none;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 500;
+  transition: background-color 0.2s;
+}
+
+.btn-solid.theme-primary:hover {
+  background-color: var(--brown);
+}
+
+/* СТРАНИЦА about.html */
+.museum-tabs-box {
+  font-family: 'Golos Text', sans-serif;
+  width: 100%;
+  max-width: 1000px;
+  box-sizing: border-box;
+}
+
+/* Сетка кнопок сверху */
+.museum-tabs-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  width: 100%;
+  margin-bottom: 20px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #e0e0e0;
+  box-sizing: border-box;
+}
+
+/* Кнопка вкладки */
+.museum-tab-btn {
+  background-color: #f2f2f2;
+  color: #333;
+  border: none;
+  border-radius: 6px;
+  padding: 11px 18px;
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.museum-tab-btn:hover {
+  background-color: #e2e2e2;
+}
+
+.museum-tab-btn.active {
+  background-color: #b8602c;
+  color: #ffffff;
+}
+
+/* Единая ширина и минимальная высота для всех вкладок */
+.museum-tab-panel {
+  display: none;
+  width: 100%;
+  min-height: 400px;
+  background: #ffffff;
+  padding: 24px;
+  border-radius: 8px;
+  border: 1px solid #eaeaea;
+  line-height: 1.6;
+  box-sizing: border-box;
+}
+
+.museum-tab-panel.active {
+  display: block;
+}
+
+.museum-tab-panel h3 {
+  margin-top: 0;
+  margin-bottom: 16px;
+  font-size: 20px;
+  color: #222;
+}
+
+.museum-tab-panel>p {
+  text-indent: 28px;
+  margin-top: 0;
+  margin-bottom: 16px;
+  line-height: 1.65;
+  text-align: justify;
+}
+
+/* Раскрывающиеся списки для документов и отчетов */
+.museum-doc-item {
+  width: 100%;
+  border: 1px solid #e0e0e0;
+  border-radius: 6px;
+  margin-bottom: 10px;
+  padding: 12px 16px;
+  background: #fafafa;
+  box-sizing: border-box;
+}
+
+.museum-doc-item summary {
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.museum-doc-item p {
+  margin: 10px 0 0 0;
+  font-size: 14px;
+  color: #555;
+}
+
+.directors-list {
+  text-align: center;
+}
+
+.directors-list ul {
+  list-style: none;
+  padding: 0;
+  margin: 16px auto 24px auto;
+}
+
+.directors-list li {
+  display: flex;
+  justify-content: space-between;
+  max-width: 450px;
+  padding: 6px 0;
+  border-bottom: 1px dashed #e0e0e0;
+}
+
+.directors-list span:last-child {
+  color: #666;
+  font-weight: 500;
+}
+
+/* -- Плавные переходы между страницами -- */
+@keyframes pageIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+body {
+  animation: pageIn 0.35s ease-out;
+}
+
+body.page-leave {
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+/* -- Кнопка «Купить билеты» закреплена при прокрутке -- */
+.tickets-fixed {
+  position: fixed;
+  right: 24px;
+  top: 20px;
+  z-index: 1050;
+  box-shadow: 0 6px 18px rgba(27, 42, 56, 0.25);
+}
+
+.tickets-fixed:hover {
+  box-shadow: 0 8px 22px rgba(27, 42, 56, 0.35);
+}
+
+/* СТРАНИЦА about.html  */
+.pushkin_menu.about-menu {
+  grid-template-columns: 280px 1fr;
+  gap: 40px;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0;
+}
+
+/* Сайдбар растягивается на всю ширину своей колонки */
+.pushkin_menu.about-menu .sidebar {
+  justify-self: stretch;
+  max-width: none;
+}
+
+/* Блок вкладок занимает всю свободную ширину справа */
+.pushkin_menu.about-menu .museum-tabs-box {
+  max-width: 100%;
+}
+
+/* Мобильная версия: сайдбар сверху, вкладки снизу */
+@media (max-width: 860px) {
+  .pushkin_menu.about-menu {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding: 0 16px;
+  }
+
+  .pushkin_menu.about-menu .sidebar {
+    position: static;
+    max-width: none;
+  }
+}
+
+@media (max-width: 860px) {
+  .tickets-fixed {
+    position: static;
+    box-shadow: none;
+  }
+}
+
+.tickets-fixed:hover {
+  box-shadow: 0 8px 22px rgba(27, 42, 56, 0.35);
+}
+
+
+

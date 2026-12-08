@@ -1,4 +1,4 @@
-/* Seven primary sections and a menu button fixed to the viewport. */
+/* Навбар и закреплённое меню */
 nav.museum-nav { display:block; background:var(--mist); padding:12px 16px; }
 .museum-nav a, .museum-nav-links a { color:var(--navy); padding:8px 12px; text-decoration:none; margin:0; font:16px/1.5 var(--font); }
 .museum-nav a:hover, .museum-nav a[aria-current], .museum-nav-links a:hover, .museum-nav-links a[aria-current] { background:var(--navy); color:white; border-radius:6px; }
@@ -39,7 +39,7 @@ footer .brand, header.top .brand { background:var(--coal); }
 .museum-menu .museum-nav-links a::after { content:'›'; float:right; margin-left:12px; opacity:.5; }
 @media(max-width:860px) { .museum-nav .container { justify-content:center; } }
 
-/* Isolate the shared shell from the imported museum themes. */
+/* Общая шапка и подвал */
 body > header.site-header {
   position:relative; inset:auto; float:none; width:100%; max-width:none;
   display:grid; grid-template-columns:minmax(200px,3fr) 9fr;

@@ -2,7 +2,7 @@ const fs = require('fs');
 const path = require('path');
 const root = path.resolve('meow.average');
 const main = path.join(root, 'glavnaya', 'stylemeow.css');
-const marker = '/* Seven primary sections';
+const marker = '/* Навбар и закреплённое меню */';
 const previous = fs.readFileSync(main, 'utf8');
 if (!previous.includes(marker)) throw new Error('Navigation section not found');
 const theme = previous.slice(0, previous.indexOf(marker)) + fs.readFileSync(path.join(root, 'navigation.css'), 'utf8');

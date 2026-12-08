@@ -11,12 +11,12 @@ document.addEventListener("click", function (event) {
   var href = link.getAttribute("href");
   if (!href) return;
 
-  // пропускаем новые вкладки, якоря, модификаторы клавиш и внешние сайты
+  // Сохраняем стандартные переходы и новые вкладки.
   if (link.target === "_blank" || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
   if (href.charAt(0) === "#") return;
   if (/^(https?:)?\/\//.test(href) && link.host !== location.host) return;
 
-  // плавное исчезновение и переход
+  // Переход с затуханием.
   event.preventDefault();
   document.body.classList.add("page-leave");
   setTimeout(function () {
@@ -24,7 +24,7 @@ document.addEventListener("click", function (event) {
   }, 250);
 });
 
-// Афиша: листание событий по датам
+// Афиша по датам.
 (function () {
   var groups = [].slice.call(document.querySelectorAll('.afisha-group'));
   if (!groups.length) return;
@@ -45,15 +45,14 @@ document.addEventListener("click", function (event) {
     dotsBox.appendChild(b);
   });
 
-  // Центрируем стрелки по ряду карточек активной группы,
-  // а не по всему блоку с датой сверху.
+  // Выравниваем стрелки по карточкам.
   function placeArrows() {
     var group = view.querySelector('.afisha-group.on');
     if (!group) return;
     var row = group.querySelector('.row');
     if (!row) return;
 
-    // на мобильных позицию задаёт CSS (top: 44px)
+    // На мобильных положение задаёт CSS.
     if (window.matchMedia('(max-width: 860px)').matches) {
       prevBtn.style.top = '';
       nextBtn.style.top = '';

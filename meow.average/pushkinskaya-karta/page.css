@@ -1,4 +1,4 @@
-/* Page-specific layout; colours and typography come from the main theme. */
+/* Сетка Пушкинской карты */
 .pushkin_menu { display:grid; grid-template-columns:minmax(200px,260px) minmax(0,1fr); gap:28px; padding:0; align-items:start; }
 .pushkin_menu .sidebar { position:sticky; top:80px; width:100%; max-width:none; border:1px solid var(--frame); border-radius:16px; overflow:hidden; background:var(--paper); }
 .sidebar h3 { font-size:18px; padding:20px; margin:0; }

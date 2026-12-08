@@ -1,4 +1,4 @@
-/* Кнопка Меню (например, в шапке сайта) */
+/* Кнопка меню */
 .menu-toggle {
   background-color: #d4b33d; /* Желтый цвет сайта */
   color: #000;
@@ -15,12 +15,12 @@
 }
 .menu-toggle:hover { background-color: #b89a2b; }
 
-/* Оверлей (затемнение) */
+/* Затемнение фона */
 .menu-overlay {
   position: fixed;
   top: 0; left: 0; width: 100%; height: 100%;
   background: rgba(0, 0, 0, 0.5); /* Полупрозрачный черный */
-  backdrop-filter: blur(3px); /* Эффект размытия (современный тренд) */
+  backdrop-filter: blur(3px); /* Размытие фона */
   z-index: 999;
   opacity: 0;
   visibility: hidden;
@@ -36,20 +36,20 @@
   height: 100vh;
   background-color: #ffffff;
   z-index: 1000;
-  box-shadow: 5px 0 25px rgba(0,0,0,0.15); /* Тень для объема */
+  box-shadow: 5px 0 25px rgba(0,0,0,0.15); /* Тень панели */
   
-  /* Скрываем меню за левым краем экрана */
+  /* Скрытое меню */
   transform: translateX(-100%);
-  transition: transform 0.4s cubic-bezier(0.25, 0.8, 0.25, 1); /* Плавная анимация пружинкой */
+  transition: transform 0.4s cubic-bezier(0.25, 0.8, 0.25, 1); /* Анимация панели */
   
-  overflow-y: auto; /* Если меню длинное - добавляем скролл */
+  overflow-y: auto; /* Прокрутка меню */
   display: flex;
   flex-direction: column;
 }
 
-/* Класс, который добавляется через JS при открытии */
+/* Открытое меню */
 .sidebar-drawer.active {
-  transform: translateX(0); /* Выезжает обратно на экран */
+  transform: translateX(0); /* Открытая панель */
 }
 
 /* Шапка внутри панели */
@@ -69,7 +69,7 @@
 }
 .close-btn:hover { color: #000; }
 
-/* Стили пунктов меню (упрощенные) */
+/* Пункты меню */
 .nav-list { list-style: none; padding: 15px; margin: 0; }
 .nav-item { margin-bottom: 5px; }
 .nav-item a {
@@ -84,22 +84,22 @@
 .sidebar-hover-menu {
   position: fixed;
   left: 0; top: 50%;
-  transform: translateY(-50%); /* Центрируем по вертикали */
+  transform: translateY(-50%); /* Вертикальное выравнивание */
   width: 50px; /* Узкая полоска */
   height: 80vh;
   background: #fff;
   box-shadow: 2px 0 10px rgba(0,0,0,0.1);
   transition: width 0.3s ease;
-  overflow: hidden; /* Скрываем текст, пока меню узкое */
+  overflow: hidden; /* Текст свёрнутого меню */
   z-index: 1000;
 }
 
-/* При наведении расширяем */
+/* Расширение при наведении */
 .sidebar-hover-menu:hover {
   width: 300px;
 }
 
-/* Чтобы текст не "ломался" при сужении */
+/* Перенос текста */
 .sidebar-hover-menu .nav-list {
   width: 300px; 
 }

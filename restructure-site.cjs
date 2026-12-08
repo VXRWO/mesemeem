@@ -11,7 +11,7 @@ for (const [old,dest] of mapping) {
 const rel = (from,to) => path.relative(path.dirname(from),to).replaceAll('\\','/');
 const original = fs.readFileSync(path.join(root,'stylemeow.css'),'utf8');
 const base = original.slice(original.indexOf('/* Shared theme'), original.indexOf('/* СТРАНИЦА pushkinskaya-carta.html */'));
-const special = original.slice(original.indexOf('/* СТРАНИЦА pushkinskaya-carta.html */'),original.indexOf('/* -- Афиша -- */'));
+const special = original.slice(original.indexOf('/* Пушкинская карта */'),original.indexOf('/* -- Афиша -- */'));
 const homeCSS = base + special.slice(special.indexOf('/* -- Плавные переходы'),special.indexOf('/* СТРАНИЦА about.html  */')) + original.slice(original.indexOf('/* -- Афиша -- */'));
 const navCSS = fs.readFileSync(path.join(root,'navigation.css'),'utf8');
 const navItems = [['meow.html','Главная'],['tem-sobytia/sobytiya.html','Выставки и события'],['about.html','О музее'],['posetitelyu.html','Посетителям'],['virtualnyj-muzej.html','Виртуальный музей'],['tem-fondi/fondy.html','Фонды'],['izdaniya.html','Издания']];

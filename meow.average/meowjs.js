@@ -29,3 +29,39 @@ document.addEventListener("click", function (event) {
     location.href = href;
   }, 250);
 });
+
+// Афиша: листание событий по датам
+(function () {
+  var groups = [].slice.call(document.querySelectorAll('.afisha-group'));
+  if (!groups.length) return;
+
+  var dotsBox = document.querySelector('.afisha-dots');
+  var prevBtn = document.getElementById('afishaPrev');
+  var nextBtn = document.getElementById('afishaNext');
+  var i = 0;
+
+  groups.forEach(function (group, n) {
+    var label = group.querySelector('time').textContent.split(',')[0].trim();
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = label;
+    b.setAttribute('aria-label', 'Показать события: ' + group.querySelector('time').textContent);
+    b.onclick = function () { go(n); };
+    dotsBox.appendChild(b);
+  });
+
+  function go(n) {
+    i = (n + groups.length) % groups.length;
+    groups.forEach(function (group, k) {
+      group.classList.toggle('on', k === i);
+    });
+    [].forEach.call(dotsBox.children, function (b, k) {
+      b.setAttribute('aria-current', k === i);
+    });
+  }
+
+  prevBtn.onclick = function () { go(i - 1); };
+  nextBtn.onclick = function () { go(i + 1); };
+
+  go(0);
+})();

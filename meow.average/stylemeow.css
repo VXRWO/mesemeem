@@ -807,14 +807,23 @@ body.page-leave {
   transition: opacity 0.25s ease;
 }
 
-
-/* -- Кнопка «Купить билеты» закреплена при прокрутке -- */
 .tickets-fixed {
   position: fixed;
+  top: 20px;
   right: 24px;
-  bottom: 24px;
   z-index: 1050;
   box-shadow: 0 6px 18px rgba(27, 42, 56, 0.25);
+}
+
+.tickets-fixed:hover {
+  box-shadow: 0 8px 22px rgba(27, 42, 56, 0.35);
+}
+
+@media (max-width: 860px) {
+  .tickets-fixed {
+    position: static;
+    box-shadow: none;
+  }
 }
 
 .tickets-fixed:hover {

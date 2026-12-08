@@ -1,3 +1,4 @@
+/* Shared theme for every museum page, including archived layouts. */
 :root {
   --navy: #1b2a38;
   /* текст, заголовки */
@@ -40,10 +41,48 @@ html {
 
 body {
   font-family: var(--font);
-  color: var(--navy);
+  color: var(--coal);
   background: var(--paper);
   line-height: 1.55;
   font-size: 17px;
+}
+
+/* Common typography also covers the older content-page templates. */
+body h1, body h2, body h3, body h4 {
+  color: var(--navy);
+  font-family: var(--font-accent);
+  overflow-wrap: anywhere;
+}
+
+body > header:not([class]) {
+  background: var(--sand);
+  color: var(--navy);
+  padding: 20px 24px;
+}
+
+body > nav:not([class]) {
+  font-family: var(--font);
+  background: var(--mist);
+  color: var(--navy);
+  padding: 12px 24px;
+}
+
+body > main.container {
+  width: 100%;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding: 28px clamp(16px, 4vw, 48px) 56px;
+  overflow-wrap: anywhere;
+}
+
+main p + p { margin-top: 1em; }
+main img { max-width: 100%; height: auto; }
+main a:not([class]) { color: var(--navy); text-decoration: underline; }
+main a:not([class]):hover { color: var(--brown); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  body { animation: none; transition: none; }
 }
 
 h1 {

@@ -527,6 +527,7 @@ footer .brand {
 @media (prefers-reduced-motion: reduce) {
   * {
     transition: none !important;
+    animation: none !important;
     scroll-behavior: auto !important;
   }
 }
@@ -783,4 +784,39 @@ footer .brand {
 .directors-list span:last-child {
   color: #666;
   font-weight: 500;
+}
+
+/* -- Плавные переходы между страницами -- */
+@keyframes pageIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+body {
+  animation: pageIn 0.35s ease-out;
+}
+
+body.page-leave {
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+
+/* -- Кнопка «Купить билеты» закреплена при прокрутке -- */
+.tickets-fixed {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 1050;
+  box-shadow: 0 6px 18px rgba(27, 42, 56, 0.25);
+}
+
+.tickets-fixed:hover {
+  box-shadow: 0 8px 22px rgba(27, 42, 56, 0.35);
 }

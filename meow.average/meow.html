@@ -7,6 +7,7 @@
 <link rel="icon" href="https://yakutmuseum.ru/app/uploads/2025/04/cropped-Logotip-svetlyj_2-1-32x32.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Noto+Sans+JP:wght@500&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
 <link rel="stylesheet" href="stylemeow.css">
 </head>
 <body>
@@ -19,7 +20,7 @@
   </a>
   <div class="top-main">
     <div class="title">Якутский государственный объединённый музей истории и культуры народов Севера им. Ем. Ярославского</div>
-    <a class="btn" href="https://yakutmuseum.ru/plan-meropriyatij-po-pushkinskoj-karte-s-15-oktyabrya-po-26-dekabrya-2021/">Купить билеты</a>
+    <a class="btn btn-primary tickets-fixed" href="https://yakutmuseum.ru/plan-meropriyatij-po-pushkinskoj-karte-s-15-oktyabrya-po-26-dekabrya-2021/">Купить билеты</a>
   </div>
 </header>
 
@@ -58,7 +59,7 @@
   <div class="dots" role="group" aria-label="Выбор слайда"></div>
 </section>
 
-<main class="wrap">
+<main class="wrap container">
 
   <!-- новость -->
   <h2 class="sec">Новости</h2>
@@ -173,5 +174,7 @@
 // Карта 2ГИС
 try{new DGWidgetLoader({height:360,width:"100%",borderColor:"none",pos:{lat:62.03149254051082,lon:129.74711894989017,zoom:16},opt:{city:"yakutsk"},org:[{id:"7037402698749617"}]})}catch(e){}
 </script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
+<script src="meowjs.js"></script>
 </body>
 </html>

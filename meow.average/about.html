@@ -10,21 +10,22 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Noto+Sans+JP:wght@500&display=swap"
     rel="stylesheet">
-  <link rel="stylesheet" href="stylemeow.css">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+<link rel="stylesheet" href="stylemeow.css">
 </head>
 
 <body>
 
   <!-- шапка -->
   <header class="top">
-    <a class="brand" href="/" aria-label="Якутский музей — на главную">
+    <a class="brand" href="meow.html" aria-label="Якутский музей — на главную">
       <img src="https://yakutmuseum.ru/app/uploads/2025/04/cropped-Logotip-svetlyj_2-1-192x192.png" alt="">
       <span>Якутский<br>музей</span>
     </a>
     <div class="top-main">
       <div class="title">Якутский государственный объединённый музей истории и культуры народов Севера им. Ем.
         Ярославского</div>
-      <a class="btn"
+      <a class="btn btn-primary tickets-fixed"
         href="https://yakutmuseum.ru/plan-meropriyatij-po-pushkinskoj-karte-s-15-oktyabrya-po-26-dekabrya-2021/">Купить
         билеты</a>
     </div>
@@ -32,23 +33,23 @@
 
   <!-- меню -->
   <nav aria-label="Основное меню">
-    <a href="meow.html">Главная</a>
-    <a href="https://yakutmuseum.ru/sobytiya/">Выставки и события</a>
-    <a href="about.html" aria-current="page">О музее</a>
-    <a href="/posetitelyu/">Посетителям</a>
-    <a href="/posetitelyu/">Детям</a>
-    <a href="https://yakutmuseum.ru/virtualnyj-muzej/">Виртуальный музей</a>
-    <a href="/fondy/">Фонды</a>
-    <a href="/izdaniya/">Издания</a>
+    <a href="meow.html" aria-current="page">Главная</a>
+    <a href="sobytiya.html">Выставки и события</a>
+    <a href="about.html">О музее</a>
+    <a href="posetitelyu.html">Посетителям</a>
+    <a href=""></a>
+    <a href="virtualnyj-muzej.html">Виртуальный музей</a>
+    <a href="fondy.html">Фонды</a>
+    <a href="izdaniya.html">Издания</a>
   </nav>
 
-  <main>
+  <main class="container">
 
     <h1>О музее</h1>
 
     <!-- 1. БОКОВОЕ МЕНЮ (САЙДБАР) -->
 
-    <div class="pushkin_menu">
+    <div class="pushkin_menu about_menu">
       <aside class="sidebar">
         <h3>Разделы</h3>
         <ul class="sidebar-links">
@@ -689,6 +690,8 @@
     }
   </script>
 
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
+<script src="meowjs.js"></script>
 </body>
 
 </html>

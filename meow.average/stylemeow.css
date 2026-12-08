@@ -527,6 +527,7 @@ footer .brand {
 @media (prefers-reduced-motion: reduce) {
   * {
     transition: none !important;
+    animation: none !important;
     scroll-behavior: auto !important;
   }
 }
@@ -783,4 +784,82 @@ footer .brand {
 .directors-list span:last-child {
   color: #666;
   font-weight: 500;
+}
+
+/* -- Плавные переходы между страницами -- */
+@keyframes pageIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+body {
+  animation: pageIn 0.35s ease-out;
+}
+
+body.page-leave {
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+/* -- Кнопка «Купить билеты» закреплена при прокрутке -- */
+.tickets-fixed {
+  position: fixed;
+  right: 24px;
+  top: 20px;
+  z-index: 1050;
+  box-shadow: 0 6px 18px rgba(27, 42, 56, 0.25);
+}
+
+.tickets-fixed:hover {
+  box-shadow: 0 8px 22px rgba(27, 42, 56, 0.35);
+}
+
+/* СТРАНИЦА about.html  */
+.pushkin_menu.about-menu {
+  grid-template-columns: 280px 1fr;
+  gap: 40px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/* Сайдбар растягивается на всю ширину своей колонки */
+.pushkin_menu.about-menu .sidebar {
+  justify-self: stretch;
+  max-width: none;
+}
+
+/* Блок вкладок занимает всю свободную ширину справа */
+.pushkin_menu.about-menu .museum-tabs-box {
+  max-width: 100%;
+}
+
+/* Мобильная версия: сайдбар сверху, вкладки снизу */
+@media (max-width: 860px) {
+  .pushkin_menu.about-menu {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding: 0 16px;
+  }
+
+  .pushkin_menu.about-menu .sidebar {
+    position: static;
+    max-width: none;
+  }
+}
+
+@media (max-width: 860px) {
+  .tickets-fixed {
+    position: static;
+    box-shadow: none;
+  }
+}
+
+.tickets-fixed:hover {
+  box-shadow: 0 8px 22px rgba(27, 42, 56, 0.35);
 }

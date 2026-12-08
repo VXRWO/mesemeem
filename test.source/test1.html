@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="test1css.css">
+</head>
+<body>
+    <!-- Кнопка для открытия меню -->
+<button class="menu-toggle" id="openMenuBtn">
+  <span>☰</span> Меню
+</button>
+
+<!-- Затемнение фона (оверлей) -->
+<div class="menu-overlay" id="menuOverlay"></div>
+
+<!-- Сама выезжающая панель -->
+<nav class="sidebar-drawer" id="sidebarDrawer">
+  <div class="drawer-header">
+    <h2>Навигация</h2>
+    <!-- Кнопка закрытия -->
+    <button class="close-btn" id="closeMenuBtn">&times;</button>
+  </div>
+  
+  <ul class="nav-list">
+    <li class="nav-item active"><a href="#">Главная</a></li>
+    <li class="nav-item"><a href="#">Билеты по Пушкинской карте</a></li>
+    <li class="nav-item"><a href="#">Выставки и события</a></li>
+    <li class="nav-item"><a href="#">О музее</a></li>
+    <!-- ... остальные пункты ... -->
+  </ul>
+</nav>
+<script src="testjs.js"></script>
+</body>
+</html>

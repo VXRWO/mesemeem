@@ -628,7 +628,7 @@ footer .brand {
   height: 210px;
   object-fit: cover;
   display: block;
-  background-color: var(--paper);
+  background-color: var(--paper)
   transition: transform 0.3s ease;
 }
 
@@ -819,4 +819,37 @@ body.page-leave {
 
 .tickets-fixed:hover {
   box-shadow: 0 8px 22px rgba(27, 42, 56, 0.35);
+}
+
+/* СТРАНИЦА about.html — раскладка «сайдбар + вкладки» */
+.pushkin_menu.about-menu {
+  grid-template-columns: 280px 1fr;
+  gap: 40px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/* Сайдбар растягивается на всю ширину своей колонки */
+.pushkin_menu.about-menu .sidebar {
+  justify-self: stretch;
+  max-width: none;
+}
+
+/* Блок вкладок занимает всю свободную ширину справа */
+.pushkin_menu.about-menu .museum-tabs-box {
+  max-width: 100%;
+}
+
+/* Мобильная версия: сайдбар сверху, вкладки снизу */
+@media (max-width: 860px) {
+  .pushkin_menu.about-menu {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding: 0 16px;
+  }
+
+  .pushkin_menu.about-menu .sidebar {
+    position: static;
+    max-width: none;
+  }
 }

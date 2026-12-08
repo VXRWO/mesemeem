@@ -1,9 +1,3 @@
-// Плавные переходы между страницами:
-// при клике по внутренней ссылке страница плавно исчезает,
-// при загрузке — плавно появляется (см. @keyframes pageIn в stylemeow.css
-// и inline-стили на простых страницах).
-
-// Если страница показана из кэша (кнопка «назад») — убираем затемнение
 window.addEventListener("pageshow", function (event) {
   if (event.persisted) {
     document.body.classList.remove("page-leave");
@@ -35,6 +29,7 @@ document.addEventListener("click", function (event) {
   var groups = [].slice.call(document.querySelectorAll('.afisha-group'));
   if (!groups.length) return;
 
+  var view = document.getElementById('afishaView');
   var dotsBox = document.querySelector('.afisha-dots');
   var prevBtn = document.getElementById('afishaPrev');
   var nextBtn = document.getElementById('afishaNext');
@@ -50,6 +45,26 @@ document.addEventListener("click", function (event) {
     dotsBox.appendChild(b);
   });
 
+  // Центрируем стрелки по ряду карточек активной группы,
+  // а не по всему блоку с датой сверху.
+  function placeArrows() {
+    var group = view.querySelector('.afisha-group.on');
+    if (!group) return;
+    var row = group.querySelector('.row');
+    if (!row) return;
+
+    // на мобильных позицию задаёт CSS (top: 44px)
+    if (window.matchMedia('(max-width: 860px)').matches) {
+      prevBtn.style.top = '';
+      nextBtn.style.top = '';
+      return;
+    }
+
+    var center = row.offsetTop + row.offsetHeight / 2;
+    prevBtn.style.top = center + 'px';
+    nextBtn.style.top = center + 'px';
+  }
+
   function go(n) {
     i = (n + groups.length) % groups.length;
     groups.forEach(function (group, k) {
@@ -58,10 +73,13 @@ document.addEventListener("click", function (event) {
     [].forEach.call(dotsBox.children, function (b, k) {
       b.setAttribute('aria-current', k === i);
     });
+    placeArrows();
   }
 
   prevBtn.onclick = function () { go(i - 1); };
   nextBtn.onclick = function () { go(i + 1); };
 
+  window.addEventListener('resize', placeArrows);
+  window.addEventListener('load', placeArrows);
   go(0);
 })();

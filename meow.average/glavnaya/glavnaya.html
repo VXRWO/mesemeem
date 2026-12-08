@@ -261,14 +261,15 @@
 
   <!-- Отзывы -->
   <h2 class="sec">Отзывы</h2>
-  <div class="rev">
+  <p class="text-center text-secondary">Примеры отзывов для демонстрации сайта.</p>
+  <div class="rev" role="region" aria-roledescription="карусель" aria-label="Примеры отзывов">
     <div class="track" id="track" tabindex="0" aria-label="Отзывы посетителей">
-      <figure class="review"><q>Отзыв.</q><figcaption><b>Имя посетителя</b><br>дата</figcaption></figure>
-      <figure class="review"><q>Отзыв.</q><figcaption><b>Имя посетителя</b><br>дата</figcaption></figure>
-      <figure class="review"><q>Отзыв.</q><figcaption><b>Имя посетителя</b><br>дата</figcaption></figure>
-      <figure class="review"><q>Отзыв.</q><figcaption><b>Имя посетителя</b><br>дата</figcaption></figure>
-      <figure class="review"><q>Отзыв.</q><figcaption><b>Имя посетителя</b><br>дата</figcaption></figure>
-      <figure class="review"><q>Отзыв.</q><figcaption><b>Имя посетителя</b><br>дата</figcaption></figure>
+      <figure class="review"><q>Интересный музей. Узнала много нового о Якутии.</q><figcaption><b>Анна</b></figcaption></figure>
+      <figure class="review"><q>Пришли с детьми. Всем понравилось!</q><figcaption><b>Михаил</b></figcaption></figure>
+      <figure class="review"><q>Спасибо за понятную и увлекательную экскурсию.</q><figcaption><b>Елена</b></figcaption></figure>
+      <figure class="review"><q>Красивые экспонаты. Хочется вернуться ещё раз.</q><figcaption><b>Иван</b></figcaption></figure>
+      <figure class="review"><q>Хорошее место, чтобы провести выходной с семьёй.</q><figcaption><b>Ольга</b></figcaption></figure>
+      <figure class="review"><q>Особенно понравилась выставка старинных вещей.</q><figcaption><b>Алексей</b></figcaption></figure>
     </div>
   </div>
 
@@ -318,17 +319,11 @@
   function start(){clearInterval(t);if(!matchMedia('(prefers-reduced-motion:reduce)').matches)t=setInterval(function(){go((i+1)%slides.length)},6000)}
   go(0);start();
 })();
-// Карусель отзывов
-(function(){
-  var tr=document.getElementById('track');
-  function step(d){var c=tr.querySelector('.review');tr.scrollBy({left:d*(c.offsetWidth+24)})}
-  document.getElementById('prev').onclick=function(){step(-1)};
-  document.getElementById('next').onclick=function(){step(1)};
-})();
 
 </script>
 
 <script src="../meowjs.js"></script>
+<script src="reviews.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <footer class="site-footer">
   <a class="brand" href="glavnaya.html" aria-label="На главную">

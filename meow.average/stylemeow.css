@@ -826,6 +826,7 @@ body.page-leave {
   gap: 40px;
   max-width: 1400px;
   margin: 0 auto;
+  padding: 0;
 }
 
 /* Сайдбар растягивается на всю ширину своей колонки */
@@ -860,6 +861,4 @@ body.page-leave {
   }
 }
 
-.tickets-fixed:hover {
-  box-shadow: 0 8px 22px rgba(27, 42, 56, 0.35);
-}
+

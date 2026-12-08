@@ -33,9 +33,9 @@
 
   <!-- меню -->
   <nav aria-label="Основное меню">
-    <a href="meow.html" aria-current="page">Главная</a>
+    <a href="meow.html">Главная</a>
     <a href="sobytiya.html">Выставки и события</a>
-    <a href="about.html">О музее</a>
+    <a href="about.html" aria-current="page">О музее</a>
     <a href="posetitelyu.html">Посетителям</a>
     <a href="virtualnyj-muzej.html">Виртуальный музей</a>
     <a href="fondy.html">Фонды</a>
@@ -76,26 +76,25 @@
       <!-- 2. РАЗМЕТКА ПО ВСЕМ 12 ПУНКТАМ ТЗ -->
       <div class="museum-tabs-box">
 
-        <!-- Навигация по 12 подразделам -->
-        <div class="museum-tabs-nav">
-          <button class="museum-tab-btn active" onclick="openMuseumTab(event, 'tab-history')">История музея</button>
-          <button class="museum-tab-btn" onclick="openMuseumTab(event, 'tab-staff')">Руководство и структура</button>
-          <button class="museum-tab-btn" onclick="openMuseumTab(event, 'tab-filials')">Филиалы</button>
-          <button class="museum-tab-btn" onclick="openMuseumTab(event, 'tab-friends')">Друзья Якутского музея</button>
-          <button class="museum-tab-btn" onclick="openMuseumTab(event, 'tab-sponsors')">Партнеры и спонсоры</button>
-          <button class="museum-tab-btn" onclick="openMuseumTab(event, 'tab-docs')">Учредительные документы</button>
-          <button class="museum-tab-btn" onclick="openMuseumTab(event, 'tab-acts')">Локальные нормативные акты</button>
-          <button class="museum-tab-btn" onclick="openMuseumTab(event, 'tab-reports')">Отчет о деятельности</button>
-          <button class="museum-tab-btn" onclick="openMuseumTab(event, 'tab-state-task')">Госзадание</button>
-          <button class="museum-tab-btn" onclick="openMuseumTab(event, 'tab-antiterror')">Противодействие
-            терроризму</button>
-          <button class="museum-tab-btn" onclick="openMuseumTab(event, 'tab-anticorruption')">Противодействие
-            коррупции</button>
-          <button class="museum-tab-btn" onclick="openMuseumTab(event, 'tab-memory')">Страницы памяти</button>
+        <!-- Навигация по разделам музея -->
+        <div class="museum-tabs-nav" aria-label="Разделы музея">
+          <a class="museum-tab-btn active" href="about.html" aria-current="page">История музея</a>
+          <a class="museum-tab-btn" href="rukovodstvo.html">Руководство и структура</a>
+          <a class="museum-tab-btn" href="filialy.html">Филиалы</a>
+          <a class="museum-tab-btn" href="druzya-muzeya.html">Друзья Якутского музея</a>
+          <a class="museum-tab-btn" href="partnery-i-sponsory.html">Партнеры и спонсоры</a>
+          <a class="museum-tab-btn" href="uchreditelnye-dokumenty.html">Учредительные документы</a>
+          <a class="museum-tab-btn" href="lokalnye-akty.html">Локальные нормативные акты</a>
+          <a class="museum-tab-btn" href="otchet-o-deyatelnosti.html">Отчет о деятельности</a>
+          <a class="museum-tab-btn" href="goszadanie.html">Госзадание</a>
+          <a class="museum-tab-btn" href="protivodeystvie-terrorizmu.html">Противодействие терроризму</a>
+          <a class="museum-tab-btn" href="protivodeystvie-korrupcii.html">Противодействие коррупции</a>
+          <a class="museum-tab-btn" href="stranicy-pamyati.html">Страницы памяти</a>
         </div>
 
         <!-- 1. История музея -->
         <div id="tab-history" class="museum-tab-panel active">
+          <div class="museum-history-content">
 
           <p>В феврале 1887 г. Якутский областной статистический комитет по инициативе его секретаря
             А.И. Попова принял историческое решение – создать в г. Якутске областной музей.</p>
@@ -103,8 +102,8 @@
           <p>Успех начинания определила поддержка населения, среди жертвователей встречаются имена
             архиерея Мелетия, письмоводителя Дюпсинской инородческой Управы В.В. Никифорова, купца В.А. Кушнарева и
             многих других.</p>
-          <p>Главную роль&nbsp; в становлении музея сыграли политические ссыльные, которые были
-            привлечены&nbsp; А.И. Поповым, как образованные и «неравнодушные музейному делу» люди. В музее работали
+          <p>Главную роль в становлении музея сыграли политические ссыльные, которые были
+            привлечены А.И. Поповым, как образованные и «неравнодушные музейному делу» люди. В музее работали
             политссыльные В.П. Зубрилов, Н.А. Виташевский, В.И. Иохельсон, М.И. Сосновский, Ф.Я. Давыденко, В.Е.
             Окольский, П.В. Оленин, М.К. Лаговский, А.П. Курочкин, А.К. Кузнецов, Е.М. Ярославский.</p>
           <p><span id="more-46"></span></p>
@@ -121,7 +120,7 @@
           <p>С момента открытия музей находился в ведении Якутского областного статистического комитета,
             затем в 1911 г. перешел в ведение Общества изучения Сибири и улучшения быта, организованного по инициативе
             академика В.В. Радлова.</p>
-          <p><strong>В мае 1915 г.</strong> новым заведующим музеем стал&nbsp; политссыльный Е.М.
+          <p><strong>В мае 1915 г.</strong> новым заведующим музеем стал политссыльный Е.М.
             Ярославский (М.И. Губельман). В 1924 г. за заслуги Е.М. Ярославского в развитии музея, ЦИК ЯАССР присвоил
             его имя музею.</p>
           <p><strong>В 1926 г.</strong> по программе Комиссии по изучению ЯАССР и по решению Якутского
@@ -142,10 +141,10 @@
             других районных музеев. При музеях создавались Клубы революционной, боевой и трудовой Славы.</p>
           <p><strong>В 1978 г.</strong> в связи созданием Якутского государственного объединенного музея
             истории и культуры народов Севера им. Ем. Ярославского, районные музеи были преобразованы в его
-            филиалы.&nbsp; Под руководством директора музея Е.С.Шишигина была проведена централизация музейной сети,
+            филиалы. Под руководством директора музея Е.С.Шишигина была проведена централизация музейной сети,
             характеризующая новый этап в развитии музейного дела в республике: открылись новые районные и городские
             музеи, были спасены и отреставрированы уникальные коллекции материальной и духовной культуры народов
-            Якутии.&nbsp;</p>
+            Якутии.</p>
           <p><strong>С 1995 г</strong>. в составе музея функционирует Управление по делам музеев и
             музейному фонду Министерства культуры и духовного развития Республики Саха (Якутия).</p>
           <p><strong>В 2004 г.</strong> с открытием нового трехэтажного пристроя к музею была
@@ -159,11 +158,11 @@
           <p>В настоящее время музей является одним из крупнейших музеев на Северо-востоке Российской
             Федерации. Он обладает прекрасным собранием памятников истории и культуры народов Якутии, широко известен
             как центр культурно-образовательной деятельности. Научно-исследовательская деятельность музея строится с
-            учётом его специфики.&nbsp; Главные направления исследований – источниковедческое, где приоритет отдается
+            учётом его специфики. Главные направления исследований – источниковедческое, где приоритет отдается
             составлению каталогов по коллекциям, исследованиям по археологии и этнографии Якутии, истории музейного дела
-            в республике и Сибири.&nbsp; Научно-исследовательская работа музея нашла отражение в многочисленных
+            в республике и Сибири. Научно-исследовательская работа музея нашла отражение в многочисленных
             публикациях сотрудников в научных сборниках, трудах, журналах, подготовке и изданию монографий.</p>
-          <p>Музей является коллективным членом Союза музеев России.&nbsp; Им установлены тесные связи с
+          <p>Музей является коллективным членом Союза музеев России. Им установлены тесные связи с
             российскими и зарубежными музеями, международными музейными организациями. Наши выставки экспонировались в
             Канаде, Германии, Румынии, Австрии, Монголии, Франции, Японии, Польше.</p>
 
@@ -205,12 +204,12 @@
             </ul>
           </div>
 
-          <p align="center"><b>Хроника важных исторических дат Якутского музея&nbsp;</b><b>им. Ем. Ярославского</b></p>
-          <table class="aligncenter" border="1" cellspacing="0">
+          <p align="center"><b>Хроника важных исторических дат Якутского музея</b><b>им. Ем. Ярославского</b></p>
+          <table class="museum-history-table">
             <tbody>
               <tr>
-                <td valign="top" width="150"><b>Даты</b></td>
-                <td valign="top" width="750"><b>События</b></td>
+                <th scope="col">Даты</th>
+                <th scope="col">События</th>
               </tr>
               <tr>
                 <td valign="top" width="150">20 февраля1887 г.</td>
@@ -243,11 +242,11 @@
               </tr>
               <tr>
                 <td valign="top" width="150">5 октября 1911 г</td>
-                <td valign="top" width="750">Состоялось торжественное освящение и открытие музея и&nbsp; библиотеки в
+                <td valign="top" width="750">Состоялось торжественное освящение и открытие музея и библиотеки в
                   специально построенном каменном здании на Большой улице. Присутствовал губернатор И.И. Крафт. По
                   случаю открытия музея и библиотеки были получены приветственные телеграммы от Императорской Академии
                   наук, студентов, обучающихся в Москве, ректора Томского университета, вице-председателя Совета ИРГО,
-                  этнографического отдела&nbsp; Русского музея, редакции газеты «Голос Сибири». В тот же день от имени
+                  этнографического отдела Русского музея, редакции газеты «Голос Сибири». В тот же день от имени
                   собравшихся была отправлена телеграмма императору. В ответной телеграмме император Николай II написал:
                   «Якутск, губернатору. Поручаю Вам передать преосвященному и всем бывшим на освящении областного музея
                   и городской библиотеки мою благодарность за выраженные мне верноподданнических чувств.
@@ -304,7 +303,7 @@
                   них – Е.М. Ярославский.</td>
               </tr>
               <tr>
-                <td valign="top" width="150">26 мая&nbsp; 1916 г.</td>
+                <td valign="top" width="150">26 мая 1916 г.</td>
                 <td valign="top" width="750">Из Якутска в Олекминск на пароходе отбыла экспедиция под руководством Е.М.
                   Ярославского для сбора минералогических, ботанических и этнографических коллекций в устье р. Олекмы,
                   по берегу р. Черепанихи и окрестностях г. Олекминска. Экспедицией собрано более 20 пудов различных
@@ -368,7 +367,7 @@
                 <td valign="top" width="150">1937 г.</td>
                 <td valign="top" width="750">Сотрудники музея И.Д. Новгородов, М.И. Ковинин и С.И. Боло в
                   Мегино-Кангаласском районе раскопали захоронение родоначальника Мойрутского наслега Аба Уос
-                  Джорго-Идельгина&nbsp; и его невестки.</td>
+                  Джорго-Идельгина и его невестки.</td>
               </tr>
               <tr>
                 <td valign="top" width="150">1938 г.</td>
@@ -420,7 +419,7 @@
               </tr>
               <tr>
                 <td valign="top" width="150">Июль 1991 г.</td>
-                <td valign="top" width="750">100-летие музея.&nbsp; Прошла научная конференция, работала выставка.</td>
+                <td valign="top" width="750">100-летие музея. Прошла научная конференция, работала выставка.</td>
               </tr>
               <tr>
                 <td valign="top" width="150">1991 г.</td>
@@ -471,12 +470,12 @@
                 <td valign="top" width="750">Участие музея во всемирной выставке ЭКСПО 2005 в г. Нагоя (Япония)</td>
               </tr>
               <tr>
-                <td valign="top" width="150">30 мая&nbsp; 2005 г.</td>
-                <td valign="top" width="750">Открылась выставка музея&nbsp; в рамках проведения Дней Республики в
+                <td valign="top" width="150">30 мая 2005 г.</td>
+                <td valign="top" width="750">Открылась выставка музея в рамках проведения Дней Республики в
                   штаб-квартире ЮНЕСКО в г. Париже (Франция)</td>
               </tr>
               <tr>
-                <td valign="top" width="150">1 июня&nbsp;&nbsp;&nbsp; 2005 г.</td>
+                <td valign="top" width="150">1 июня 2005 г.</td>
                 <td valign="top" width="750">Состоялось торжественное открытие выставки музея в рамках проведения Дней
                   Республики в штаб-квартире Совета Европы в г. Страсбурге (Франция)</td>
               </tr>
@@ -488,7 +487,7 @@
               <tr>
                 <td valign="top" width="150">Июль 2011 г.</td>
                 <td valign="top" width="750">Празднование 120-летия со дня открытия первой музейной экспозиции в
-                  Якутске. Открыта выставка «Три Э» (Этапы. Эволюции. Экспозиции».</td>
+                  Якутске. Открыта выставка «Три Э» (Этапы. Эволюции. Экспозиции).</td>
               </tr>
               <tr>
                 <td valign="top" width="150">Февраль2012 г.</td>
@@ -504,29 +503,25 @@
               </tr>
             </tbody>
           </table>
-          <p>&nbsp;</p>
           <p><img fetchpriority="high" decoding="async" class="wp-image-4812 aligncenter"
               src="https://yakutmuseum.ru/app/uploads/2019/11/6a.-Pervaya-ekspozitsiya-muzeya.-1891-g.A4-e1574038698594-300x212.jpg"
               alt="" width="600" height="424"
               srcset="https://yakutmuseum.ru/app/uploads/2019/11/6a.-Pervaya-ekspozitsiya-muzeya.-1891-g.A4-e1574038698594-300x212.jpg 300w, https://yakutmuseum.ru/app/uploads/2019/11/6a.-Pervaya-ekspozitsiya-muzeya.-1891-g.A4-e1574038698594-380x269.jpg 380w, https://yakutmuseum.ru/app/uploads/2019/11/6a.-Pervaya-ekspozitsiya-muzeya.-1891-g.A4-e1574038698594.jpg 600w"
               sizes="(max-width: 600px) 100vw, 600px"></p>
           <p style="text-align: center;">Первая экспозиция музея. 1891 г.</p>
-          <p style="text-align: center;">&nbsp;</p>
+          <p style="text-align: center;"></p>
           <p><img decoding="async" class="aligncenter wp-image-4821"
               src="https://yakutmuseum.ru/app/uploads/2019/11/Ekspozitsiya-etnografii-1913-g.-e1574039826928.jpg" alt=""
               width="600" height="793"></p>
           <p style="text-align: center;">Экспозиция музея. 1913 г.</p>
-          <p>&nbsp;</p>
           <p style="text-align: center;"><img decoding="async" class="wp-image-4820 aligncenter"
               src="https://yakutmuseum.ru/app/uploads/2019/11/Poseshhenie-muzeya.-1914-g.-300x216.jpg" alt=""
               width="600" height="432"></p>
           <p style="text-align: center;">Посещение музея. 1914 г.</p>
-          <p>&nbsp;</p>
           <p style="text-align: center;"><img loading="lazy" decoding="async" class="alignnone wp-image-4823 size-full"
               src="https://yakutmuseum.ru/app/uploads/2019/11/V-1924-g.-muzeyu-prisvoeno-imya-Em.-YAroslavskogo-e1574039804815.jpg"
               alt="" width="461" height="600"></p>
           <p style="text-align: center;">В 1924 г. музею присвоено имя Ем. Ярославского</p>
-          <p>&nbsp;</p>
           <p style="text-align: center;"><img loading="lazy" decoding="async" class="aligncenter wp-image-4822"
               src="https://yakutmuseum.ru/app/uploads/2019/11/Eskpozitsiya-muzeya.-1930-e-gg.-e1574039787614-300x219.jpg"
               alt="" width="600" height="439"
@@ -537,111 +532,13 @@
               краеведческого музея им. Ем. Ярославского, 1924 г.»</strong> (далее – объект культурного наследия)
             расположен по адресу: г. Якутск, проспект Ленина, 5/2.</p>
           <p>Строительство здания по проекту известного архитектора Климента Адамовича Лешевича началось в 1913 г. и
-            закончилось в 1924 г. Якутский музей им. Ем. Ярославского находится в здании с&nbsp; апреля 1926 г.</p>
+            закончилось в 1924 г. Якутский музей им. Ем. Ярославского находится в здании с апреля 1926 г.</p>
           <p>Объект культурного наследия представляет двухэтажную кирпичную постройку.<br>Общая площадь здания – 873
             кв.м.<br>Высота здания – 11,90 м.</p>
-          <p>&nbsp;</p>
 
+          </div>
         </div>
 
-        <!-- 2. Руководство и структура -->
-        <div id="tab-staff" class="museum-tab-panel">
-          <h3>Руководство и структура</h3>
-          <p><strong>Директор:</strong> Бугаев Николай Дмитриевич</p>
-          <p>Сюда вставь список заместителей, руководителей отделов и схему структуры музея.</p>
-        </div>
-
-        <!-- 3. Филиалы -->
-        <div id="tab-filials" class="museum-tab-panel">
-          <h3>Филиалы музея</h3>
-          <p><strong>Дом-музей «Якутская ссылка»</strong> — г. Якутск, ул. Ярославского, 5</p>
-          <p><strong>Мемориальный дом-музей М.К. Аммосова</strong> — г. Якутск, ул. Аммосова, 8</p>
-          <p>Сюда добавь остальные филиалы со старого сайта.</p>
-        </div>
-
-        <!-- 4. Друзья Якутского музея -->
-        <div id="tab-friends" class="museum-tab-panel">
-          <h3>Друзья Якутского музея</h3>
-          <p>Информация о клубе друзей музея, дарителях и волонтерах.</p>
-        </div>
-
-        <!-- 5. Партнеры и спонсоры -->
-        <div id="tab-sponsors" class="museum-tab-panel">
-          <h3>Партнеры и спонсоры</h3>
-          <p>Список организаций-партнеров, меценатов и спонсоров музея.</p>
-        </div>
-
-        <!-- 6. Учредительные документы -->
-        <div id="tab-docs" class="museum-tab-panel">
-          <h3>Учредительные документы</h3>
-          <details class="museum-doc-item" open>
-            <summary>Устав учреждения</summary>
-            <p>Ссылка на PDF-файл устава и дата утверждения.</p>
-          </details>
-          <details class="museum-doc-item">
-            <summary>Свидетельство о государственной регистрации</summary>
-            <p>Реквизиты документа и ссылка на скан.</p>
-          </details>
-        </div>
-
-        <!-- 7. Локальные нормативные акты -->
-        <div id="tab-acts" class="museum-tab-panel">
-          <h3>Локальные нормативные акты</h3>
-          <details class="museum-doc-item" open>
-            <summary>Положение об учетной политике / внутренние приказы</summary>
-            <p>Список внутренних положений и ссылки на скачивание.</p>
-          </details>
-        </div>
-
-        <!-- 8. Отчет о деятельности -->
-        <div id="tab-reports" class="museum-tab-panel">
-          <h3>Отчет о деятельности</h3>
-          <details class="museum-doc-item" open>
-            <summary>Отчет о результатах деятельности за 2025 год</summary>
-            <p>Документ и показатели выполнения за прошедший год.</p>
-          </details>
-          <details class="museum-doc-item">
-            <summary>Отчет о результатах деятельности за 2024 год</summary>
-            <p>Архивный отчет.</p>
-          </details>
-        </div>
-
-        <!-- 9. Госзадание -->
-        <div id="tab-state-task" class="museum-tab-panel">
-          <h3>Государственное задание</h3>
-          <details class="museum-doc-item" open>
-            <summary>Государственное задание на 2026 год и плановый период</summary>
-            <p>Ссылка на файл госзадания и отчеты о его исполнении.</p>
-          </details>
-        </div>
-
-        <!-- 10. Противодействие терроризму -->
-        <div id="tab-antiterror" class="museum-tab-panel">
-          <h3>Противодействие терроризму</h3>
-          <details class="museum-doc-item" open>
-            <summary>Памятки и нормативные документы по антитеррористической защищенности</summary>
-            <p>Инструкции для посетителей и сотрудников, телефоны экстренных служб.</p>
-          </details>
-        </div>
-
-        <!-- 11. Противодействие коррупции (в т.ч. закупки) -->
-        <div id="tab-anticorruption" class="museum-tab-panel">
-          <h3>Противодействие коррупции (в т.ч. закупки)</h3>
-          <details class="museum-doc-item" open>
-            <summary>Нормативные правовые и иные акты в сфере противодействия коррупции</summary>
-            <p>Приказы, планы мероприятий и контакты для сообщений о фактах коррупции.</p>
-          </details>
-          <details class="museum-doc-item">
-            <summary>Сведения о закупках</summary>
-            <p>Информация о планах закупок и ссылки на ЕИС.</p>
-          </details>
-        </div>
-
-        <!-- 12. Страницы памяти -->
-        <div id="tab-memory" class="museum-tab-panel">
-          <h3>Страницы памяти</h3>
-          <p>Материалы, посвященные ветеранам музея, историческим датам и памятным событиям.</p>
-        </div>
 
       </div>
 
@@ -671,24 +568,6 @@
       <a href="https://ok.ru/group/70000000624645">Одноклассники</a></div>
   </div>
 </footer>
-
-  <!-- 3. МИНИ-СКРИПТ ПЕРЕКЛЮЧЕНИЯ -->
-  <script>
-    function openMuseumTab(evt, tabId) {
-      var panels = document.querySelectorAll('.museum-tab-panel');
-      panels.forEach(function (panel) {
-        panel.classList.remove('active');
-      });
-
-      var buttons = document.querySelectorAll('.museum-tab-btn');
-      buttons.forEach(function (btn) {
-        btn.classList.remove('active');
-      });
-
-      document.getElementById(tabId).classList.add('active');
-      evt.currentTarget.classList.add('active');
-    }
-  </script>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
 <script src="meowjs.js"></script>

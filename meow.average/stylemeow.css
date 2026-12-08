@@ -1060,3 +1060,175 @@ body.page-leave {
     right: 4px;
   }
 }
+
+
+/* Обновлённое оформление раздела «О музее» */
+.pushkin_menu.about-menu .museum-tabs-box {
+  min-width: 0;
+}
+
+.pushkin_menu.about-menu .museum-tabs-nav {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0 0 24px;
+  padding: 0;
+  border: 0;
+}
+
+.pushkin_menu.about-menu .museum-tab-btn {
+  display: flex;
+  align-items: center;
+  min-height: 54px;
+  padding: 13px 18px;
+  border: 1px solid #e8dfd7;
+  border-radius: 10px;
+  background: #fff;
+  color: var(--navy, #243746);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.35;
+  text-decoration: none;
+  transition: background-color .2s ease, color .2s ease, border-color .2s ease, transform .2s ease;
+}
+
+.pushkin_menu.about-menu .museum-tab-btn:hover {
+  background: #fbf3ed;
+  border-color: #b8602c;
+  color: #8f451f;
+  transform: translateY(-2px);
+}
+
+.pushkin_menu.about-menu .museum-tab-btn.active {
+  background: #b8602c;
+  border-color: #b8602c;
+  color: #fff;
+}
+
+.pushkin_menu.about-menu .museum-tab-panel {
+  min-height: 0;
+  padding: clamp(20px, 3vw, 36px);
+  border: 1px solid #eee6df;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 8px 26px rgba(39, 48, 56, .05);
+}
+
+.museum-history-content {
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.museum-history-content > p {
+  text-align: justify;
+  line-height: 1.75;
+}
+
+.museum-history-content > p:has(+ .directors-list) {
+  margin-bottom: 18px;
+}
+
+.museum-history-content .directors-list {
+  max-width: 620px;
+  margin: 34px auto;
+  padding: 22px 26px;
+  border: 1px solid #eee6df;
+  border-radius: 12px;
+  background: #fcfaf8;
+}
+
+.museum-history-content .directors-list > p {
+  margin-bottom: 14px;
+  color: var(--navy, #243746);
+  font-size: 18px;
+}
+
+.museum-history-content .directors-list ul {
+  max-width: 470px;
+}
+
+.museum-history-content .directors-list li {
+  gap: 18px;
+  text-align: left;
+}
+
+.museum-history-content > p:has(+ .museum-history-table),
+.museum-history-content > p:has(+ table) {
+  margin-top: 38px;
+  text-align: center;
+  text-indent: 0;
+  font-size: 18px;
+  line-height: 1.4;
+}
+
+.museum-history-table {
+  width: 100%;
+  margin: 18px auto 30px;
+  border: 1px solid #e7ddd4;
+  border-collapse: separate;
+  border-spacing: 0;
+  border-radius: 10px;
+  overflow: hidden;
+  color: #343b40;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.museum-history-table th,
+.museum-history-table td {
+  padding: 13px 16px;
+  border-right: 1px solid #eee6df;
+  border-bottom: 1px solid #eee6df;
+  text-align: left;
+  vertical-align: top;
+}
+
+.museum-history-table th {
+  background: #f5eee8;
+  color: #70401f;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.museum-history-table td:first-child {
+  width: 190px;
+  min-width: 150px;
+  color: var(--navy, #243746);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.museum-history-table tr:nth-child(even) td {
+  background: #fcfaf8;
+}
+
+.museum-history-table tr:hover td {
+  background: #f8f1eb;
+}
+
+.museum-history-table th:last-child,
+.museum-history-table td:last-child {
+  border-right: 0;
+}
+
+.museum-history-table tr:last-child td {
+  border-bottom: 0;
+}
+
+@media (max-width: 860px) {
+  .pushkin_menu.about-menu .museum-tabs-nav {
+    grid-template-columns: 1fr;
+  }
+
+  .museum-history-table {
+    display: block;
+    overflow-x: auto;
+    white-space: normal;
+  }
+
+  .museum-history-table td:first-child {
+    white-space: normal;
+  }
+}

@@ -409,41 +409,6 @@ h2.sec::after {
   border: 0;
 }
 
-.contacts {
-  background: var(--mist);
-  border-radius: var(--r);
-  display: grid;
-  grid-template-columns: 1fr 1.4fr;
-  overflow: hidden;
-}
-
-.contacts .info {
-  padding: 44px 40px;
-  display: grid;
-  gap: 18px;
-  align-content: center;
-}
-
-.contacts dt {
-  font-size: 14px;
-  color: var(--brown);
-}
-
-.contacts dd {
-  font-weight: 600;
-  font-size: 18px;
-  margin: 0;
-}
-
-.contacts a:hover {
-  color: var(--orange);
-}
-
-.contacts .m {
-  min-height: 360px;
-  background: var(--steel);
-}
-
 
 /* -- Подвал -- */
 footer {
@@ -506,17 +471,9 @@ footer .brand {
 
   .news,
   .links,
-  .contacts,
-  .foot {
-    grid-template-columns: 1fr;
-  }
 
   .review {
     flex-basis: 88%;
-  }
-
-  .contacts .info {
-    padding: 28px;
   }
 
   .map {
@@ -532,7 +489,7 @@ footer .brand {
   }
 }
 
-/* СТРАНИЦА pushkin_card.html */
+/* СТРАНИЦА pushkinskaya-carta.html */
 .pushkin_menu {
   display: grid;
   grid-template-columns: 1fr auto 1fr;

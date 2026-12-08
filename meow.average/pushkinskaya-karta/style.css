@@ -1,0 +1,879 @@
+/* Shared theme for every museum page, including archived layouts. */
+:root {
+  --navy: #1b2a38;
+  /* текст, заголовки */
+  --brown: #4a352b;
+  /* полосы логотипа, мелкий текст, hover */
+  --orange: #c4582c;
+  /* главный акцент: кнопки, фокус */
+  --coal: #2a2a2a;
+  /* блок логотипа */
+  --slate: #5e7384;
+  /* вторичные элементы */
+  --gold: #b08d3d;
+  /* линии, активный пункт меню */
+  --steel: #c0c8d0;
+  /* второстепенные кнопки, разделители */
+  --sand: #d9c9a3;
+  /* шапка и подвал */
+  --mist: #e8ecef;
+  /* фон карточек и блоков */
+  --paper: #fff;
+
+  /* границы */
+  --frame: #dee2e6;
+
+  --r: 44px;
+
+  --font: "Golos Text", system-ui, sans-serif;
+  --font-accent: "Noto Sans JP", "Golos Text", system-ui, sans-serif;
+}
+
+/* -- Базовые стили -- */
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font);
+  color: var(--coal);
+  background: var(--paper);
+  line-height: 1.55;
+  font-size: 17px;
+}
+
+/* Common typography also covers the older content-page templates. */
+body h1, body h2, body h3, body h4 {
+  color: var(--navy);
+  font-family: var(--font-accent);
+  overflow-wrap: anywhere;
+}
+
+body > header:not([class]) {
+  background: var(--sand);
+  color: var(--navy);
+  padding: 20px 24px;
+}
+
+body > nav:not([class]) {
+  font-family: var(--font);
+  background: var(--mist);
+  color: var(--navy);
+  padding: 12px 24px;
+}
+
+body > main.container {
+  width: 100%;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding: 28px clamp(16px, 4vw, 48px) 56px;
+  overflow-wrap: anywhere;
+}
+
+main p + p { margin-top: 1em; }
+main img { max-width: 100%; height: auto; }
+main a:not([class]) { color: var(--navy); text-decoration: underline; }
+main a:not([class]):hover { color: var(--brown); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  body { animation: none; transition: none; }
+}
+
+h1 {
+  text-align: center;
+  font: 500 clamp(28px, 3.2vw, 36px) var(--font-accent);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  margin: 35px 0 25px;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+:focus-visible {
+  outline: 3px solid var(--orange);
+  outline-offset: 3px;
+}
+
+.wrap {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+
+/* -- Шапка -- */
+.top {
+  display: grid;
+  grid-template-columns: minmax(200px, 3fr) 9fr;
+  min-height: 136px;
+}
+
+.brand {
+  background: var(--coal);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 16px 20px;
+}
+
+.brand img {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: #fff;
+}
+
+.brand span {
+  color: var(--sand);
+  font: 500 20px/1.15 var(--font-accent);
+}
+
+.top-main {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 16px 40px;
+  background: var(--sand);
+}
+
+.title {
+  flex: 1;
+  text-align: center;
+  font-size: clamp(15px, 1.7vw, 22px);
+  font-weight: 600;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+
+.btn {
+  display: inline-block;
+  border: 0;
+  cursor: pointer;
+  border-radius: 999px;
+  padding: 13px 30px;
+  font: 500 16px var(--font-accent);
+  text-align: center;
+  background: var(--orange);
+  color: #fff;
+  transition: background 0.15s;
+}
+
+.btn:hover {
+  background: var(--brown);
+}
+
+.btn.soft {
+  background: var(--steel);
+  color: var(--navy);
+}
+
+.btn.soft:hover {
+  background: var(--slate);
+  color: #fff;
+}
+
+
+/* -- Меню -- */
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 34px;
+  padding: 20px 24px;
+}
+
+nav a {
+  font: 500 15px var(--font-accent);
+  padding: 4px 0;
+  border-bottom: 2px solid transparent;
+}
+
+nav a:hover {
+  border-color: var(--gold);
+}
+
+nav a[aria-current] {
+  border-color: var(--orange);
+  color: var(--orange);
+}
+
+
+/* -- Слайдер объявлений -- */
+.hero {
+  margin: 0 0 0 40px;
+  background: var(--mist);
+  min-height: 300px;
+  position: relative;
+  overflow: hidden;
+}
+
+.slide {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  gap: 16px;
+  padding: 40px 64px 56px;
+  opacity: 0;
+  transition: opacity 0.5s;
+  pointer-events: none;
+}
+
+.slide.on {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.slide h2 {
+  font-size: clamp(24px, 3vw, 36px);
+  line-height: 1.15;
+  max-width: 22ch;
+}
+
+.slide p {
+  max-width: 56ch;
+}
+
+.dots {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 16px;
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.dots button {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 0;
+  background: var(--steel);
+  cursor: pointer;
+}
+
+.dots button[aria-current="true"] {
+  background: var(--orange);
+}
+
+
+/* -- Заголовки секций -- */
+h2.sec {
+  text-align: center;
+  font: 500 clamp(22px, 2.6vw, 30px) var(--font-accent);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  margin: 76px 0 44px;
+}
+
+h2.sec::after {
+  content: "";
+  display: block;
+  width: 56px;
+  height: 3px;
+  background: var(--gold);
+  margin: 14px auto 0;
+}
+
+
+/* -- Новости -- */
+.news {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.item {
+  background: var(--mist);
+  border-radius: 28px;
+  padding: 30px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.item time {
+  font-size: 14px;
+  color: var(--brown);
+}
+
+.item h3 {
+  font-size: 21px;
+  line-height: 1.22;
+}
+
+.item h3 a:hover {
+  color: var(--orange);
+}
+
+.all {
+  display: flex;
+  justify-content: center;
+  margin-top: 44px;
+}
+
+
+/* -- Отзывы -- */
+.track {
+  display: flex;
+  gap: 24px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  padding: 4px 2px 12px;
+  scrollbar-width: none;
+}
+
+.track::-webkit-scrollbar {
+  display: none;
+}
+
+.review {
+  margin: 0;
+  flex: 0 0 calc((100% - 48px) / 3);
+  scroll-snap-align: start;
+  background: var(--mist);
+  border-radius: 28px;
+  padding: 30px 28px;
+  min-height: 220px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
+  color: var(--brown);
+}
+
+.review q {
+  quotes: none;
+  font-size: 19px;
+  line-height: 1.4;
+  color: var(--navy);
+}
+
+.review b {
+  font-weight: 600;
+}
+
+.ctrl {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.ctrl button {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 0;
+  background: var(--steel);
+  color: var(--navy);
+  font-size: 22px;
+  cursor: pointer;
+}
+
+.ctrl button:hover {
+  background: var(--slate);
+  color: #fff;
+}
+
+
+/* -- Пушкинская карта -- */
+.card {
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.card p {
+  font-size: 21px;
+  font-weight: 600;
+  line-height: 1.35;
+  margin-bottom: 26px;
+}
+
+.card .btn {
+  min-width: 260px;
+}
+
+
+/* -- Полезные ссылки -- */
+.links {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.links section {
+  background: var(--mist);
+  padding: 32px 28px;
+  min-height: 210px;
+}
+
+.links h3 {
+  font: 500 20px var(--font-accent);
+  margin-bottom: 14px;
+}
+
+.links a {
+  display: block;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--steel);
+}
+
+.links a:hover {
+  color: var(--orange);
+}
+
+
+/* -- Карты / контакты -- */
+.map {
+  background: var(--mist);
+  height: 440px;
+}
+
+.map iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+
+/* -- Подвал -- */
+footer {
+  display: grid;
+  grid-template-columns: minmax(200px, 3fr) 9fr;
+  margin-top: 76px;
+}
+
+footer .brand {
+  min-height: 160px;
+}
+
+.foot {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr;
+  gap: 32px;
+  padding: 32px 40px;
+  font-size: 15px;
+  background: var(--sand);
+}
+
+.foot a {
+  display: block;
+  padding: 2px 0;
+}
+
+.foot a:hover {
+  text-decoration: underline;
+}
+
+.foot strong {
+  display: block;
+  margin-bottom: 6px;
+  font-family: var(--font-accent);
+  font-weight: 500;
+}
+
+
+/* -- Мобильная версия -- */
+@media (max-width: 860px) {
+
+  .top,
+  footer {
+    grid-template-columns: 1fr;
+  }
+
+  .top-main {
+    flex-direction: column;
+    padding: 20px;
+  }
+
+  .hero {
+    margin: 0;
+    min-height: 380px;
+  }
+
+  .slide {
+    padding: 32px 24px 56px;
+  }
+
+  .news,
+  .links,
+
+  .review {
+    flex-basis: 88%;
+  }
+
+  .map {
+    height: 320px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* СТРАНИЦА pushkinskaya-carta.html */
+.pushkin_menu {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 50px;
+  align-items: start;
+  padding: 0 32px;
+}
+
+/* САЙДБАР */
+
+.sidebar {
+  grid-column: 1;
+  justify-self: end;
+  width: 100%;
+  max-width: 280px;
+  position: sticky;
+  top: 30px;
+  background-color: var(--paper);
+  border: 1px solid var(--frame);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.sidebar h3 {
+  margin: 0;
+  padding: 14px 16px;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--navy);
+  border-bottom: 1px solid var(--frame);
+}
+
+.sidebar ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.sidebar a {
+  display: block;
+  padding: 11px 16px;
+  color: var(--navy);
+  text-decoration: none;
+  font-size: 14px;
+  line-height: 1.35;
+  transition: background-color 0.2s;
+}
+
+.sidebar a:hover {
+  color: var(--gold);
+}
+
+.sidebar a.active {
+  background-color: var(--sand);
+  border-color: var(--frame);
+  color: var(--navy);
+  font-weight: 500;
+}
+
+.sidebar li {
+  border-bottom: 1px solid var(--frame);
+}
+
+.sidebar li:last-child {
+  border-bottom: none;
+}
+
+.sidebar li:nth-child(odd) {
+  background-color: var(--frame);
+}
+
+/* КАРТОЧКИ МУЗЕЕВ */
+.museum-cards-grid {
+  grid-column: 2;
+  display: grid;
+  grid-template-columns: repeat(2, 400px);
+  gap: 24px;
+}
+
+/* Рамка и размеры самой карточки */
+.museum-card {
+  width: 400px;
+  border: 1px solid var(--frame);
+  border-radius: 8px;
+  overflow: hidden;
+  background-color: var(--paper);
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+/* Картинка в шапке карточки */
+.museum-card-img-top {
+  width: 100%;
+  height: 210px;
+  object-fit: cover;
+  display: block;
+  background-color: var(--paper);
+  transition: transform 0.3s ease;
+}
+
+.museum-card-img-top:hover {
+  transform: scale(1.1);
+}
+
+/* Внутренние отступы для текста */
+.museum-card-body {
+  padding: 20px;
+}
+
+/* Заголовок */
+.museum-card-title {
+  margin-top: 0;
+  margin-bottom: 12px;
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--navy);
+}
+
+/* Кнопка */
+.btn-solid.theme-primary {
+  display: inline-block;
+  padding: 10px 14px;
+  background-color: var(--orange);
+  color: var(--paper);
+  text-decoration: none;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 500;
+  transition: background-color 0.2s;
+}
+
+.btn-solid.theme-primary:hover {
+  background-color: var(--brown);
+}
+
+/* СТРАНИЦА about.html */
+.museum-tabs-box {
+  font-family: 'Golos Text', sans-serif;
+  width: 100%;
+  max-width: 1000px;
+  box-sizing: border-box;
+}
+
+/* Сетка кнопок сверху */
+.museum-tabs-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  width: 100%;
+  margin-bottom: 20px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #e0e0e0;
+  box-sizing: border-box;
+}
+
+/* Кнопка вкладки */
+.museum-tab-btn {
+  background-color: #f2f2f2;
+  color: #333;
+  border: none;
+  border-radius: 6px;
+  padding: 11px 18px;
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.museum-tab-btn:hover {
+  background-color: #e2e2e2;
+}
+
+.museum-tab-btn.active {
+  background-color: #b8602c;
+  color: #ffffff;
+}
+
+/* Единая ширина и минимальная высота для всех вкладок */
+.museum-tab-panel {
+  display: none;
+  width: 100%;
+  min-height: 400px;
+  background: #ffffff;
+  padding: 24px;
+  border-radius: 8px;
+  border: 1px solid #eaeaea;
+  line-height: 1.6;
+  box-sizing: border-box;
+}
+
+.museum-tab-panel.active {
+  display: block;
+}
+
+.museum-tab-panel h3 {
+  margin-top: 0;
+  margin-bottom: 16px;
+  font-size: 20px;
+  color: #222;
+}
+
+.museum-tab-panel>p {
+  text-indent: 28px;
+  margin-top: 0;
+  margin-bottom: 16px;
+  line-height: 1.65;
+  text-align: justify;
+}
+
+/* Раскрывающиеся списки для документов и отчетов */
+.museum-doc-item {
+  width: 100%;
+  border: 1px solid #e0e0e0;
+  border-radius: 6px;
+  margin-bottom: 10px;
+  padding: 12px 16px;
+  background: #fafafa;
+  box-sizing: border-box;
+}
+
+.museum-doc-item summary {
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.museum-doc-item p {
+  margin: 10px 0 0 0;
+  font-size: 14px;
+  color: #555;
+}
+
+.directors-list {
+  text-align: center;
+}
+
+.directors-list ul {
+  list-style: none;
+  padding: 0;
+  margin: 16px auto 24px auto;
+}
+
+.directors-list li {
+  display: flex;
+  justify-content: space-between;
+  max-width: 450px;
+  padding: 6px 0;
+  border-bottom: 1px dashed #e0e0e0;
+}
+
+.directors-list span:last-child {
+  color: #666;
+  font-weight: 500;
+}
+
+/* -- Плавные переходы между страницами -- */
+@keyframes pageIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+body {
+  animation: pageIn 0.35s ease-out;
+}
+
+body.page-leave {
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+/* -- Кнопка «Купить билеты» закреплена при прокрутке -- */
+.tickets-fixed {
+  position: fixed;
+  right: 24px;
+  top: 20px;
+  z-index: 1050;
+  box-shadow: 0 6px 18px rgba(27, 42, 56, 0.25);
+}
+
+.tickets-fixed:hover {
+  box-shadow: 0 8px 22px rgba(27, 42, 56, 0.35);
+}
+
+/* СТРАНИЦА about.html  */
+.pushkin_menu.about-menu {
+  grid-template-columns: 280px 1fr;
+  gap: 40px;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0;
+}
+
+/* Сайдбар растягивается на всю ширину своей колонки */
+.pushkin_menu.about-menu .sidebar {
+  justify-self: stretch;
+  max-width: none;
+}
+
+/* Блок вкладок занимает всю свободную ширину справа */
+.pushkin_menu.about-menu .museum-tabs-box {
+  max-width: 100%;
+}
+
+/* Мобильная версия: сайдбар сверху, вкладки снизу */
+@media (max-width: 860px) {
+  .pushkin_menu.about-menu {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding: 0 16px;
+  }
+
+  .pushkin_menu.about-menu .sidebar {
+    position: static;
+    max-width: none;
+  }
+}
+
+@media (max-width: 860px) {
+  .tickets-fixed {
+    position: static;
+    box-shadow: none;
+  }
+}
+
+.tickets-fixed:hover {
+  box-shadow: 0 8px 22px rgba(27, 42, 56, 0.35);
+}
+
+
+
+/* Seven primary sections and a menu button fixed to the viewport. */
+nav.museum-nav { display:block; background:var(--mist); padding:12px 16px; }
+.museum-nav a, .museum-nav-links a { color:var(--navy); padding:8px 12px; text-decoration:none; margin:0; font:16px/1.5 var(--font); }
+.museum-nav a:hover, .museum-nav a[aria-current], .museum-nav-links a:hover, .museum-nav-links a[aria-current] { background:var(--navy); color:white; border-radius:6px; }
+.museum-menu .museum-nav-toggle { position:fixed; top:12px; left:12px; z-index:2001; min-height:44px; }
+.museum-menu .museum-nav-links { position:fixed; top:66px; left:12px; z-index:2000; width:min(320px,calc(100vw - 24px)); max-height:calc(100dvh - 82px); overflow:auto; background:white; padding:12px; }
+.museum-menu .museum-nav-links a { display:block; white-space:normal; }
+.museum-menu [hidden] { display:none !important; }
+body { padding-top:64px; }
+@media(max-width:860px) { .museum-nav .container { justify-content:center; } }

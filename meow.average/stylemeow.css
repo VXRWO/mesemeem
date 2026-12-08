@@ -160,9 +160,13 @@ nav a {
   border-bottom: 2px solid transparent;
 }
 
-nav a:hover,
-nav a[aria-current] {
+nav a:hover {
   border-color: var(--gold);
+}
+
+nav a[aria-current] {
+  border-color: var(--orange);
+  color: var(--orange);
 }
 
 
@@ -409,41 +413,6 @@ h2.sec::after {
   border: 0;
 }
 
-.contacts {
-  background: var(--mist);
-  border-radius: var(--r);
-  display: grid;
-  grid-template-columns: 1fr 1.4fr;
-  overflow: hidden;
-}
-
-.contacts .info {
-  padding: 44px 40px;
-  display: grid;
-  gap: 18px;
-  align-content: center;
-}
-
-.contacts dt {
-  font-size: 14px;
-  color: var(--brown);
-}
-
-.contacts dd {
-  font-weight: 600;
-  font-size: 18px;
-  margin: 0;
-}
-
-.contacts a:hover {
-  color: var(--orange);
-}
-
-.contacts .m {
-  min-height: 360px;
-  background: var(--steel);
-}
-
 
 /* -- Подвал -- */
 footer {
@@ -506,17 +475,9 @@ footer .brand {
 
   .news,
   .links,
-  .contacts,
-  .foot {
-    grid-template-columns: 1fr;
-  }
 
   .review {
     flex-basis: 88%;
-  }
-
-  .contacts .info {
-    padding: 28px;
   }
 
   .map {
@@ -532,7 +493,7 @@ footer .brand {
   }
 }
 
-/* СТРАНИЦА pushkin_card.html */
+/* СТРАНИЦА pushkinskaya-carta.html */
 .pushkin_menu {
   display: grid;
   grid-template-columns: 1fr auto 1fr;
@@ -826,6 +787,7 @@ body.page-leave {
   gap: 40px;
   max-width: 1400px;
   margin: 0 auto;
+  padding: 0;
 }
 
 /* Сайдбар растягивается на всю ширину своей колонки */
@@ -862,4 +824,239 @@ body.page-leave {
 
 .tickets-fixed:hover {
   box-shadow: 0 8px 22px rgba(27, 42, 56, 0.35);
+}
+
+
+/* -- Афиша -- */
+.afisha .row {
+  margin-left: 0;
+  margin-right: 0;
+}
+
+.afisha-view {
+  position: relative;
+}
+
+.afisha-group {
+  display: none;
+}
+
+.afisha-group.on {
+  display: block;
+  animation: afishaIn 0.3s ease-out;
+}
+
+@keyframes afishaIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.afisha-date {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.afisha-date time {
+  display: inline-block;
+  font: 500 17px var(--font-accent);
+  color: var(--brown);
+  border-bottom: 2px solid var(--gold);
+  padding-bottom: 6px;
+}
+
+.afisha-card {
+  height: 100%;
+  background: var(--mist);
+  border-radius: 28px;
+  padding: 26px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.afisha-type {
+  align-self: flex-start;
+  font: 500 13px var(--font-accent);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--paper);
+  background: var(--slate);
+  border-radius: 999px;
+  padding: 5px 12px;
+}
+
+.afisha-card h3 {
+  font-size: 20px;
+  line-height: 1.25;
+}
+
+.afisha-card {
+  height: 100%;
+  min-height: 250px;
+  background: var(--mist);
+  border-radius: 28px;
+  padding: 26px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.afisha-time {
+  font-weight: 600;
+  font-size: 15px;
+  color: var(--orange);
+}
+
+.afisha-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  padding: 0 0 2px;
+  font-size: 28px;
+  line-height: 1;
+  background: var(--steel);
+  color: var(--navy);
+  opacity: 0.92;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.afisha-arrow:hover {
+  background: var(--slate);
+  color: #fff;
+  opacity: 1;
+}
+
+#afishaPrev {
+  left: -30px;
+}
+
+#afishaNext {
+  right: -30px;
+}
+
+.afisha-dots {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 24px;
+}
+
+.afisha-dots button {
+  border: 1px solid var(--frame);
+  background: var(--paper);
+  color: var(--brown);
+  border-radius: 999px;
+  padding: 7px 16px;
+  font: 500 14px var(--font-accent);
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+.afisha-dots button:hover {
+  background: var(--mist);
+}
+
+.afisha-dots button[aria-current="true"] {
+  background: var(--orange);
+  border-color: var(--orange);
+  color: #fff;
+}
+
+/* -- Время работы под афишей -- */
+.hours {
+  background: var(--sand);
+  border-radius: var(--r);
+  margin-top: 44px;
+  padding: 30px 36px;
+}
+
+.hours-title {
+  font: 500 clamp(20px, 2.2vw, 26px) var(--font-accent);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  margin: 0;
+}
+
+.hours-day {
+  font-size: 14px;
+  color: var(--brown);
+}
+
+.hours b {
+  font-size: 18px;
+}
+
+/* -- Галерея: 6 фото одинакового размера -- */
+.afisha-photos {
+  margin-top: 44px;
+}
+
+.afisha-photo {
+  margin: 0;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  background: var(--mist);
+  border: 2px dashed var(--steel);
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.afisha-photo figcaption {
+  font: 500 15px var(--font-accent);
+  color: var(--slate);
+}
+
+.afisha-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+@media (max-width: 860px) {
+  .afisha-view {
+    min-height: 0;
+  }
+
+  .afisha-arrow {
+    width: 44px;
+    height: 44px;
+    font-size: 24px;
+  }
+}
+
+@media (max-width: 860px) {
+  .afisha-view {
+    min-height: 0;
+  }
+
+  .afisha-arrow {
+    width: 44px;
+    height: 44px;
+    font-size: 24px;
+  }
+
+  #afishaPrev {
+    left: 4px;
+  }
+
+  #afishaNext {
+    right: 4px;
+  }
 }

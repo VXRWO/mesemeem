@@ -628,7 +628,7 @@ footer .brand {
   height: 210px;
   object-fit: cover;
   display: block;
-  background-color: var(--paper)
+  background-color: var(--paper);
   transition: transform 0.3s ease;
 }
 

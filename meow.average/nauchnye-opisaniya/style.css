@@ -810,7 +810,12 @@ nav.museum-nav { display:block; background:var(--mist); padding:12px 16px; }
 .museum-menu [hidden] { display:none !important; }
 body { padding-top:0; }
 header.top { background:var(--sand); color:var(--navy); }
-header.top > .brand { padding-top:72px; }
+header.top > .brand {
+  padding:16px 20px;
+  align-items:center;
+  justify-content:center;
+  align-self:stretch;
+}
 header.top > .top-main { background:var(--sand); color:var(--navy); }
 body > header:not([class]) { padding-top:72px; }
 footer { background:var(--sand); color:var(--navy); }

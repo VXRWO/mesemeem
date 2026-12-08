@@ -808,7 +808,16 @@ nav.museum-nav { display:block; background:var(--mist); padding:12px 16px; }
 .museum-menu .museum-nav-links { position:fixed; top:66px; left:12px; z-index:2000; width:min(320px,calc(100vw - 24px)); max-height:calc(100dvh - 82px); overflow:auto; background:white; padding:12px; }
 .museum-menu .museum-nav-links a { display:block; white-space:normal; }
 .museum-menu [hidden] { display:none !important; }
-body { padding-top:0; }
+body {
+  display:flex;
+  flex-direction:column;
+  min-height:100vh;
+  min-height:100dvh;
+  margin:0;
+  padding-top:0;
+}
+body > * { flex-shrink:0; }
+body > main { margin-bottom:48px; }
 header.top { background:var(--sand); color:var(--navy); }
 header.top > .brand {
   padding:16px 20px;
@@ -842,7 +851,8 @@ body > header.site-header {
 body > footer.site-footer {
   position:relative; inset:auto; float:none; width:100%; max-width:none;
   display:grid; grid-template-columns:minmax(200px,3fr) 9fr;
-  height:auto; margin:76px 0 0; padding:0;
+  height:auto; margin:auto 0 0; padding:0;
+  align-items:stretch; direction:ltr; flex-shrink:0;
   background:var(--sand); color:var(--navy); font:17px/1.55 var(--font);
 }
 .site-header .brand,.site-footer .brand { display:flex; background:var(--coal); text-decoration:none; }
@@ -852,7 +862,18 @@ body > footer.site-footer {
 .site-footer .foot { display:grid; grid-template-columns:1.4fr 1fr 1fr; gap:32px; padding:32px 40px; background:var(--sand); font:15px/1.55 var(--font); }
 .site-footer .foot a { color:var(--navy); text-decoration:none; }
 .site-footer .foot a:hover { text-decoration:underline; }
+body > footer.site-footer > .brand {
+  grid-column:1; grid-row:1; order:0; align-self:stretch;
+  margin:0; min-width:0; width:auto; padding:16px 20px;
+  align-items:center; justify-content:center; background:var(--coal);
+}
+body > footer.site-footer > .foot {
+  grid-column:2; grid-row:1; order:0; min-width:0; margin:0;
+  width:auto; color:var(--navy); background:var(--sand);
+  overflow-wrap:anywhere;
+}
 @media(max-width:860px) {
   body > header.site-header,body > footer.site-footer { grid-template-columns:1fr; }
+  body > footer.site-footer > .foot { grid-column:1; grid-row:2; }
   .site-footer .foot { grid-template-columns:1fr; gap:24px; padding:24px; }
 }

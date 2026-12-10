@@ -11,12 +11,12 @@ const C={navy:'1B2A38',orange:'C4582C',sand:'D9C9A3',paper:'F7F5EF',mist:'E8ECEF
 const W=13.333333,H=7.5;
 const out=path.resolve(__dirname,'../presentation');fs.mkdirSync(out,{recursive:true});
 const notes=[];
-function text(s,t,x,y,w,h,size=20,color=C.navy,bold=false,other={}){s.addText(t,{x,y,w,h,fontFace:'Arial',fontSize:size,color,bold,margin:0,breakLine:false,vertAlign:'mid',...other});}
+function text(s,t,x,y,w,h,size=20,color=C.navy,bold=false,other={}){s.addText(t,{x,y,w,h,fontFace:'Arial',fontSize:size,color,bold,margin:0,breakLine:false,valign:'mid',fit:'shrink',...other});}
 function rect(s,x,y,w,h,fill,line=fill,r=false){s.addShape(r?pptx.ShapeType.roundRect:pptx.ShapeType.rect,{x,y,w,h,rectRadius:0.14,fill:{color:fill},line:{color:line,width:0.7},radius:0.12});}
-function line(s,x,y,w,h,color=C.line){s.addShape(pptx.ShapeType.line,{x,y,w,h,line:{color,width:1.2}});}
+function line(s,x,y,w,h,color=C.line){s.addShape(pptx.ShapeType.line,{x,y:h<0?y+h:y,w,h:Math.abs(h),flipV:h<0,line:{color,width:1.2}});}
 function title(s,k,t,sub){text(s,k.toUpperCase(),0.55,0.34,11.8,0.24,10,C.orange,true,{charSpacing:1.5});text(s,t,0.55,0.85,12.2,0.76,30,C.navy,true);if(sub)text(s,sub,0.55,1.66,12.1,0.5,15,C.slate);}
 function slide(k,t,sub,note){const s=pptx.addSlide();s.background={color:C.paper};const n=pptx._slides.length;line(s,.55,7.02,12.2,0);text(s,'ЯКУТСКИЙ МУЗЕЙ / УСТРОЙСТВО САЙТА',.55,7.15,10,.18,9,C.slate);text(s,String(n).padStart(2,'0')+' / 12',11.9,7.11,.85,.25,10,C.slate,false,{align:'right'});if(t)title(s,k,t,sub);s.addNotes(note);notes.push({slide:n,title:t||'Сайт Якутского музея',note});return s;}
-function card(s,x,y,w,h,num,heading,body){rect(s,x,y,w,h,C.white,C.line,true);text(s,num,x+.24,y+.22,w-.48,.45,25,C.orange,true);text(s,heading,x+.24,y+.88,w-.48,.62,20,C.navy,true);text(s,body,x+.24,y+1.6,w-.48,h-1.82,16,C.slate,false,{valign:'top',paraSpaceAfterPt:10});}
+function card(s,x,y,w,h,num,heading,body){rect(s,x,y,w,h,C.white,C.line,true);text(s,num,x+.24,y+.22,w-.48,.45,25,C.orange,true);text(s,heading,x+.24,y+.88,w-.48,.85,20,C.navy,true);text(s,body,x+.24,y+1.9,w-.48,h-2.12,16,C.slate,false,{valign:'top',paraSpaceAfterPt:10});}
 function pill(s,t,x,y,w,color=C.navy){rect(s,x,y,w,.48,color,color,true);text(s,t,x+.1,y+.08,w-.2,.28,13,C.white,true,{align:'center'});}
 function code(s,t,x,y,w,h,size=17){rect(s,x,y,w,h,C.navy);text(s,t,x+.25,y+.22,w-.5,h-.44,size,C.white,false,{fontFace:'Consolas',valign:'top',breakLine:false});}
 function arrow(s,x,y,w){s.addShape(pptx.ShapeType.chevron,{x,y,w,h:.32,fill:{color:C.orange},line:{color:C.orange}});}
@@ -39,7 +39,8 @@ card(s,8.85,2.4,3.92,3.82,'03','Изучить коллекции','Фонды, 
 }
 {
 const s=slide('02 / Разделы','От главной страницы — к конкретному материалу','Навигация связывает обзорные страницы и подробные разделы.', 'Сайт устроен иерархически: общая навигация доступна на музейных страницах, а внутри разделов есть ссылки на подробные материалы. Папка филиалов содержит общую страницу списка и семь страниц отдельных музеев. В разделе «О музее» есть двенадцать вкладок. Фонды, антикоррупционные материалы и оценка качества объединяют несколько вложенных страниц.');
-pill(s,'ГЛАВНАЯ',4.85,2.35,3.6);line(s,6.65,2.85,0,.4,C.orange);line(s,2.55,3.25,8.2,0,C.orange);
+pill(s,'ГЛАВНАЯ',4.85,2.35,3.6);line(s,6.65,2.85,0,.4,C.orange);line(s,2.02,3.25,9.3,0,C.orange);
+for(let i=0;i<4;i++)line(s,2.02+i*3.1,3.25,0,.35,C.orange);
 const cols=[['О музее','12 вкладок\nИстория и документы\nПартнёры'],['Филиалы','Общий список\n7 страниц музеев\nИстория и фотографии'],['Посетителю','События и услуги\nПравила посещения\nПушкинская карта'],['Фонды и материалы','Коллекции\nВиртуальный музей\nНаучные описания']];
 cols.forEach((v,i)=>{const x=.55+i*3.1;rect(s,x,3.6,2.94,2.65,C.white,C.line,true);text(s,v[0],x+.2,3.85,2.54,.55,19,C.navy,true);text(s,v[1],x+.2,4.65,2.54,1.3,17,C.slate,false,{paraSpaceAfterPt:12});});
 }

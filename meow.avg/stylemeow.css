@@ -1,0 +1,302 @@
+/* СТРАНИЦА about.html */
+.museum-tabs-box {
+  font-family: 'Golos Text', sans-serif;
+  width: 100%;
+  max-width: 1000px;
+  margin-left: auto;
+  margin-right: auto;
+  box-sizing: border-box;
+}
+
+@@ -725,13 +726,15 @@
+}
+
+.directors-list {
+  width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+  text-align: center;
+}
+
+.directors-list ul {
+  list-style: none;
+  padding: 0;
+  margin: 16px auto 24px auto;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.directors-list li {
+@@ -753,6 +756,7 @@
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+@@ -790,6 +794,168 @@
+  padding: 0;
+}
+
+/* =============================
+   СТРАНИЦЫ ФИЛИАЛОВ МУЗЕЯ
+   ============================= */
+.filial-page {
+  max-width: 1240px;
+  padding-bottom: 48px;
+}
+
+.filial-back-link {
+  margin: 0 0 18px;
+  text-align: center;
+}
+
+.filial-back-link a {
+  color: var(--slate);
+  font-weight: 500;
+}
+
+.filial-back-link a:hover {
+  color: var(--orange);
+}
+
+.filial-switcher {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin: 0 auto 34px;
+  padding: 18px 0 24px;
+  border-bottom: 1px solid var(--frame);
+}
+
+.filial-switcher .filial-switch-btn,
+.filial-directory-card .filial-switch-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 10px 18px;
+  border: 1px solid var(--steel);
+  border-radius: 999px;
+  background: var(--mist);
+  color: var(--navy);
+  text-align: center;
+  font: 500 14px/1.35 var(--font-accent);
+  transition: background .2s, color .2s, border-color .2s;
+}
+
+.filial-switcher .filial-switch-btn:hover,
+.filial-directory-card .filial-switch-btn:hover {
+  border-color: var(--orange);
+  background: var(--orange);
+  color: var(--paper);
+}
+
+.filial-switcher .filial-switch-btn.active {
+  border-color: var(--orange);
+  background: var(--orange);
+  color: var(--paper);
+  cursor: default;
+}
+
+.filial-content {
+  max-width: 1000px;
+  margin: 0 auto;
+  color: var(--navy);
+}
+
+.filial-content p {
+  margin: 0 0 18px;
+  line-height: 1.75;
+  text-align: justify;
+}
+
+.filial-content img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 24px auto;
+  border-radius: 8px;
+}
+
+.filial-content iframe {
+  display: block;
+  width: 100%;
+  max-width: 860px;
+  min-height: 480px;
+  margin: 20px auto;
+  border: 0;
+}
+
+.filial-content table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 24px 0;
+}
+
+.filial-content td,
+.filial-content th {
+  padding: 10px 12px;
+  border: 1px solid var(--frame);
+  vertical-align: top;
+}
+
+.filial-content tr:nth-child(even) {
+  background: var(--mist);
+}
+
+.filial-directory {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.filial-directory-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+  min-height: 170px;
+  padding: 24px;
+  border: 1px solid var(--frame);
+  border-radius: 14px;
+  background: var(--mist);
+}
+
+.filial-directory-card h2 {
+  margin: 0;
+  font: 500 19px/1.4 var(--font-accent);
+}
+
+.filial-directory-card .filial-open-btn {
+  background: var(--orange);
+  color: var(--paper);
+  border-color: var(--orange);
+}
+
+@media (max-width: 700px) {
+  .filial-directory {
+    grid-template-columns: 1fr;
+  }
+
+  .filial-switcher {
+    justify-content: stretch;
+  }
+
+  .filial-switcher .filial-switch-btn {
+    flex: 1 1 100%;
+  }
+
+  .filial-content iframe {
+    min-height: 300px;
+  }
+
+  .filial-content p {
+    text-align: left;
+  }
+}
+
+/* Сайдбар растягивается на всю ширину своей колонки */
+.pushkin_menu.about-menu .sidebar {
+  justify-self: stretch;
+@@ -851,6 +1017,7 @@
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+@@ -1117,19 +1284,47 @@
+
+.museum-history-content {
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  min-width: 0;
+  max-width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+  box-sizing: border-box;
+}
+
+.museum-history-content img {
+  display: block;
+  width: auto !important;
+  max-width: 100% !important;
+  height: auto !important;
+  margin: 24px auto;
+  box-sizing: border-box;
+  object-fit: contain;
+  transform: none !important;
+}
+
+.museum-history-content > p {
+.museum-history-content>p {
+  text-align: justify;
+  line-height: 1.75;
+}
+
+.museum-history-content > p:has(+ .directors-list) {
+.museum-history-content>p:has(+ .directors-list) {
+  margin-bottom: 18px;
+}
+
+/* Абзацы с фотографиями */
+.museum-history-content p:has(> img) {
+  width: 100%;
+  max-width: 100%;
+  text-align: center;
+}
+
+.museum-history-content img.wp-image-4820,
+.museum-history-content img.wp-image-4822 {
+  width: 600px !important;
+  max-width: 100% !important;
+  height: auto !important;
+}
+
+.museum-history-content .directors-list {
+  max-width: 620px;
+  margin: 34px auto;
+@@ -1139,7 +1334,7 @@
+  background: #fcfaf8;
+}
+
+.museum-history-content .directors-list > p {
+.museum-history-content .directors-list>p {
+  margin-bottom: 14px;
+  color: var(--navy, #243746);
+  font-size: 18px;
+@@ -1154,8 +1349,8 @@
+  text-align: left;
+}
+
+.museum-history-content > p:has(+ .museum-history-table),
+.museum-history-content > p:has(+ table) {
+.museum-history-content>p:has(+ .museum-history-table),
+.museum-history-content>p:has(+ table) {
+  margin-top: 38px;
+  text-align: center;
+  text-indent: 0;
+@@ -1174,6 +1369,9 @@
+  color: #343b40;
+  font-size: 14px;
+  line-height: 1.6;
+  margin-left: auto;
+  margin-right: auto;
+  box-sizing: border-box;
+}
+
+.museum-history-table th,
+@@ -1231,4 +1429,4 @@
+  .museum-history-table td:first-child {
+    white-space: normal;
+  }
+}
+}

@@ -11,7 +11,7 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Noto+Sans+JP:wght@500&display=swap"
     rel="stylesheet">
-  
+
 
 <script defer src="../navigation.js"></script>
 <link rel="stylesheet" href="style.css">
@@ -31,7 +31,7 @@
 </header>
 
   <!-- Шапка -->
-  
+
 
   <!-- Меню -->
   <nav class="museum-nav" aria-label="Основное меню"><div class="container d-flex flex-wrap gap-2"><a href="../glavnaya/glavnaya.html">Главная</a>
@@ -566,9 +566,7 @@
         <!-- 3. Филиалы -->
         <div id="tab-filials" class="museum-tab-panel">
           <h3>Филиалы музея</h3>
-          <p><strong>Дом-музей «Якутская ссылка»</strong> — г. Якутск, ул. Ярославского, 5</p>
-          <p><strong>Мемориальный дом-музей М.К. Аммосова</strong> — г. Якутск, ул. Аммосова, 8</p>
-          <p>Сюда добавь остальные филиалы со старого сайта.</p>
+          <p><a href="../filialy/filialy.html">Все филиалы музея — история, фотографии и контакты</a></p>
         </div>
 
         <!-- 4. Друзья Якутского музея -->
@@ -580,7 +578,7 @@
         <!-- 5. Партнеры и спонсоры -->
         <div id="tab-sponsors" class="museum-tab-panel">
           <h3>Партнеры и спонсоры</h3>
-          <p>Список организаций-партнеров, меценатов и спонсоров музея.</p>
+          <p><a href="../partnery/partnery.html">Спонсоры, меценаты и партнёры музея</a></p>
         </div>
 
         <!-- 6. Учредительные документы -->
@@ -660,7 +658,7 @@
   </main>
 
   <!-- Подвал -->
-  
+
 
   <!-- Переключение вкладок -->
   <script>
@@ -678,6 +676,19 @@
       document.getElementById(tabId).classList.add('active');
       evt.currentTarget.classList.add('active');
     }
+
+    function openMuseumTabFromHash() {
+      var tabId = window.location.hash.slice(1);
+      var panel = document.getElementById(tabId);
+      if (!panel || !panel.classList.contains('museum-tab-panel')) return;
+      var button = Array.from(document.querySelectorAll('.museum-tab-btn')).find(function (item) {
+        return item.getAttribute('onclick') === "openMuseumTab(event, '" + tabId + "')";
+      });
+      if (button) openMuseumTab({ currentTarget: button }, tabId);
+    }
+
+    window.addEventListener('hashchange', openMuseumTabFromHash);
+    openMuseumTabFromHash();
   </script>
 
 
@@ -709,7 +720,3 @@
 </body>
 
 </html>
-
-</head>
-
-<body>

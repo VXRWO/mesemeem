@@ -35,7 +35,27 @@
 <a href="../posetitelyam/posetitelyam.html">Посетителям</a>
 <a href="../virtualnyj-muzej/virtualnyj-muzej.html">Виртуальный музей</a>
 <a href="../tem-fondi/fondy/fondy.html">Фонды</a>
-<a href="../izdaniya/izdaniya.html">Издания</a></div></nav>
+<a href="../izdaniya/izdaniya.html">Издания</a>
+<button type="button" class="theme-switch" aria-pressed="false" hidden>Стиль Guggenheim</button>
+</div></nav>
+<script>
+  const themeSwitch = document.querySelector('.theme-switch');
+  function setGalleryTheme(enabled) {
+    document.body.classList.toggle('gallery', enabled);
+    themeSwitch.setAttribute('aria-pressed', String(enabled));
+  }
+  try {
+    setGalleryTheme(localStorage.getItem('museum.home.gallery') === 'true');
+  } catch { /* Хранилище может быть отключено. */ }
+  themeSwitch.hidden = false;
+  themeSwitch.addEventListener('click', () => {
+    const enabled = !document.body.classList.contains('gallery');
+    setGalleryTheme(enabled);
+    try {
+      localStorage.setItem('museum.home.gallery', String(enabled));
+    } catch { /* Выбор действует до перезагрузки. */ }
+  });
+</script>
 <div class="museum-menu"><button class="museum-nav-toggle btn btn-dark" type="button" aria-expanded="false" aria-controls="museum-nav-links" hidden>☰ Меню</button><nav id="museum-nav-links" class="museum-nav-links shadow rounded" aria-label="Закреплённое меню" hidden><p class="menu-heading">Другие разделы музея</p><a href="../corrup/protivodeystvie-korrupcii/protivodeystvie-korrupcii.html">Противодействие коррупции</a>
 <a href="../detyam/detyam.html">Детям</a>
 <a href="../dokumenty/dokumenty.html">Документы</a>

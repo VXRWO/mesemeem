@@ -152,7 +152,6 @@ nav.home-nav {
   align-items: center;
   gap: 12px;
   padding: 12px 16px;
-  border-radius: 6px;
   text-wrap: pretty;
 }
 
@@ -199,7 +198,7 @@ nav.home-nav {
 :root {
   --navy: #1b2a38;
   --paper: #fff;
-  --accent: #93454d;
+  --accent: #C4582C;
   --orange: var(--accent);
   --gold: var(--accent);
   --brown: var(--navy);
@@ -263,6 +262,7 @@ body :is(.btn, .home-nav summary, .home-panel a, .afisha-dots button, .ctrl butt
 body :is(.btn, .home-nav summary, .home-panel a, .afisha-dots button, .ctrl button):is(:hover, :focus-visible, :active),
 body .home-nav details[open] summary {
   background: var(--accent);
+  border-radius: 999px;
   color: white;
   box-shadow: none;
 }
@@ -280,7 +280,7 @@ body .hero .slide .btn, body main .btn.soft { border: 1px solid currentColor; }
   text-align: center;
 }
 .hours.row > * { margin-top: 0; }
-.hours .hours-day, .afisha-date time, .afisha-time { color: var(--accent); }
+.hours .hours-day, .afisha-date time, .afisha-time, .review figcaption b { color: var(--accent); }
 .hours b { color: var(--navy); }
 .afisha-card, .review, .afisha-photo, .links section { border: 1px solid var(--frame); }
 
@@ -502,7 +502,7 @@ html { scroll-padding-top: 200px; }
   font-size: 12px;
   font-weight: 600;
 }
-#language-options [aria-pressed="true"] { color: var(--accent); background: #f7edef; }
+#language-options [aria-pressed="true"] { color: var(--accent); background: color-mix(in srgb, var(--accent) 10%, white); }
 #language-options [aria-pressed="true"]::after { content: "\2713"; margin-left: auto; }
 #language-options button:is(:hover, :focus-visible) { background: var(--accent); color: white; }
 .sections-toggle { display: none; }
@@ -535,8 +535,8 @@ html { scroll-padding-top: 200px; }
 }
 
 .footer-logo, .site-header .brand img {
-  background: white;
-  border-radius: 50%;
+  background: transparent;
+  border-radius: 0;
   object-fit: contain;
 }
 .footer-logo {
@@ -571,13 +571,39 @@ html { scroll-padding-top: 200px; }
   .home-nav .nav-tickets, .sections-toggle { font-size: 14px; padding-inline: 6px; }
 }
 
-.afisha-date {
+.afisha-dots { margin: 0 0 16px; }
+.afisha-view {
   display: grid;
-  place-items: center;
-  min-height: 56px;
-  padding-inline: 58px;
+  grid-template-columns: auto minmax(0, 1fr) auto;
 }
-/* Override the shared carousel's inline vertical centering. */
-.afisha-view .afisha-arrow { top: 28px !important; }
-#afishaPrev { left: 2px; }
-#afishaNext { right: 2px; }
+/* Все даты занимают одни и те же ячейки. Высоту задаёт самый высокий набор карточек. */
+.afisha-view .afisha-group {
+  display: contents;
+  visibility: hidden;
+  animation: none;
+}
+.afisha-view .afisha-group.on { visibility: visible; }
+.afisha-date { grid-area: 1 / 1 / 2 / -1; }
+.afisha-group > .row {
+  grid-area: 2 / 2;
+  margin-top: 0;
+  row-gap: 1rem;
+}
+.afisha-group > .row > div { margin-top: 0; }
+.afisha-view .afisha-arrow {
+  position: static;
+  transform: none;
+  grid-row: 2;
+  align-self: center;
+}
+#afishaPrev { grid-column: 1; }
+#afishaNext { grid-column: 3; }
+.afisha-time {
+  margin-top: auto;
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 575px) {
+  .afisha-view .afisha-arrow { width: 32px; }
+  .afisha-group > .row > div { padding-inline: 2px; }
+  .afisha-card { padding: 16px; }
+}

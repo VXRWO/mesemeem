@@ -29,7 +29,6 @@ document.addEventListener("click", function (event) {
   var groups = [].slice.call(document.querySelectorAll('.afisha-group'));
   if (!groups.length) return;
 
-  var view = document.getElementById('afishaView');
   var dotsBox = document.querySelector('.afisha-dots');
   var prevBtn = document.getElementById('afishaPrev');
   var nextBtn = document.getElementById('afishaNext');
@@ -45,25 +44,6 @@ document.addEventListener("click", function (event) {
     dotsBox.appendChild(b);
   });
 
-  // Выравниваем стрелки по карточкам.
-  function placeArrows() {
-    var group = view.querySelector('.afisha-group.on');
-    if (!group) return;
-    var row = group.querySelector('.row');
-    if (!row) return;
-
-    // На мобильных положение задаёт CSS.
-    if (window.matchMedia('(max-width: 860px)').matches) {
-      prevBtn.style.top = '';
-      nextBtn.style.top = '';
-      return;
-    }
-
-    var center = row.offsetTop + row.offsetHeight / 2;
-    prevBtn.style.top = center + 'px';
-    nextBtn.style.top = center + 'px';
-  }
-
   function go(n) {
     i = (n + groups.length) % groups.length;
     groups.forEach(function (group, k) {
@@ -72,13 +52,10 @@ document.addEventListener("click", function (event) {
     [].forEach.call(dotsBox.children, function (b, k) {
       b.setAttribute('aria-current', k === i);
     });
-    placeArrows();
   }
 
   prevBtn.onclick = function () { go(i - 1); };
   nextBtn.onclick = function () { go(i + 1); };
 
-  window.addEventListener('resize', placeArrows);
-  window.addEventListener('load', placeArrows);
   go(0);
 })();

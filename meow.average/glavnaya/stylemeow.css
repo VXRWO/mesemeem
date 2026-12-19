@@ -381,7 +381,11 @@ body > footer.site-footer { display: block; }
   grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
 }
-.site-header .title { font-size: clamp(16px, 1.4vw, 22px); text-wrap: balance; }
+.site-header .title {
+  font-size: clamp(16px, 1.4vw, 22px);
+  text-wrap: balance;
+  text-transform: none;
+}
 .header-tools {
   display: flex;
   align-items: center;

@@ -260,11 +260,15 @@ body :is(.btn, .home-nav summary, .home-panel a, .afisha-dots button, .ctrl butt
 
 
 body :is(.btn, .home-nav summary, .home-panel a, .afisha-dots button, .ctrl button):is(:hover, :focus-visible, :active),
+body .home-nav a.nav-tickets,
 body .home-nav details[open] summary {
   background: var(--accent);
   border-radius: 999px;
   color: white;
   box-shadow: none;
+}
+body .home-nav a.nav-tickets:is(:hover, :focus-visible) {
+  background: color-mix(in srgb, var(--accent) 85%, black);
 }
 .home-nav a:is(:hover, :focus-visible) .new-mark { color: white; }
 .hero .dots button:is(:hover, :focus-visible)::before { background: var(--accent); }

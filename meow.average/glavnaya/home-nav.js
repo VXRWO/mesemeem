@@ -128,3 +128,23 @@ function dismissSearch(event) {
 }
 document.addEventListener('click', dismissSearch);
 document.addEventListener('focusin', dismissSearch);
+
+const breadcrumbs = document.querySelector('.breadcrumbs');
+if (breadcrumbs) {
+  const tabs = document.querySelector('.museum-tabs-nav button.museum-tab-btn');
+  if (tabs && document.getElementById('tab-history')) {
+    function showCurrentTab() {
+      const active = document.querySelector('.museum-tab-panel.active');
+      const button = document.querySelector('.museum-tabs-nav button.active');
+      if (!active || !button) return;
+      breadcrumbs.lastElementChild.textContent = button.textContent.trim();
+      for (const link of homeNav.querySelectorAll('.current-section a[href*="#tab-"]')) {
+        if (link.hash === '#' + active.id) link.setAttribute('aria-current', 'page');
+        else link.removeAttribute('aria-current');
+      }
+    }
+    tabs.parentElement.addEventListener('click', showCurrentTab);
+    window.addEventListener('hashchange', showCurrentTab);
+    showCurrentTab();
+  }
+}

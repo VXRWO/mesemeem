@@ -1,6 +1,8 @@
 /* Общая тема и стили всех страниц филиалов. */
 @import url("../stylemeow.css");
 
+.filial-page.filial-detail { --content-width: 1240px; }
+
 .filial-page {
   max-width: 1240px;
   padding-bottom: 48px;

@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ГБУ РС(Я) «Якутский государственный объединенный музей истории и культуры народов Севера им. Ем. Ярославского»</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Noto+Sans+JP:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="sticky-head">
+<header class="top site-header">
+  <a class="brand" href="../glavnaya/glavnaya.html" aria-label="Якутский музей — на главную">
+    <img src="../announcements/лого%20в%20белом.png" alt="">
+    <span>Якутский<br>музей</span>
+  </a>
+  <div class="top-main">
+    <div class="title">Якутский государственный объединённый музей истории и культуры народов Севера им. Ем. Ярославского</div>
+  </div>
+  <div class="header-tools">
+    <button class="tool-pill" id="vision-toggle" type="button" disabled aria-label="Режим для слабовидящих" title="Режим для слабовидящих пока недоступен">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12Q12 -3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3.3"/></svg>
+    </button>
+    <button type="button" class="tool-pill language-picker" aria-label="Язык: Русский" aria-controls="language-options" aria-expanded="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M3 9h18M3 15h18"/></svg>
+      <span aria-hidden="true">РУ</span>
+      <svg class="language-chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="m3 6 5 5 5-5"/></svg>
+    </button>
+    <div id="language-options" role="group" aria-label="Выбор языка" hidden>
+      <button type="button" data-code="РУ" aria-pressed="true">Русский</button>
+      <button type="button" data-code="EN" aria-pressed="false">Английский</button>
+      <button type="button" data-code="САХ" aria-pressed="false">Саха</button>
+    </div>
+    <button class="tool-pill" id="search-toggle" type="button" aria-expanded="false" aria-controls="museum-search" aria-label="Поиск по сайту" title="Поиск по сайту">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg>
+    </button>
+    <form id="museum-search" role="search" action="https://yakutmuseum.ru/" method="get" hidden>
+      <input type="search" name="s" placeholder="Поиск по сайту" aria-label="Поисковый запрос" required>
+      <button class="tool-pill" type="submit">Найти</button>
+    </form>
+  </div>
+</header>
+
+
+<!-- Меню -->
+<nav class="museum-nav home-nav" aria-label="Основное меню">
+  <button class="sections-toggle" type="button" aria-expanded="false">Разделы музея</button>
+  <details class="current-section" name="home-sections">
+    <summary>О музее</summary>
+    <div class="home-panel">
+      <a href="../o-muzee/o-muzee.html#tab-history"><span>История музея<sup class="new-mark" aria-hidden="true">*</sup></span></a>
+      <a href="../o-muzee/o-muzee.html#tab-staff"><span>Руководство и инструкции<sup class="new-mark" aria-hidden="true">*</sup></span></a>
+      <a href="../filialy/filialy.html"><span>Филиалы<sup class="new-mark" aria-hidden="true">*</sup></span></a>
+      <a href="../partnery/partnery.html"><span>Партнёры и спонсоры<sup class="new-mark" aria-hidden="true">*</sup></span></a>
+      <a href="../dokumenty/dokumenty.html"><span>Документы<sup class="new-mark" aria-hidden="true">*</sup></span></a>
+      <a href="../press-centr/press-centr.html"><span>Пресс-центр<sup class="new-mark" aria-hidden="true">*</sup></span></a>
+    </div>
+  </details>
+  <details name="home-sections">
+    <summary>Выставки и события</summary>
+    <div class="home-panel">
+      <a href="../postoyannye-ekspozicii/postoyannye-ekspozicii.html"><span>Постоянные экспозиции<sup class="new-mark" aria-hidden="true">*</sup></span></a>
+      <a href="../vyezdnye-vystavki/vyezdnye-vystavki.html"><span>Выездные выставки<sup class="new-mark" aria-hidden="true">*</sup></span></a>
+      <a href="../tem-sobytia/sobytiya.html"><span>Архив выставок и мероприятий<sup class="new-mark" aria-hidden="true">*</sup></span></a>
+    </div>
+  </details>
+  <details name="home-sections">
+    <summary>Посетителям</summary>
+    <div class="home-panel">
+      <a href="../pravila-poseshheniya/pravila-poseshheniya.html"><span>Правила посещения музея<sup class="new-mark" aria-hidden="true">*</sup></span></a>
+      <a href="../posetitelyam/posetitelyam.html"><span>Билеты, льготы и услуги<sup class="new-mark" aria-hidden="true">*</sup></span></a>
+      <a href="../detyam/detyam.html"><span>Музей детям<sup class="new-mark" aria-hidden="true">*</sup></span></a>
+      <a href="../dopolnitelnoe-obrazovanie/dopolnitelnoe-obrazovanie.html"><span>Дополнительное образование<sup class="new-mark" aria-hidden="true">*</sup></span></a>
+      <a href="../dostupnyj-muzej/dostupnyj-muzej.html"><span>Доступный музей<sup class="new-mark" aria-hidden="true">*</sup></span></a>
+      <a href="../obratnaya-svyaz/obratnaya-svyaz.html"><span>Обратная связь<sup class="new-mark" aria-hidden="true">*</sup></span></a>
+      <a href="../voprosy/voprosy.html"><span>Часто задаваемые вопросы<sup class="new-mark" aria-hidden="true">*</sup></span></a>
+    </div>
+  </details>
+  <details name="home-sections">
+    <summary>Виртуальный музей</summary>
+    <div class="home-panel">
+      <a href="../virtualnye-vystavki/virtualnye-vystavki.html"><span>Выставки<sup class="new-mark" aria-hidden="true">*</sup></span></a>
+      <a href="../virtualnye-ekskursii/virtualnye-ekskursii.html"><span>Экскурсии<sup class="new-mark" aria-hidden="true">*</sup></span></a>
+      <a href="../virtualnye-tury/virtualnye-tury.html"><span>Туры<sup class="new-mark" aria-hidden="true">*</sup></span></a>
+      <a href="../master-klassy/master-klassy.html"><span>Мастер-классы<sup class="new-mark" aria-hidden="true">*</sup></span></a>
+      <a href="../tem-fondi/muzei-3d.html"><span>Музейные предметы в 3D<sup class="new-mark" aria-hidden="true">*</sup></span></a>
+    </div>
+  </details>
+  <details name="home-sections">
+    <summary>Музейное собрание</summary>
+    <div class="home-panel">
+      <a href="../tem-fondi/fondy.html"><span>О собрании и концепция комплектования<sup class="new-mark" aria-hidden="true">*</sup></span></a>
+      <a href="../priroda-severa/priroda-severa.html"><span>Природа и палеонтология Севера<sup class="new-mark" aria-hidden="true">*</sup></span></a>
+      <a href="../tem-fondi/grafika-i-arheologiya.html"><span>Археология и древнейшие пласты истории<sup class="new-mark" aria-hidden="true">*</sup></span></a>
+      <a href="../tem-fondi/kollekciya-odezhdy.html"><span>Этнография и традиционная культура народов Якутии<sup class="new-mark" aria-hidden="true">*</sup></span></a>
+      <a href="../tem-fondi/istoricheskaya-kollekciya.html"><span>История освоения Севера<sup class="new-mark" aria-hidden="true">*</sup></span></a>
+      <a href="../voennaya-istoriya/voennaya-istoriya.html"><span>Военная история Якутии<sup class="new-mark" aria-hidden="true">*</sup></span></a>
+      <a href="../personalii/personalii.html"><span>Персоналии<sup class="new-mark" aria-hidden="true">*</sup></span></a>
+      <a href="../tem-fondi/kollekciya-dokumentov.html"><span>Общественная и политическая жизнь<sup class="new-mark" aria-hidden="true">*</sup></span></a>
+      <a href="../iskusstvo/iskusstvo.html"><span>Искусство, архитектура и дизайн<sup class="new-mark" aria-hidden="true">*</sup></span></a>
+      <a href="../izdaniya/izdaniya.html"><span>Издания<sup class="new-mark" aria-hidden="true">*</sup></span></a>
+      <a href="../tem-fondi/kollekciya-hraniteley.html"><span>Хранители рассказывают<sup class="new-mark" aria-hidden="true">*</sup></span></a>
+    </div>
+  </details>
+  <a class="btn nav-tickets" href="../payment.html">Купить билеты</a>
+</nav>
+</div>
+<script src="../glavnaya/home-nav.js" defer></script>
+<nav class="breadcrumbs" aria-label="Путь к странице">
+  <a href="../glavnaya/glavnaya.html">Главная</a>
+  <span>О музее</span>
+  <a href="protivodeystvie-korrupcii.html">Противодействие коррупции</a>
+  <span aria-current="page">Нормативные правовые акты</span>
+</nav>
+<main class="wrapper container">
+<div class="page">
+		<div class="left">
+            <div class="page-menu">
+            <div class="menu-protivodejstvie-korruptsii-container"><ul id="menu-protivodejstvie-korruptsii" class="menu"><li id="menu-item-2295" class="menu-item menu-item-type-post_type menu-item-object-page current-menu-item page_item page-item-2292 current_page_item menu-item-2295"><a href="https://yakutmuseum.ru/anti-corruption/acts/" aria-current="page">Нормативные правовые и иные акты в сфере противодействия коррупции</a></li>
+<li id="menu-item-2362" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-2362"><a href="https://yakutmuseum.ru/anti-corruption/antikorruptsionnaya-ekspertiza/">Антикоррупционная экспертиза</a></li>
+<li id="menu-item-2363" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-2363"><a href="https://yakutmuseum.ru/anti-corruption/metodicheskie-materialy/">Методические материалы</a></li>
+<li id="menu-item-2364" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-2364"><a href="https://yakutmuseum.ru/anti-corruption/formy-dokumentov-svyazannyh-s-protivodejstviem-korruptsii-dlya-zapolneniya/">Формы документов, связанных с противодействием коррупции, для заполнения</a></li>
+<li id="menu-item-2365" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-2365"><a href="https://yakutmuseum.ru/anti-corruption/lokalnye-normativnye-akty-gbu-rs-ya-yakutskij-gosudarstvennyj-obedinennyj-muzej-istorii-i-kultury-narodov-severa-im-e-m-yaroslavskogo/">Локальные нормативные акты ГБУ РС (Я) «Якутский государственный объединенный музей истории и культуры народов севера им. Е.М. Ярославского»</a></li>
+<li id="menu-item-2367" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-2367"><a href="https://yakutmuseum.ru/anti-corruption/obratnaya-svyaz-dlya-soobshheniya-o-faktah-korruptsij/">Обратная связь для сообщения о фактах коррупций</a></li>
+</ul></div>            </div>
+        </div>
+		<div class="single-body page-body">
+					<div class="single-title page-title">Нормативные правовые и иные акты в сфере противодействия коррупции</div>
+			<div class="single-hr page-hr"></div>
+			<div class="single-content content page-content"><h4>Федеральные законы</h4>
+<ol>
+<li><a href="http://pravo.gov.ru/proxy/ips/?docbody=&amp;nd=102364257&amp;pid=actbr_331&amp;s" target="_blank" rel="noopener noreferrer">Федеральный закон от 22 декабря 2014 года № 431-ФЗ “О внесении изменений в отдельные законодательные акты Российской Федерации по вопросам противодействия коррупции”</a></li>
+<li><a href="http://pravo.gov.ru/proxy/ips/?searchres=&amp;bpas=cd00000&amp;intelsearch=%D4%E5%E4%E5%F0%E0%EB%FC%ED%FB%E9+%E7%E0%EA%EE%ED+%EE%F2+29.12.2012+%B9280-%D4%C7&amp;sort=-1" target="_blank" rel="noopener noreferrer">Федеральный закон Российской Федерации от 29 декабря 2012 г. № 280-ФЗ&nbsp;“О внесении изменений в отдельные законодательные акты Российской Федерации в части создания прозрачного механизма оплаты труда руководителей государственных (муниципальных) учреждений и представления руководителями этих учреждений сведений о доходах, об имуществе и обязательствах имущественного характера”</a></li>
+<li><a href="http://pravo.gov.ru/proxy/ips/?docbody=&amp;nd=102165163&amp;pid=actbr_331&amp;sid=itm_38675" target="_blank" rel="noopener noreferrer">Федеральный закон от 7 мая 2013 года № 79-ФЗ “О запрете отдельным категориям лиц открывать и иметь счета (вклады), хранить наличные денежные средства и ценности в иностранных банках, расположенных за пределами территории Российской Федерации, владеть и (или) пользоваться иностранными финансовыми инструментами”</a></li>
+<li><a href="http://pravo.gov.ru/proxy/ips/?docbody=&amp;nd=102161338&amp;pid=actbr_331&amp;sid=itm_42729" target="_blank" rel="noopener noreferrer">Федеральный закон от 3 декабря 2012 года № 231-ФЗ “О внесении изменений в отдельные законодательные акты Российской Федерации в связи с принятием Федерального закона “О контроле за соответствием расходов лиц, замещающих государственные должности, и иных лиц их доходам”</a></li>
+<li><a href="http://pravo.gov.ru/proxy/ips/?docbody=&amp;nd=102161337&amp;pid=actbr_331&amp;sid=itm_32561" target="_blank" rel="noopener noreferrer">Федеральный закон от 3 декабря 2012 года № 230-ФЗ “О контроле за соответствием расходов лиц, замещающих государственные должности, и иных лиц их доходам”</a></li>
+<li><a href="http://pravo.gov.ru/proxy/ips/?docbody=&amp;nd=102152260&amp;pid=actbr_331&amp;sid=itm_16139" target="_blank" rel="noopener noreferrer">Федеральный закон от 21 ноября 2011 года № 329-ФЗ “О внесении изменений в отдельные законодательные акты Российской Федерации в связи с совершенствованием государственного управления в области противодействия коррупции”</a></li>
+<li><a href="http://pravo.gov.ru/proxy/ips/?docbody=&amp;nd=102131168&amp;pid=actbr_331&amp;sid=itm_1599" target="_blank" rel="noopener noreferrer">Федеральный закон от 17 июля 2009 года № 172-ФЗ “Об антикоррупционной экспертизе нормативных правовых актов”</a></li>
+<li><a href="http://pravo.gov.ru/proxy/ips/?docbody=&amp;nd=102126658&amp;pid=actbr_331&amp;sid=itm_17156" target="_blank" rel="noopener noreferrer">Федеральный закон от 25 декабря 2008 года № 274-ФЗ “О внесении изменений в отдельные законодательные акты Российской Федерации в связи с принятием Федерального закона “О противодействии коррупции”</a></li>
+<li><a href="http://pravo.gov.ru/proxy/ips/?docbody=&amp;nd=102126657&amp;pid=actbr_331&amp;sid=itm_60591" target="_blank" rel="noopener noreferrer">Федеральный закон от 25 декабря 2008 года № 273-ФЗ “О противодействии коррупции”</a></li>
+<li><a href="http://www.pravo.gov.ru/" target="_blank" rel="noopener noreferrer">Переход на официальный интернет-портал правовой информации pravo.gov.ru</a></li>
+</ol>
+<h4>Указы Президента Российской Федерации</h4>
+<ol>
+<li><a href="http://pravo.gov.ru/proxy/ips/?docbody=&amp;nd=102353813&amp;pid=actbr_331_15881&amp;sid=itm_57571" target="_blank" rel="noopener noreferrer">Указ Президента Российской Федерации от 23 июня 2014 года № 460 “Об утверждении формы справки о доходах, расходах, об имуществе и обязательствах имущественного характера и внесении изменений в некоторые акты Президента Российской Федерации”</a></li>
+<li><a href="http://pravo.gov.ru/proxy/ips/?docbody=&amp;nd=102353809&amp;pid=actbr_331_15881&amp;sid=itm_11120" target="_blank" rel="noopener noreferrer">Указ Президента Российской Федерации от 23 июня 2014 года № 453 “О внесении изменений в некоторые акты Президента Российской Федерации по вопросам противодействия коррупции”</a></li>
+<li><a href="http://pravo.gov.ru/proxy/ips/?docbody=&amp;nd=102348935&amp;pid=actbr_331_15881&amp;sid=itm_7122" target="_blank" rel="noopener noreferrer">Указ Президента Российской Федерации от 11 апреля 2014 года № 226 “О Национальном плане противодействия коррупции на 2014 – 2015 годы”</a></li>
+<li><a href="http://pravo.gov.ru/proxy/ips/?docbody=&amp;nd=102166580&amp;pid=actbr_331_15881&amp;sid=itm_63779" target="_blank" rel="noopener noreferrer">Указ Президента Российской Федерации от 8 июля 2013 года № 613 “Вопросы противодействия коррупции”</a></li>
+<li><a href="http://pravo.gov.ru/proxy/ips/?docbody=&amp;nd=102164305&amp;pid=actbr_331_15881&amp;sid=itm_55828" target="_blank" rel="noopener noreferrer">Указ Президента Российской Федерации от 2 апреля 2013 года № 310 “О мерах по реализации отдельных положений Федерального закона “О контроле за соответствием расходов лиц, замещающих государственные должности, и иных лиц их доходам”</a></li>
+<li><a href="http://pravo.gov.ru/proxy/ips/?docbody=&amp;nd=102164304&amp;pid=actbr_331_15881&amp;sid=itm_9987" target="_blank" rel="noopener noreferrer">Указ Президента Российской Федерации от 2 апреля 2013 года № 309 “О мерах по реализации отдельных положений Федерального закона “О противодействии коррупции”</a></li>
+<li><a href="http://pravo.gov.ru/proxy/ips/?docbody=&amp;nd=102154482&amp;pid=actbr_331_15881&amp;sid=itm_798" target="_blank" rel="noopener noreferrer">Указ Президента Российской Федерации от 13 марта 2012 года № 297 “О Национальном плане противодействия коррупции на 2012-2013 годы и внесении изменений в некоторые акты Президента Российской Федерации по вопросам противодействия коррупции”</a></li>
+<li><a href="http://pravo.gov.ru/proxy/ips/?docbody=&amp;nd=102140280&amp;pid=actbr_331_15881&amp;sid=itm_30161" target="_blank" rel="noopener noreferrer">Указ Президента Российской Федерации от 21 июля 2010 года № 925 “О мерах по реализации отдельных положений Федерального закона “О противодействии коррупции”</a></li>
+<li><a href="http://pravo.gov.ru/proxy/ips/?docbody=&amp;nd=102139510&amp;pid=actbr_331_15881&amp;sid=itm_3596" target="_blank" rel="noopener noreferrer">Указ Президента Российской Федерации от 1 июля 2010 года № 821 “О комиссиях по соблюдению требований к служебному поведению федеральных государственных служащих и урегулированию конфликта интересов”</a></li>
+<li><a href="http://pravo.gov.ru/proxy/ips/?docbody=&amp;nd=102137438&amp;pid=actbr_331_15881&amp;sid=itm_51806" target="_blank" rel="noopener noreferrer">Указ Президента Российской Федерации от 13 апреля 2010 года № 460 “О Национальной стратегии противодействия коррупции и Национальном плане противодействия коррупции на 2010-2011 годы”</a></li>
+<li><a href="http://pravo.gov.ru/proxy/ips/?docbody=&amp;nd=102132592&amp;pid=actbr_331_15881&amp;sid=itm_62999" target="_blank" rel="noopener noreferrer">Указ Президента Российской Федерации от 21 сентября 2009 года № 1066 “О проверке достоверности и полноты сведений, представляемых гражданами, претендующими на замещение государственных должностей российской федерации, и лицами, замещающими государственные должности российской федерации, и соблюдения ограничений лицами, замещающими государственные должности российской федерации”</a></li>
+<li><a href="http://pravo.gov.ru/proxy/ips/?docbody=&amp;nd=102132591&amp;pid=actbr_331_15881&amp;sid=itm_4503" target="_blank" rel="noopener noreferrer">Указ Президента Российской Федерации от 21 сентября 2009 года № 1065 “О проверке достоверности и полноты сведений, представляемых гражданами, претендующими на замещение должностей федеральной государственной службы, и федеральными государственными служащими, и соблюдения федеральными государственными служащими требований к служебному поведению”</a></li>
+<li><a href="http://pravo.gov.ru/proxy/ips/?docbody=&amp;nd=102129669&amp;pid=actbr_331_15881&amp;sid=itm_41466" target="_blank" rel="noopener noreferrer">Указ Президента Российской Федерации от 18 мая 2009 года № 559 “О представлении гражданами, претендующими на замещение должностей федеральной государственной службы, и федеральными государственными служащими сведений о доходах, об имуществе и обязательствах имущественного характера”</a></li>
+<li><a href="http://pravo.gov.ru/proxy/ips/?docbody=&amp;nd=102129668&amp;pid=actbr_331_15881&amp;sid=itm_37579" target="_blank" rel="noopener noreferrer">Указ Президента Российской Федерации от 18 мая 2009 года № 558 “О представлении гражданами, претендующими на замещение государственных должностей Российской Федерации, и лицами, замещающими государственные должности Российской Федерации, сведений о доходах, об имуществе и обязательствах имущественного характера”</a></li>
+<li><a href="http://pravo.gov.ru/proxy/ips/?docbody=&amp;nd=102129667&amp;pid=actbr_331_15881&amp;sid=itm_31092" target="_blank" rel="noopener noreferrer">Указ Президента Российской Федерации от 18 мая 2009 года № 557 “Об утверждении перечня должностей федеральной государственной службы, при назначении на которые граждане и при замещении которых федеральные государственные служащие обязаны представлять сведения о своих доходах, об имуществе и обязательствах имущественного характера, а также сведения о доходах, об имуществе и обязательствах имущественного характера своих супруги (супруга) и несовершеннолетних детей”</a></li>
+<li><a href="http://pravo.gov.ru/proxy/ips/?docbody=&amp;nd=102122053&amp;intelsearch=%D3%EA%E0%E7+%CF%F0%E5%E7%E8%E4%E5%ED%F2%E0+%D0%EE%F1%F1%E8%E9%F1%EA%EE%E9+%D4%E5%E4%E5%F0%E0%F6%E8%E8+%EE%F2+19.05.2008+%B9+815" target="_blank" rel="noopener noreferrer">Указ Президента Российской Федерации от 19.05.2008 № 815 “О мерах по противодействию коррупции”&nbsp;</a></li>
+<li><a href="http://pravo.gov.ru/proxy/ips/?docbody=&amp;nd=102129671" target="_blank" rel="noopener noreferrer">Указ Президента Российской Федерации от 18 мая 2009 г. № 561&nbsp;“Об утверждении порядка размещения сведений о доходах, об имуществе и обязательствах имущественного характера лиц, замещающих государственные должности Российской Федерации, федеральных государственных служащих и членов их семей на официальных сайтах федеральных государственных органов и государственных органов субъектов Российской Федерации и предоставления этих сведений общероссийским средствам массовой информации для опубликования”</a></li>
+<li><a href="http://pravo.gov.ru/proxy/ips/?docbody=&amp;nd=102077440&amp;intelsearch=%D3%EA%E0%E7+%CF%F0%E5%E7%E8%E4%E5%ED%F2%E0+%D0%EE%F1%F1%E8%E9%F1%EA%EE%E9+%D4%E5%E4%E5%F0%E0%F6%E8%E8+%EE%F2+12.08.2002+%B9+885" target="_blank" rel="noopener noreferrer">Указ Президента Российской Федерации от 12.08.2002 № 885 “Об утверждении общих принципов служебного поведения государственных служащих”</a></li>
+<li><a href="http://www.pravo.gov.ru/" target="_blank" rel="noopener noreferrer">Переход на официальный интернет-портал правовой информации pravo.gov.ru</a></li>
+</ol>
+<p><span style="font-family: 'Times New Roman', serif;"><span style="font-size: medium;"><b>Постановления Правительства РФ</b></span></span></p>
+<ol>
+<li>
+<p align="justify"><a href="https://yakutmuseum.ru/app/uploads/2017/12/Postanovlenie-Pravitelstva-RF-ot-13_03_2013-N-207-red_-ot.pdf">Постановление Правительства РФ от 13.03.2013 N 207 «Об утверждении Правил проверки достоверности и полноты сведений о доходах, об имуществе и обязательствах имущественного характера, представляемых гражданами, претендующими на замещение должностей руководителей федеральных государственных учреждений, и лицами, замещающими эти должности»</a></p>
+</li>
+<li>
+<p align="justify"><a href="https://yakutmuseum.ru/app/uploads/2017/12/Postanovlenie-Pravitelstva-RF-ot-05_07_2013-N-568-O-raspro.pdf">Постановление Правительства РФ от 05.07.2013 N 568 «О распространении на отдельные категории граждан ограничений, запретов и обязанностей, установленных Федеральными законами «О противодействии коррупции»</a></p>
+</li>
+<li>
+<p align="justify"><a href="https://yakutmuseum.ru/app/uploads/2017/12/Postanovlenie-Pravitelstva-RF-ot-09_01_2014-N-10-red_-ot-1.pdf">Постановление Правительства РФ от 09.01.2014 N 10 «О порядке сообщения отдельными категориями лиц о получении подарка в связи с протокольными мероприятиями, служебными командировками и другими официальными мероприятиями, участие в которых связано с исполнением ими служебных (должностных) обязанностей, сдачи и оценки подарка, реализации (выкупа) и зачисления средств, вырученных от его реализации»</a></p>
+</li>
+<li>
+<p align="justify"><a href="https://yakutmuseum.ru/app/uploads/2017/12/Postanovlenie-Pravitelstva-RF-ot-06_11_2014-N-1164-O-vnese.pdf">Постановление Правительства РФ от 06.11.2014 N 1164 «О внесении изменений в некоторые акты Правительства Российской Федерации»</a></p>
+</li>
+<li>
+<p align="justify"><a href="https://yakutmuseum.ru/app/uploads/2017/12/Postanovlenie-Pravitelstva-RF-ot-21_01_2015-N-29-Ob-utverzh.pdf">Постановление Правительства РФ от 21.01.2015 N 29 «Об утверждении Правил сообщения работодателем о заключении трудового или гражданско-правового договора на выполнение работ (оказание услуг) с гражданином, замещавшим должности государственной или муниципальной службы, перечень которых устанавливается нормативными правовыми актами Российской Федерации»</a></p>
+</li>
+</ol>
+<p><span style="font-family: 'Times New Roman', serif;"><span style="font-size: medium;"><b>Указы Главы РС(Я)</b></span></span></p>
+<ol>
+<li>
+<p align="justify"><a href="https://yakutmuseum.ru/app/uploads/2017/12/Zakon-Respubliki-Saha-YAkutiya-ot-19_02_2009-668-Z-N-227-IV.pdf">Закон Республики Саха (Якутия) от 19.02.2009 668-З N 227-IV «О противодействии коррупции в Республике Саха (Якутия)»</a></p>
+</li>
+<li>
+<p align="justify"><a href="https://yakutmuseum.ru/app/uploads/2017/12/Ukaz-Prezidenta-RSYA-ot-16_01_2010-N-1792-red_-ot-09_10_20.pdf">Указ Президента РС(Я) от 16.01.2010 N 1792 «О представлении гражданами, претендующими на замещение должностей государственной гражданской службы Республики Саха (Якутия), и государственными гражданскими служащими Республики Саха (Якутия) сведений о доходах, об имуществе и обязательствах имущественного характера»</a></p>
+</li>
+<li>
+<p align="justify"><a href="https://yakutmuseum.ru/app/uploads/2017/12/Ukaz-Prezidenta-RSYA-ot-16_01_2010-N-1793-red_-ot-09_10_20.pdf">Указ Президента РС(Я) от 16.01.2010 N 1793 «О представлении гражданами, претендующими на замещение государственных должностей Республики Саха (Якутия), и лицами, замещающими государственные должности Республики Саха (Якутия), сведений о доходах, об имуществе и обязательствах имущественного характера»</a></p>
+</li>
+<li>
+<p align="justify"><a href="https://yakutmuseum.ru/app/uploads/2017/12/Ukaz-Prezidenta-RSYA-ot-16_01_2010-N-1794-red_-ot-09_10_20.pdf">Указ Президента РС(Я) от 16.01.2010 N 1794 «О проверке достоверности и полноты сведений, представляемых гражданами, претендующими на замещение должностей государственной гражданской службы Республики Саха (Якутия), и государственными гражданскими служащими Республики Саха (Якутия), и соблюдения государственными гражданскими служащими Республики Саха (Якутия) требований к служебному поведению»</a></p>
+</li>
+<li>
+<p align="justify"><a href="https://yakutmuseum.ru/app/uploads/2017/12/Ukaz-Prezidenta-RSYA-ot-20_09_2010-N-261-red_-ot-08_05_201.pdf">Указ Президента РС(Я) от 20.09.2010 N 261 «О комиссиях по соблюдению требований к служебному поведению государственных гражданских служащих Республики Саха (Якутия) и урегулированию конфликта интересов»</a></p>
+</li>
+<li>
+<p align="justify"><a href="https://yakutmuseum.ru/app/uploads/2017/12/Ukaz-Prezidenta-RSYA-ot-17_11_2010-N-358-red_-ot-05_11_201.pdf">Указ Президента РС(Я) от 17.11.2010 N 358 «О Республиканской комиссии по соблюдению требований к служебному поведению государственных гражданских служащих Республики Саха (Якутия) и урегулированию конфликта интересов»</a></p>
+</li>
+<li>
+<p align="justify"><a href="https://yakutmuseum.ru/app/uploads/2017/12/Ukaz-Prezidenta-RSYA-ot-16_01_2010-N-1795-red_-ot-28_12_20.pdf">Указ Президента РС(Я) от 16.01.2010 N 1795 «О проверке достоверности и полноты сведений, представляемых гражданами, претендующими на замещение государственных должностей Республики Саха (Якутия), и лицами, замещающими государственные должности Республики Саха (Якутия), и соблюдения ограничений лицами, замещающими государственные должности Республики Саха (Якутия)»</a></p>
+</li>
+<li>
+<p align="justify"><a href="https://yakutmuseum.ru/app/uploads/2017/12/Ukaz-Prezidenta-RSYA-ot-28_03_2013-N-1975-red_-ot-19_03_20.pdf">Указ Президента РС(Я) от 28.03.2013 N 1975 «О проверке достоверности и полноты сведений о доходах, об имуществе и обязательствах имущественного характера, представляемых гражданами, претендующими на замещение должностей руководителей государственных учреждений Республики Саха (Якутия), и лицами, замещающими эти должности»</a></p>
+</li>
+<li>
+<p align="justify"><a href="https://yakutmuseum.ru/app/uploads/2017/12/Ukaz-Prezidenta-RSYA-ot-03_04_2013-N-1992-red_-ot-19_03_20.pdf">Указ Президента РС(Я) от 03.04.2013 N 1992 «О представлении лицом, поступающим на работу на должность руководителя государственного учреждения Республики Саха (Якутия), а также руководителем государственного учреждения Республики Саха (Якутия) сведений о своих доходах, об имуществе и обязательствах имущественного характера и о доходах, об имуществе и обязательствах имущественного характера супруги (супруга) и несовершеннолетних детей»</a></p>
+</li>
+<li>
+<p align="justify"><a href="https://yakutmuseum.ru/app/uploads/2017/12/Ukaz-Prezidenta-RSYA-ot-27_06_2013-N-2126-red_-ot-10_10_20.pdf">Указ Президента РС(Я) от 27.06.2013 №2126 «О реализации Указа Президента Российской Федерации от 02.04.2013 №309 «О мерах по реализации отдельных положений Федерального закона «О противодействии коррупции»</a></p>
+</li>
+<li>
+<p align="justify"><a href="https://yakutmuseum.ru/app/uploads/2017/12/Ukaz-Prezidenta-RSYA-ot-04_04_2014-N-2558-red_-ot-23_04_20.pdf">Указ Президента РС(Я) от 04.04.2014 N 2558 «Об утверждении Положения о порядке сообщения отдельными категориями лиц о получении подарка в связи с их должностным положением или исполнением ими служебных (должностных) обязанностей, сдачи и оценки подарка, реализации (выкупа) и зачисления средств, вырученных от его реализации»</a></p>
+</li>
+<li>
+<p align="justify"><a href="https://yakutmuseum.ru/app/uploads/2017/12/Ukaz-Glavy-RSYA-ot-10_10_2014-N-48-O-vnesenii-izmenenij-v.pdf">Указ Главы РС(Я) от 10.10.2014 №48 «О внесении изменений в отдельные указы Президента Республики Саха (Якутия) по вопросам противодействия коррупции»</a></p>
+</li>
+<li>
+<p align="justify"><a href="https://yakutmuseum.ru/app/uploads/2017/12/Rasporyazhenie-Glavy-RSYA-ot-02_06_2016-N-528-RG-O-Plane-pro.pdf">Распоряжение Главы РС(Я) от 02.06.2016 N 528-РГ «О Плане противодействия коррупции в Республике Саха (Якутия) на 2016 – 2017 годы”</a></p>
+</li>
+</ol>
+<p><span style="font-family: 'Times New Roman', serif;"><span style="font-size: medium;"><b>Приказы Министерства культуры и духовного развития РС(Я)</b></span></span></p>
+<ol>
+<li>
+<p align="justify"><a href="https://yakutmuseum.ru/appuploads/2017/12/02_02_2011-33.pdf">Приказ Министерства культуры и духовного развития РС(Я) от 02.02.2011 №33 «Об утверждении нормативно-правовых актов о порядке передачи подарков, полученных лицами замещающих государственные должности РС(Я) и должности государственной гражданской службы РС(Я)»</a></p>
+</li>
+<li>
+<p align="justify"><a href="https://yakutmuseum.ru/app/uploads/2017/12/02_09_2014-3411.pdf">Приказ Министерства культуры и духовного развития РС(Я) от 02.09.2014 №341 «Об утверждении плана противодействия коррупции в Министерстве культуры и духовного развития РС(Я) на 2014-2015 годы»</a></p>
+</li>
+<li>
+<p align="justify"><a href="https://yakutmuseum.ru/app/uploads/2017/12/24_09_2014-372.pdf">Приказ Министерства культуры и духовного развития РС(Я) от 24.09.2014 №372 «О комиссии по соблюдению требований к служебному поведению государственных гражданских служащих и урегулированию конфликта интересов Министерства культуры и духовного развития РС(Я)»</a></p>
+</li>
+<li>
+<p align="justify"><a href="https://yakutmuseum.ru/app/uploads/2017/12/08_10_2014-386.pdf">Приказ Министерства культуры и духовного развития РС(Я) от 08.10.2014 №386 «О внесении изменений в приказ Министерства культуры и духовного развития РС(Я) от 02.02.2011 №33 «Об утверждении нормативно-правовых актов о порядке передачи подарков, полученных лицами замещающих государственные должности РС(Я) и должности государственной гражданской службы РС(Я)»</a></p>
+</li>
+<li>
+<p align="justify"><a href="https://yakutmuseum.ru/app/uploads/2017/12/10.10.2014-389.pdf">Приказ Министерства культуры и духовного развития РС(Я) от 10.10.2014 №389 «Об утверждении Положения «О проверке достоверности и полноты сведений, представляемых гражданами, претендующими на замещение должностей государственной гражданской службы РС(Я) в Министерстве культуры и духовного развития РС(Я) и государственными гражданскими служащими РС(Я) требований к служебному поведению»</a></p>
+</li>
+<li>
+<p align="justify"><a href="https://yakutmuseum.ru/app/uploads/2017/12/28.10.2015-69.pdf">Приказ Министерства культуры и духовного развития РС(Я) от 28.10.2015 №69 «О квалификационных требованиях к должностным лицам кадровых служб, ответственным за работу по профилактике коррупционных и иных правонарушений»</a></p>
+</li>
+<li>
+<p align="justify"><a href="https://yakutmuseum.ru/app/uploads/2017/12/11.05.2016-182.pdf">Приказ Министерства культуры и духовного развития РС(Я) от 11.05.2016 №182 «Об утверждении плана противодействия коррупции в Министерстве культуры и духовного развития РС(Я) на 2016-2017 годы»</a></p>
+</li>
+<li>
+<p align="justify"><a href="https://yakutmuseum.ru/app/uploads/2017/12/12.08.2016-338.pdf">Приказ Министерства культуры и духовного развития РС(Я) от 12.08.2016 №338 «Об утверждении Положения о порядке уведомления представителя нанимателя (работодателя) о фактах обращения в целях склонения государственного гражданского служащего Министерства культуры и духовного развития РС(Я) к совершению коррупционных правонарушений, регистрации уведомлений и организации проверки этих сведений»</a></p>
+</li>
+<li>
+<p align="justify"><a href="https://yakutmuseum.ru/app/uploads/2017/12/30.03.2015-102.pdf">Приказ Министерства культуры и духовного развития РС(Я) от 30.03.2015 №102 «О Комиссии по противодействию коррупции в Министерстве культуры и духовного развития РС(Я)»</a></p>
+</li>
+</ol>
+</div>
+				</div>
+    </div>
+
+</main>
+<script src="../meowjs.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-intro">
+      <div class="footer-brand">
+        <a class="footer-logo" href="../glavnaya/glavnaya.html" aria-label="Якутский музей — на главную"><img src="../announcements/лого%20в%20белом.png" alt=""></a>
+      </div>
+      <p class="footer-name">Государственное бюджетное учреждение культуры Республики Саха (Якутия) «Якутский государственный объединённый музей истории и культуры народов Севера им. Ем. Ярославского»</p>
+    </div>
+
+    <div class="footer-columns">
+      <div class="footer-brand">
+        <p class="footer-motto"><a href="../glavnaya/glavnaya.html" aria-label="Тепло в холоде — на главную">ТЕПЛО В ХОЛОДЕ</a></p>
+        <p>Первый музей Якутии.</p>
+      </div>
+      <div>
+        <h2>Контакты</h2>
+        <address>
+          <p>677000, Республика Саха (Якутия),<br>г. Якутск, пр. Ленина, 5/2</p>
+          <a href="tel:+74112343527">Тел. (4112) 34 35 27</a>
+          <a href="tel:+74112425174">(4112) 42 51 74 <span>(для СМИ и посетителей)</span></a>
+          <a href="mailto:museum1887@gov14.ru">museum1887@gov14.ru</a>
+        </address>
+      </div>
+      <div class="footer-actions">
+        <h2>Посетителям</h2>
+        <a class="btn" href="../pravila-poseshheniya/pravila-poseshheniya.html">Правила посещения музея</a>
+        <a class="btn" href="../posetitelyam/posetitelyam.html">О билетах, льготах и услугах</a>
+        <a class="btn" href="https://yakutmuseum.ru/questions/">Часто задаваемые вопросы</a>
+      </div>
+      <div>
+        <h2>Мы в сети</h2>
+        <a href="https://vk.com/yakutmuseum">ВКонтакте</a>
+        <a href="https://max.ru/id1435030820_gos">MAX</a>
+        <a href="https://rutube.ru/channel/25608786/">Rutube</a>
+        <a href="https://ok.ru/group/70000000624645">Одноклассники</a>
+      </div>
+    </div>
+
+    <div class="footer-legal">
+      <p>Якутский музей является обладателем исключительных прав на все изображения интерьеров и музейных предметов из собрания Якутского музея, а также на все изображения и текстовую информацию, которые размещены на официальном сайте.</p>
+      <div class="footer-meta">
+        <span>© 1887–2026. Якутский музей</span>
+        <a href="../dokumenty/dokumenty.html">Нормативные документы</a>
+        <a href="https://yakutmuseum.ru/sitemap.xml">Карта сайта</a>
+        <span class="age-rating" aria-label="Для детей от пяти лет" role="img">5+</span>
+      </div>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

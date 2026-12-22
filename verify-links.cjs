@@ -14,7 +14,7 @@ function audit() {
   for (const file of files) {
     const html = fs.readFileSync(file, 'utf8').replace(/<!--[\s\S]*?-->/g, '');
     const relative = path.relative(root, file).replaceAll('\\', '/');
-    if (/<\s+a\b|<ahref\b|<\/\s+a\b/i.test(html)) errors.push({ file: relative, error: 'Malformed anchor tag' });
+    if (/<\s+a\b|<ahref\b|<\/\s+a\b|<\/?а(?=[\s>])/i.test(html)) errors.push({ file: relative, error: 'Malformed anchor tag' });
     for (const tag of html.matchAll(/<a\b[^>]*>/gi)) {
       const attr = tag[0].match(/\bhref\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/i);
       if (!attr) continue; // Named anchors are valid without href.

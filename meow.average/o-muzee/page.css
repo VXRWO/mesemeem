@@ -171,7 +171,7 @@ body.page-leave {
 
 /* О музее */
 .pushkin_menu.about-menu {
-  grid-template-columns: 280px 1fr;
+  grid-template-columns: 280px minmax(0, 1fr);
   gap: 40px;
   max-width: 1400px;
   margin: 0 auto;
@@ -186,15 +186,26 @@ body.page-leave {
 
 /* Область вкладок */
 .pushkin_menu.about-menu .museum-tabs-box {
+  min-width: 0;
   max-width: 100%;
+}
+
+.about-menu .museum-tab-panel {
+  overflow-x: auto;
+  overflow-wrap: anywhere;
+}
+
+.about-menu .museum-tab-btn {
+  max-width: 100%;
+  white-space: normal;
 }
 
 /* Мобильные вкладки */
 @media (max-width: 860px) {
   .pushkin_menu.about-menu {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 24px;
-    padding: 0 16px;
+    padding: 0;
   }
 
   .pushkin_menu.about-menu .sidebar {

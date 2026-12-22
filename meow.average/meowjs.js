@@ -13,7 +13,8 @@ document.addEventListener("click", function (event) {
 
   // Сохраняем стандартные переходы и новые вкладки.
   if (link.target === "_blank" || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-  if (href.charAt(0) === "#") return;
+  if (link.protocol !== location.protocol || link.hasAttribute("download")) return;
+  if (link.hash && link.href.split("#")[0] === location.href.split("#")[0]) return;
   if (/^(https?:)?\/\//.test(href) && link.host !== location.host) return;
 
   // Переход с затуханием.

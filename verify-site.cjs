@@ -19,17 +19,25 @@ for(const file of files){
  const html=fs.readFileSync(file,'utf8');
  const localStyles=[...html.matchAll(/<link\b[^>]*>/g)].filter(m=>/rel=["']stylesheet["']/.test(m[0])).map(m=>m[0].match(/href=["']([^"']+)["']/)?.[1]).filter(h=>h&&!/^(https?:)?\/\//.test(h));
  const themes=localStyles.map(h=>checkCss(path.resolve(path.dirname(file),h)));
- // Payment is a standalone page with its own inline styles and no museum navigation.
- if(file===path.join(root,'payment.html'))continue;
  if(!themes.some(Boolean))errors.push(file+': shared theme missing');
- const nav=html.match(/<nav class="museum-nav"[\s\S]*?<\/nav>/)?.[0]||'';
- const side=html.match(/<nav id="museum-nav-links"[\s\S]*?<\/nav>/)?.[0]||'';
- if((side.match(/<a /g)||[]).length!==12)errors.push(file+': additional menu links missing');
- for(const m of side.matchAll(/href="([^"]+)"/g))if(!fs.existsSync(path.resolve(path.dirname(file),m[1])))errors.push(file+': sidebar '+m[1]);
+ const own=localStyles.filter(h=>path.basename(h)===h);
+ if(!own.length)errors.push(file+': missing page stylesheet');
+ const menu=html.match(/<nav class="museum-nav home-nav"[^]*?<\/nav>/)?.[0]||'';
+ if((menu.match(/<details\b/g)||[]).length!==5 || !menu.includes('sections-toggle'))errors.push(file+': missing home sections');
+ for(const panel of menu.matchAll(/<details\b[^]*?<\/details>/g)){
+  if(!panel[0].includes('<a '))errors.push(file+': empty section');
+ }
+ for(const link of menu.matchAll(/<a\b[^>]*>/g)){
+  if(!/href="(?!https?:)[^"]+\.html(?:#[^"]+)?"/.test(link[0]))errors.push(file+': expected local page '+link[0]);
+ }
+ const script=html.match(/src="([^"]*home-nav\.js)"/)?.[1];
+ if(!script||!fs.existsSync(path.resolve(path.dirname(file),script)))errors.push(file+': missing navigation script');
+ if(file===path.join(root,'payment.html'))continue;
+ if(file!==path.join(root,'glavnaya','glavnaya.html')){
+  const index=html.match(/<details class="section-index">[^]*?<\/details>/)?.[0]||'';
+  if((index.match(/<a /g)||[]).length!==19)errors.push(file+': section links missing');
+ }
  if(path.basename(file)==='index.html')errors.push(file+': generic filename');
- if((nav.match(/<a /g)||[]).length!==7)errors.push(file+': seven links required');
- for(const m of nav.matchAll(/href="([^"]+)"/g))if(!fs.existsSync(path.resolve(path.dirname(file),m[1])))errors.push(file+': '+m[1]);
- for(const m of html.matchAll(/(?:href|src)="([^"]+)"/g))if(!/^(https?:)?\/\//.test(m[1])&&/(?:style(?:meow)?\.css|navigation\.js)$/.test(m[1])&&!fs.existsSync(path.resolve(path.dirname(file),m[1])))errors.push(file+': '+m[1]);
  if(!html.includes('bootstrap@5.3.3/dist/css/bootstrap.min.css')||!html.includes('bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js')||!html.includes('container'))errors.push(file+': Bootstrap/container missing');
 }
 console.log(JSON.stringify({pages:files.length,errors},null,2));

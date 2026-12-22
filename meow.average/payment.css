@@ -1,0 +1,42 @@
+@import url("stylemeow.css");
+
+
+
+.payment {
+  width: min(360px, calc(100% - 40px));
+  margin: 64px auto;
+  padding: 24px;
+  border-radius: 12px;
+  background: white;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+}
+
+.payment h1 {
+  margin-top: 0;
+}
+
+.payment label {
+  display: block;
+  margin: 14px 0 6px;
+  font-weight: bold;
+}
+
+.payment input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px;
+  border: 1px solid #ccd3da;
+  border-radius: 6px;
+}
+
+.payment button {
+  width: 100%;
+  margin-top: 18px;
+  padding: 12px;
+  border: 0;
+  border-radius: 6px;
+  color: white;
+  background: var(--orange);
+  font-size: 16px;
+  cursor: pointer;
+}

@@ -13,7 +13,8 @@ body.page-leave{opacity:0;transition:opacity .25s ease}
 
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Noto+Sans+JP:wght@500&display=swap">
-</head><body>
+<link rel="stylesheet" href="../search.css">
+</head><body id="page-top">
 <div class="sticky-head">
 <header class="top site-header">
   <a class="brand" href="../glavnaya/glavnaya.html" aria-label="Якутский музей — на главную">
@@ -40,8 +41,8 @@ body.page-leave{opacity:0;transition:opacity .25s ease}
     <button class="tool-pill" id="search-toggle" type="button" aria-expanded="false" aria-controls="museum-search" aria-label="Поиск по сайту" title="Поиск по сайту">
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg>
     </button>
-    <form id="museum-search" role="search" action="https://yakutmuseum.ru/" method="get" hidden>
-      <input type="search" name="s" placeholder="Поиск по сайту" aria-label="Поисковый запрос" required>
+    <form id="museum-search" role="search" autocomplete="off" novalidate hidden>
+      <input type="search" name="s" maxlength="100" placeholder="Поиск по сайту" aria-label="Поисковый запрос" required>
       <button class="tool-pill" type="submit">Найти</button>
     </form>
   </div>
@@ -70,7 +71,7 @@ body.page-leave{opacity:0;transition:opacity .25s ease}
       <a href="../tem-sobytia/sobytiya.html"><span>Архив выставок и мероприятий</span></a>
     </div>
   </details>
-  <details class="current-section" name="home-sections">
+  <details class="current-section" name="home-sections" open>
     <summary>Посетителям</summary>
     <div class="home-panel">
       <a href="../pravila-poseshheniya/pravila-poseshheniya.html" aria-current="page"><span>Правила посещения музея</span></a>
@@ -112,12 +113,10 @@ body.page-leave{opacity:0;transition:opacity .25s ease}
 </nav>
 </div>
 <script src="../glavnaya/home-nav.js" defer></script>
+<script src="../search-index.js" defer></script>
+<script src="../search.js" defer></script>
 
-<nav class="breadcrumbs" aria-label="Путь к странице">
-  <a href="../glavnaya/glavnaya.html">Главная</a>
-  <span>Посетителям</span>
-  <span aria-current="page">Правила посещения музея</span>
-</nav>
+
 <main class="container py-4"><h1>Правила посещения</h1>
 <ul><li><a href="https://yakutmuseum.ru/pravila-poseshheniya/yakutskij-muzej/">Правила посещения Якутского музея</a></li><li><a href="https://yakutmuseum.ru/doma-muzeya-yakutskaya-ssylka/">Правила посещения дома-музея «Якутская ссылка»</a></li><li><a href="https://yakutmuseum.ru/pravila-poseshheniya-memorialnogo-doma-muzeya-m-k-ammosova/">Правила посещения мемориального дома-музея М.К. Аммосова</a></li><li><a href="https://yakutmuseum.ru/pravila-poseshheniya-respublikanskogo-muzeya-istorii-gosudarstvennosti-respubliki-saha-yakutiya-im-m-k-ammosova/">Правила посещения Республиканского музея истории государственности Республики Саха (Якутия) им. М.К. Аммосова</a></li><li><a href="https://yakutmuseum.ru/pravila-poseshheniya-muzeya-gosudarstvennosti-respubliki-saha-yakutiya-im-p-a-ojunskogo/">Правила посещения музея государственности Республики Саха (Якутия) им. П.А. Ойунского</a></li><li><a href="https://yakutmuseum.ru/pravila-poseshheniya-muzeya-gosudarstvennosti-respubliki-saha-yakutiya-im-i-n-barahova/">Правила посещения музея государственности Республики Саха (Якутия) им. И.Н. Барахова</a></li><li><a href="https://yakutmuseum.ru/pravila-poseshheniya-cherkehskogo-istoriko-memorialnogo-muzeya-yakutskaya-politicheskaya-ssylka/">Правила посещения Черкехского историко-мемориального музея «Якутская политическая ссылка»</a></li><li><a href="https://yakutmuseum.ru/pravila-poseshheniya-obekta-etnograficheskij-kompleks-yakutskaya-yurta/">Правила посещения объекта «Этнографический комплекс «Якутская юрта»</a></li></ul>
 </main>
@@ -150,16 +149,16 @@ body.page-leave{opacity:0;transition:opacity .25s ease}
       </div>
       <div class="footer-actions">
         <h2>Посетителям</h2>
-        <a class="btn" href="../pravila-poseshheniya/pravila-poseshheniya.html">Правила посещения музея</a>
+        <a class="btn" href="#page-top">Правила посещения музея</a>
         <a class="btn" href="../posetitelyam/posetitelyam.html">О билетах, льготах и услугах</a>
-        <a class="btn" href="https://yakutmuseum.ru/questions/">Часто задаваемые вопросы</a>
+        <a class="btn" href="../voprosy/voprosy.html">Часто задаваемые вопросы</a>
       </div>
       <div>
         <h2>Мы в сети</h2>
-        <a href="https://vk.com/yakutmuseum">ВКонтакте</a>
-        <a href="https://max.ru/id1435030820_gos">MAX</a>
-        <a href="https://rutube.ru/channel/25608786/">Rutube</a>
-        <a href="https://ok.ru/group/70000000624645">Одноклассники</a>
+        <a target="_blank" rel="noopener noreferrer" href="https://vk.com/yakutmuseum">ВКонтакте</a>
+        <a target="_blank" rel="noopener noreferrer" href="https://max.ru/id1435030820_gos">MAX</a>
+        <a target="_blank" rel="noopener noreferrer" href="https://rutube.ru/channel/25608786/">Rutube</a>
+        <a target="_blank" rel="noopener noreferrer" href="https://ok.ru/group/70000000624645">Одноклассники</a>
       </div>
     </div>
 
@@ -168,7 +167,7 @@ body.page-leave{opacity:0;transition:opacity .25s ease}
       <div class="footer-meta">
         <span>© 1887–2026. Якутский музей</span>
         <a href="../dokumenty/dokumenty.html">Нормативные документы</a>
-        <a href="https://yakutmuseum.ru/sitemap.xml">Карта сайта</a>
+        <a href="../karta-sajta/karta-sajta.html">Карта сайта</a>
         <span class="age-rating" aria-label="Для детей от пяти лет" role="img">5+</span>
       </div>
     </div>

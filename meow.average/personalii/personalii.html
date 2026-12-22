@@ -13,6 +13,7 @@ body.page-leave{opacity:0;transition:opacity .25s ease}
 
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Noto+Sans+JP:wght@500&display=swap">
+<link rel="stylesheet" href="../search.css">
 </head><body>
 <div class="sticky-head">
 <header class="top site-header">
@@ -40,8 +41,8 @@ body.page-leave{opacity:0;transition:opacity .25s ease}
     <button class="tool-pill" id="search-toggle" type="button" aria-expanded="false" aria-controls="museum-search" aria-label="Поиск по сайту" title="Поиск по сайту">
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg>
     </button>
-    <form id="museum-search" role="search" action="https://yakutmuseum.ru/" method="get" hidden>
-      <input type="search" name="s" placeholder="Поиск по сайту" aria-label="Поисковый запрос" required>
+    <form id="museum-search" role="search" autocomplete="off" novalidate hidden>
+      <input type="search" name="s" maxlength="100" placeholder="Поиск по сайту" aria-label="Поисковый запрос" required>
       <button class="tool-pill" type="submit">Найти</button>
     </form>
   </div>
@@ -92,7 +93,7 @@ body.page-leave{opacity:0;transition:opacity .25s ease}
       <a href="../tem-fondi/muzei-3d.html"><span>Музейные предметы в 3D</span></a>
     </div>
   </details>
-  <details class="current-section" name="home-sections">
+  <details class="current-section" name="home-sections" open>
     <summary>Музейное собрание</summary>
     <div class="home-panel">
       <a href="../tem-fondi/fondy.html"><span>О собрании и концепция комплектования</span></a>
@@ -112,12 +113,10 @@ body.page-leave{opacity:0;transition:opacity .25s ease}
 </nav>
 </div>
 <script src="../glavnaya/home-nav.js" defer></script>
+<script src="../search-index.js" defer></script>
+<script src="../search.js" defer></script>
 
-<nav class="breadcrumbs" aria-label="Путь к странице">
-  <a href="../glavnaya/glavnaya.html">Главная</a>
-  <span>Музейное собрание</span>
-  <span aria-current="page">Персоналии</span>
-</nav>
+
 <main class="container py-4">
   <h1>Персоналии</h1>
   <p>Личные вещи, письма и фотографии помогают восстановить биографии жителей Якутии. Познакомьтесь с мемориальными предметами Максима Аммосова и воспоминаниями о сотрудниках музея.</p>
@@ -158,14 +157,14 @@ body.page-leave{opacity:0;transition:opacity .25s ease}
         <h2>Посетителям</h2>
         <a class="btn" href="../pravila-poseshheniya/pravila-poseshheniya.html">Правила посещения музея</a>
         <a class="btn" href="../posetitelyam/posetitelyam.html">О билетах, льготах и услугах</a>
-        <a class="btn" href="https://yakutmuseum.ru/questions/">Часто задаваемые вопросы</a>
+        <a class="btn" href="../voprosy/voprosy.html">Часто задаваемые вопросы</a>
       </div>
       <div>
         <h2>Мы в сети</h2>
-        <a href="https://vk.com/yakutmuseum">ВКонтакте</a>
-        <a href="https://max.ru/id1435030820_gos">MAX</a>
-        <a href="https://rutube.ru/channel/25608786/">Rutube</a>
-        <a href="https://ok.ru/group/70000000624645">Одноклассники</a>
+        <a target="_blank" rel="noopener noreferrer" href="https://vk.com/yakutmuseum">ВКонтакте</a>
+        <a target="_blank" rel="noopener noreferrer" href="https://max.ru/id1435030820_gos">MAX</a>
+        <a target="_blank" rel="noopener noreferrer" href="https://rutube.ru/channel/25608786/">Rutube</a>
+        <a target="_blank" rel="noopener noreferrer" href="https://ok.ru/group/70000000624645">Одноклассники</a>
       </div>
     </div>
 
@@ -174,7 +173,7 @@ body.page-leave{opacity:0;transition:opacity .25s ease}
       <div class="footer-meta">
         <span>© 1887–2026. Якутский музей</span>
         <a href="../dokumenty/dokumenty.html">Нормативные документы</a>
-        <a href="https://yakutmuseum.ru/sitemap.xml">Карта сайта</a>
+        <a href="../karta-sajta/karta-sajta.html">Карта сайта</a>
         <span class="age-rating" aria-label="Для детей от пяти лет" role="img">5+</span>
       </div>
     </div>

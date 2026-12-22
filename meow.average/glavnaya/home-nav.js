@@ -1,5 +1,10 @@
 const homeNav = document.querySelector('.home-nav');
 const sections = [...homeNav.querySelectorAll('details')];
+const currentSection = homeNav.querySelector('.current-section');
+if (currentSection && performance.getEntriesByType('navigation')[0]?.type === 'reload') {
+  location.replace(new URL('glavnaya.html', document.currentScript.src));
+}
+
 const wide = matchMedia('(min-width: 1080px)');
 let closeTimer;
 
@@ -13,7 +18,7 @@ function closeSections(except) {
 for (const section of sections) {
   const summary = section.querySelector('summary');
   summary.addEventListener('pointerenter', event => {
-    if (!wide.matches || event.pointerType !== 'mouse') return;
+    if (currentSection || !wide.matches || event.pointerType !== 'mouse') return;
     closeSections(section);
     section.open = true;
   });
@@ -29,21 +34,20 @@ for (const section of sections) {
   });
 }
 homeNav.querySelector('.nav-tickets').addEventListener('pointerenter', event => {
-  if (wide.matches && event.pointerType === 'mouse') closeSections();
+  if (!currentSection && wide.matches && event.pointerType === 'mouse') closeSections();
 });
 homeNav.addEventListener('pointerenter', () => clearTimeout(closeTimer));
 homeNav.addEventListener('pointerleave', event => {
-  if (wide.matches && event.pointerType === 'mouse') {
+  if (!currentSection && wide.matches && event.pointerType === 'mouse') {
     closeTimer = setTimeout(closeSections, 180);
   }
 });
 homeNav.addEventListener('focusout', event => {
-  if (!homeNav.contains(event.relatedTarget)) closeSections();
+  if (!currentSection && !homeNav.contains(event.relatedTarget)) closeSections();
 });
 document.addEventListener('click', event => {
-  if (!homeNav.contains(event.target)) closeSections();
+  if (!currentSection && !homeNav.contains(event.target)) closeSections();
 });
-wide.addEventListener('change', () => closeSections());
 
 const toolsBar = document.querySelector('.header-tools');
 const language = toolsBar.querySelector('.language-picker');
@@ -93,9 +97,15 @@ function expandNav(open) {
   homeNav.classList.toggle('expanded', open);
   sectionsToggle.setAttribute('aria-expanded', String(open));
   if (!open) closeSections();
+  else if (currentSection && !homeNav.querySelector('details[open]')) currentSection.open = true;
 }
 sectionsToggle.addEventListener('click', () => expandNav(!homeNav.classList.contains('expanded')));
-wide.addEventListener('change', () => expandNav(false));
+function resetNav() {
+  expandNav(Boolean(currentSection) && !wide.matches);
+  if (currentSection) currentSection.open = true;
+}
+wide.addEventListener('change', resetNav);
+resetNav();
 homeNav.addEventListener('keydown', event => {
   if (event.key === 'Escape' && !wide.matches && !event.target.closest('details[open]')) {
     expandNav(false);
@@ -104,7 +114,7 @@ homeNav.addEventListener('keydown', event => {
 });
 function dismissPanels(event) {
   if (!options.contains(event.target) && !language.contains(event.target)) showLanguages(false);
-  if (!homeNav.contains(event.target) && homeNav.classList.contains('expanded')) expandNav(false);
+  if (!currentSection && !homeNav.contains(event.target) && homeNav.classList.contains('expanded')) expandNav(false);
 }
 document.addEventListener('click', dismissPanels);
 document.addEventListener('focusin', dismissPanels);
@@ -129,19 +139,24 @@ function dismissSearch(event) {
 document.addEventListener('click', dismissSearch);
 document.addEventListener('focusin', dismissSearch);
 
-const breadcrumbs = document.querySelector('.breadcrumbs');
-if (breadcrumbs) {
+if (currentSection) {
   const tabs = document.querySelector('.museum-tabs-nav button.museum-tab-btn');
   if (tabs && document.getElementById('tab-history')) {
     function showCurrentTab() {
       const active = document.querySelector('.museum-tab-panel.active');
       const button = document.querySelector('.museum-tabs-nav button.active');
       if (!active || !button) return;
-      breadcrumbs.lastElementChild.textContent = button.textContent.trim();
-      for (const link of homeNav.querySelectorAll('.current-section a[href*="#tab-"]')) {
-        if (link.hash === '#' + active.id) link.setAttribute('aria-current', 'page');
-        else link.removeAttribute('aria-current');
+      currentSection.querySelector('.extra-tab')?.remove();
+      currentSection.querySelector('[aria-current]')?.removeAttribute('aria-current');
+      let link = currentSection.querySelector('a[href$="#' + active.id + '"]');
+      if (!link) {
+        link = document.createElement('a');
+        link.className = 'extra-tab';
+        link.href = '#' + active.id;
+        link.textContent = button.textContent.trim();
+        currentSection.querySelector('.home-panel').prepend(link);
       }
+      link.setAttribute('aria-current', 'page');
     }
     tabs.parentElement.addEventListener('click', showCurrentTab);
     window.addEventListener('hashchange', showCurrentTab);

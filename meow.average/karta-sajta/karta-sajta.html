@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="ru"><head>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Карта сайта — Якутский музей</title><style>
+/* Плавный переход между страницами */
+@keyframes pageIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+body{animation:pageIn .35s ease-out}
+body.page-leave{opacity:0;transition:opacity .25s ease}
+@media (prefers-reduced-motion:reduce){body{animation:none;transition:none}}
+</style>
+
+
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Noto+Sans+JP:wght@500&display=swap">
+<link rel="stylesheet" href="../search.css">
+</head><body id="page-top">
+<div class="sticky-head">
+<header class="top site-header">
+  <a class="brand" href="../glavnaya/glavnaya.html" aria-label="Якутский музей — на главную">
+    <img src="../announcements/лого%20в%20белом.png" alt="">
+    <span>Якутский<br>музей</span>
+  </a>
+  <div class="top-main">
+    <div class="title">Якутский государственный объединённый музей истории и культуры народов Севера им. Ем. Ярославского</div>
+  </div>
+  <div class="header-tools">
+    <button class="tool-pill" id="vision-toggle" type="button" disabled aria-label="Режим для слабовидящих" title="Режим для слабовидящих пока недоступен">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12Q12 -3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3.3"/></svg>
+    </button>
+    <button type="button" class="tool-pill language-picker" aria-label="Язык: Русский" aria-controls="language-options" aria-expanded="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M3 9h18M3 15h18"/></svg>
+      <span aria-hidden="true">РУ</span>
+      <svg class="language-chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="m3 6 5 5 5-5"/></svg>
+    </button>
+    <div id="language-options" role="group" aria-label="Выбор языка" hidden>
+      <button type="button" data-code="РУ" aria-pressed="true">Русский</button>
+      <button type="button" data-code="EN" aria-pressed="false">Английский</button>
+      <button type="button" data-code="САХ" aria-pressed="false">Саха</button>
+    </div>
+    <button class="tool-pill" id="search-toggle" type="button" aria-expanded="false" aria-controls="museum-search" aria-label="Поиск по сайту" title="Поиск по сайту">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg>
+    </button>
+    <form id="museum-search" role="search" autocomplete="off" novalidate hidden>
+      <input type="search" name="s" maxlength="100" placeholder="Поиск по сайту" aria-label="Поисковый запрос" required>
+      <button class="tool-pill" type="submit">Найти</button>
+    </form>
+  </div>
+</header>
+
+
+<!-- Меню -->
+<nav class="museum-nav home-nav" aria-label="Основное меню">
+  <button class="sections-toggle" type="button" aria-expanded="false">Разделы музея</button>
+  <details name="home-sections">
+    <summary>О музее</summary>
+    <div class="home-panel">
+      <a href="../o-muzee/o-muzee.html#tab-history"><span>История музея</span></a>
+      <a href="../o-muzee/o-muzee.html#tab-staff"><span>Руководство и инструкции</span></a>
+      <a href="../filialy/filialy.html"><span>Филиалы</span></a>
+      <a href="../partnery/partnery.html"><span>Партнёры и спонсоры</span></a>
+      <a href="../dokumenty/dokumenty.html"><span>Документы</span></a>
+      <a href="../press-centr/press-centr.html"><span>Пресс-центр</span></a>
+    </div>
+  </details>
+  <details name="home-sections">
+    <summary>Выставки и события</summary>
+    <div class="home-panel">
+      <a href="../postoyannye-ekspozicii/postoyannye-ekspozicii.html"><span>Постоянные экспозиции</span></a>
+      <a href="../vyezdnye-vystavki/vyezdnye-vystavki.html"><span>Выездные выставки</span></a>
+      <a href="../tem-sobytia/sobytiya.html"><span>Архив выставок и мероприятий</span></a>
+    </div>
+  </details>
+  <details class="current-section" name="home-sections" open>
+    <summary>Посетителям</summary>
+    <div class="home-panel">
+      <a href="../pravila-poseshheniya/pravila-poseshheniya.html"><span>Правила посещения музея</span></a>
+      <a href="../posetitelyam/posetitelyam.html"><span>Билеты, льготы и услуги</span></a>
+      <a href="../detyam/detyam.html"><span>Музей детям</span></a>
+      <a href="../dopolnitelnoe-obrazovanie/dopolnitelnoe-obrazovanie.html"><span>Дополнительное образование</span></a>
+      <a href="../dostupnyj-muzej/dostupnyj-muzej.html"><span>Доступный музей</span></a>
+      <a href="../obratnaya-svyaz/obratnaya-svyaz.html"><span>Обратная связь</span></a>
+      <a href="../karta-sajta/karta-sajta.html" aria-current="page"><span>Карта сайта</span></a>
+      <a href="../voprosy/voprosy.html"><span>Часто задаваемые вопросы</span></a>
+    </div>
+  </details>
+  <details name="home-sections">
+    <summary>Виртуальный музей</summary>
+    <div class="home-panel">
+      <a href="../virtualnye-vystavki/virtualnye-vystavki.html"><span>Выставки</span></a>
+      <a href="../virtualnye-ekskursii/virtualnye-ekskursii.html"><span>Экскурсии</span></a>
+      <a href="../virtualnye-tury/virtualnye-tury.html"><span>Туры</span></a>
+      <a href="../master-klassy/master-klassy.html"><span>Мастер-классы</span></a>
+      <a href="../tem-fondi/muzei-3d.html"><span>Музейные предметы в 3D</span></a>
+    </div>
+  </details>
+  <details name="home-sections">
+    <summary>Музейное собрание</summary>
+    <div class="home-panel">
+      <a href="../tem-fondi/fondy.html"><span>О собрании и концепция комплектования</span></a>
+      <a href="../priroda-severa/priroda-severa.html"><span>Природа и палеонтология Севера</span></a>
+      <a href="../tem-fondi/grafika-i-arheologiya.html"><span>Археология и древнейшие пласты истории</span></a>
+      <a href="../tem-fondi/kollekciya-odezhdy.html"><span>Этнография и традиционная культура народов Якутии</span></a>
+      <a href="../tem-fondi/istoricheskaya-kollekciya.html"><span>История освоения Севера</span></a>
+      <a href="../voennaya-istoriya/voennaya-istoriya.html"><span>Военная история Якутии</span></a>
+      <a href="../personalii/personalii.html"><span>Персоналии</span></a>
+      <a href="../tem-fondi/kollekciya-dokumentov.html"><span>Общественная и политическая жизнь</span></a>
+      <a href="../iskusstvo/iskusstvo.html"><span>Искусство, архитектура и дизайн</span></a>
+      <a href="../izdaniya/izdaniya.html"><span>Издания</span></a>
+      <a href="../tem-fondi/kollekciya-hraniteley.html"><span>Хранители рассказывают</span></a>
+    </div>
+  </details>
+  <a class="btn nav-tickets" href="../payment.html">Купить билеты</a>
+</nav>
+</div>
+<script src="../glavnaya/home-nav.js" defer></script>
+<script src="../search-index.js" defer></script>
+<script src="../search.js" defer></script>
+
+
+<main class="container py-4">
+  <h1>Карта сайта</h1>
+  <section>
+    <h2>О музее</h2>
+    <ul>
+      <li><a href="../corrup/antikorrupcionnaya-ekspertiza.html">Антикоррупционная экспертиза</a></li>
+      <li><a href="../corrup/formy-dokumentov.html">Формы документов</a></li>
+      <li><a href="../corrup/lokalnye-akty.html">Локальные нормативные акты</a></li>
+      <li><a href="../corrup/metodicheskie-materialy.html">Методические материалы</a></li>
+      <li><a href="../corrup/normativnye-akty.html">Нормативные правовые акты</a></li>
+      <li><a href="../corrup/protivodeystvie-korrupcii.html">Противодействие коррупции</a></li>
+      <li><a href="../corrup/soobshit-o-korrupcii.html">Сообщить о коррупции</a></li>
+      <li><a href="../dokumenty/dokumenty.html">Документы</a></li>
+      <li><a href="../filialy/cherkehskij-muzej.html">Черкехский историко-мемориальный музей</a></li>
+      <li><a href="../filialy/dom-muzej-yakutskaya-ssylka.html">Дом-музей «Якутская ссылка»</a></li>
+      <li><a href="../filialy/dom-muzej-yaroslavskogo.html">Дом-музей Ем. Ярославского</a></li>
+      <li><a href="../filialy/filialy.html">Филиалы</a></li>
+      <li><a href="../filialy/memorialnyj-dom-muzej-ammosova.html">Мемориальный дом-музей М. К. Аммосова</a></li>
+      <li><a href="../filialy/muzej-ammosova.html">Музей им. М. К. Аммосова</a></li>
+      <li><a href="../filialy/muzej-barahova.html">Музей им. И. Н. Барахова</a></li>
+      <li><a href="../filialy/muzej-ojunskogo.html">Музей им. П. А. Ойунского</a></li>
+      <li><a href="../gosudarstvennoe-zadanie/gosudarstvennoe-zadanie.html">Государственное задание</a></li>
+      <li><a href="../ministerstvo-kultury/ministerstvo-kultury.html">Новости Министерства культуры</a></li>
+      <li><a href="../np-kultura/np-kultura.html">НП «Культура»</a></li>
+      <li><a href="../o-muzee/o-muzee.html">О музее</a></li>
+      <li><a href="../otsenka/anketa-uslug.html">Анкета качества услуг</a></li>
+      <li><a href="../otsenka/nezavisimaya-otsenka.html">Независимая оценка качества услуг</a></li>
+      <li><a href="../otsenka/otchet.html">Отчёт за 2022 год</a></li>
+      <li><a href="../otsenka/plan.html">План по устранению недостатков</a></li>
+      <li><a href="../partnery/partnery.html">Партнёры и спонсоры</a></li>
+      <li><a href="../press-centr/press-centr.html">Пресс-центр</a></li>
+    </ul>
+  </section>
+  <section>
+    <h2>Посетителям</h2>
+    <ul>
+      <li><a href="../detyam/detyam.html">Музей детям</a></li>
+      <li><a href="../dopolnitelnoe-obrazovanie/dopolnitelnoe-obrazovanie.html">Дополнительное образование</a></li>
+      <li><a href="../dostupnyj-muzej/dostupnyj-muzej.html">Доступный музей</a></li>
+      <li><a href="../obratnaya-svyaz/obratnaya-svyaz.html">Обратная связь</a></li>
+      <li><a href="../payment.html">Оплата билетов</a></li>
+      <li><a href="../posetitelyam/posetitelyam.html">Билеты, льготы и услуги</a></li>
+      <li><a href="../pravila-poseshheniya/pravila-poseshheniya.html">Правила посещения музея</a></li>
+      <li><a href="../pushkinskaya-karta/pushkinskaya-karta.html">Пушкинская карта</a></li>
+      <li><a href="../voprosy/voprosy.html">Часто задаваемые вопросы</a></li>
+    </ul>
+  </section>
+  <section>
+    <h2>Главная</h2>
+    <ul>
+      <li><a href="../glavnaya/glavnaya.html">Главная страница</a></li>
+    </ul>
+  </section>
+  <section>
+    <h2>Музейное собрание</h2>
+    <ul>
+      <li><a href="../iskusstvo/iskusstvo.html">Искусство, архитектура и дизайн</a></li>
+      <li><a href="../izdaniya/izdaniya.html">Издания</a></li>
+      <li><a href="../nauchnye-opisaniya/nauchnye-opisaniya.html">Научные описания предметов</a></li>
+      <li><a href="../personalii/personalii.html">Персоналии</a></li>
+      <li><a href="../priroda-severa/priroda-severa.html">Природа и палеонтология Севера</a></li>
+      <li><a href="../tem-fondi/derevo-i-metall.html">Дерево и металл</a></li>
+      <li><a href="../tem-fondi/fondy.html">О собрании и концепция комплектования</a></li>
+      <li><a href="../tem-fondi/grafika-i-arheologiya.html">Археология и древнейшие пласты истории</a></li>
+      <li><a href="../tem-fondi/istoricheskaya-kollekciya.html">История освоения Севера</a></li>
+      <li><a href="../tem-fondi/kollekciya-dokumentov.html">Общественная и политическая жизнь</a></li>
+      <li><a href="../tem-fondi/kollekciya-hraniteley.html">Хранители рассказывают</a></li>
+      <li><a href="../tem-fondi/kollekciya-odezhdy.html">Этнография и традиционная культура народов Якутии</a></li>
+      <li><a href="../voennaya-istoriya/voennaya-istoriya.html">Военная история Якутии</a></li>
+    </ul>
+  </section>
+  <section>
+    <h2>Виртуальный музей</h2>
+    <ul>
+      <li><a href="../master-klassy/master-klassy.html">Мастер-классы</a></li>
+      <li><a href="../tem-fondi/muzei-3d.html">Музейные предметы в 3D</a></li>
+      <li><a href="../virtualnye-ekskursii/virtualnye-ekskursii.html">Экскурсии</a></li>
+      <li><a href="../virtualnye-tury/virtualnye-tury.html">Туры</a></li>
+      <li><a href="../virtualnye-vystavki/virtualnye-vystavki.html">Выставки</a></li>
+      <li><a href="../virtualnyj-muzej/virtualnyj-muzej.html">Виртуальный музей</a></li>
+    </ul>
+  </section>
+  <section>
+    <h2>Выставки и события</h2>
+    <ul>
+      <li><a href="../postoyannye-ekspozicii/postoyannye-ekspozicii.html">Постоянные экспозиции</a></li>
+      <li><a href="../tem-sobytia/dolgoletie.html">Выставка «Күүтүүлээх күндү таҥалай сон»</a></li>
+      <li><a href="../tem-sobytia/sobytiya.html">Архив выставок и мероприятий</a></li>
+      <li><a href="../tem-sobytia/vystavka-pobedy.html">Выставка «Только Победа!»</a></li>
+      <li><a href="../tem-sobytia/zhivaya-vystavka.html">Живая выставка</a></li>
+      <li><a href="../vyezdnye-vystavki/vyezdnye-vystavki.html">Выездные выставки</a></li>
+    </ul>
+  </section>
+</main>
+
+
+<script src="../meowjs.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-intro">
+      <div class="footer-brand">
+        <a class="footer-logo" href="../glavnaya/glavnaya.html" aria-label="Якутский музей — на главную"><img src="../announcements/лого%20в%20белом.png" alt=""></a>
+      </div>
+      <p class="footer-name">Государственное бюджетное учреждение культуры Республики Саха (Якутия) «Якутский государственный объединённый музей истории и культуры народов Севера им. Ем. Ярославского»</p>
+    </div>
+
+    <div class="footer-columns">
+      <div class="footer-brand">
+        <p class="footer-motto"><a href="../glavnaya/glavnaya.html" aria-label="Тепло в холоде — на главную">ТЕПЛО В ХОЛОДЕ</a></p>
+        <p>Первый музей Якутии.</p>
+      </div>
+      <div>
+        <h2>Контакты</h2>
+        <address>
+          <p>677000, Республика Саха (Якутия),<br>г. Якутск, пр. Ленина, 5/2</p>
+          <a href="tel:+74112343527">Тел. (4112) 34 35 27</a>
+          <a href="tel:+74112425174">(4112) 42 51 74 <span>(для СМИ и посетителей)</span></a>
+          <a href="mailto:museum1887@gov14.ru">museum1887@gov14.ru</a>
+        </address>
+      </div>
+      <div class="footer-actions">
+        <h2>Посетителям</h2>
+        <a class="btn" href="../pravila-poseshheniya/pravila-poseshheniya.html">Правила посещения музея</a>
+        <a class="btn" href="../posetitelyam/posetitelyam.html">О билетах, льготах и услугах</a>
+        <a class="btn" href="../voprosy/voprosy.html">Часто задаваемые вопросы</a>
+      </div>
+      <div>
+        <h2>Мы в сети</h2>
+        <a target="_blank" rel="noopener noreferrer" href="https://vk.com/yakutmuseum">ВКонтакте</a>
+        <a target="_blank" rel="noopener noreferrer" href="https://max.ru/id1435030820_gos">MAX</a>
+        <a target="_blank" rel="noopener noreferrer" href="https://rutube.ru/channel/25608786/">Rutube</a>
+        <a target="_blank" rel="noopener noreferrer" href="https://ok.ru/group/70000000624645">Одноклассники</a>
+      </div>
+    </div>
+
+    <div class="footer-legal">
+      <p>Якутский музей является обладателем исключительных прав на все изображения интерьеров и музейных предметов из собрания Якутского музея, а также на все изображения и текстовую информацию, которые размещены на официальном сайте.</p>
+      <div class="footer-meta">
+        <span>© 1887–2026. Якутский музей</span>
+        <a href="../dokumenty/dokumenty.html">Нормативные документы</a>
+        <a href="#page-top">Карта сайта</a>
+        <span class="age-rating" aria-label="Для детей от пяти лет" role="img">5+</span>
+      </div>
+    </div>
+  </div>
+</footer>
+</body></html>

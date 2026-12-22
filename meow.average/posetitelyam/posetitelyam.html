@@ -13,7 +13,11 @@ body.page-leave{opacity:0;transition:opacity .25s ease}
 
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Noto+Sans+JP:wght@500&display=swap">
-</head><body>
+<link rel="stylesheet" href="../search.css">
+<link rel="stylesheet" href="../glavnaya/reviews/reviews.css">
+<script defer src="../glavnaya/reviews/examples.js"></script>
+<script defer src="../glavnaya/reviews/reviews.js"></script>
+</head><body id="page-top">
 <div class="sticky-head">
 <header class="top site-header">
   <a class="brand" href="../glavnaya/glavnaya.html" aria-label="Якутский музей — на главную">
@@ -40,8 +44,8 @@ body.page-leave{opacity:0;transition:opacity .25s ease}
     <button class="tool-pill" id="search-toggle" type="button" aria-expanded="false" aria-controls="museum-search" aria-label="Поиск по сайту" title="Поиск по сайту">
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg>
     </button>
-    <form id="museum-search" role="search" action="https://yakutmuseum.ru/" method="get" hidden>
-      <input type="search" name="s" placeholder="Поиск по сайту" aria-label="Поисковый запрос" required>
+    <form id="museum-search" role="search" autocomplete="off" novalidate hidden>
+      <input type="search" name="s" maxlength="100" placeholder="Поиск по сайту" aria-label="Поисковый запрос" required>
       <button class="tool-pill" type="submit">Найти</button>
     </form>
   </div>
@@ -70,7 +74,7 @@ body.page-leave{opacity:0;transition:opacity .25s ease}
       <a href="../tem-sobytia/sobytiya.html"><span>Архив выставок и мероприятий</span></a>
     </div>
   </details>
-  <details class="current-section" name="home-sections">
+  <details class="current-section" name="home-sections" open>
     <summary>Посетителям</summary>
     <div class="home-panel">
       <a href="../pravila-poseshheniya/pravila-poseshheniya.html"><span>Правила посещения музея</span></a>
@@ -112,12 +116,10 @@ body.page-leave{opacity:0;transition:opacity .25s ease}
 </nav>
 </div>
 <script src="../glavnaya/home-nav.js" defer></script>
+<script src="../search-index.js" defer></script>
+<script src="../search.js" defer></script>
 
-<nav class="breadcrumbs" aria-label="Путь к странице">
-  <a href="../glavnaya/glavnaya.html">Главная</a>
-  <span>Посетителям</span>
-  <span aria-current="page">Билеты, льготы и услуги</span>
-</nav>
+
 <main class="container py-4"><h1>Посетителю — Прейскурант</h1>
 <h2>Услуги</h2>
 <ul>
@@ -135,13 +137,21 @@ body.page-leave{opacity:0;transition:opacity .25s ease}
   <li><a href="https://yakutmuseum.ru/distantsionnye-sposoby-obratnoj-svyazi-i-vzaimodejstviya-s-poluchatelyami-uslug-i-ih-funktsionirovanie/">Дистанционные способы обратной связи и взаимодействия с получателями услуг и их функционирование</a></li>
   <li><a href="../pushkinskaya-karta/pushkinskaya-karta.html">Билеты по Пушкинской карте</a></li>
   <li><a href="https://yakutmuseum.ru/sposob-oplaty/">Способ оплаты</a></li>
-  <li><a href="https://yakutmuseum.ru/recall/">Отзывы</a></li>
+  <li><a href="#reviews">Отзывы</a></li>
   <li><a href="https://yakutmuseum.ru/questions/">Вопросы и ответы</a></li>
 </ul>
 <h2>Прейскурант</h2>
 <p>Прейскурант на октябрь 2026 г. опубликован в виде PDF-файла:</p>
 <ul><li><a href="https://yakutmuseum.ru/app/uploads/2026/10/oktyabr-2026_Prejskurant-YAkutskij-muzej.pdf">oktyabr-2026_Prejskurant-YAkutskij-muzej.pdf</a></li></ul>
 </main>
+  <section class="rev" id="reviews" aria-labelledby="reviews-title">
+    <h2 class="sec" id="reviews-title">Отзывы</h2>
+    <p class="reviews-note">Примеры отзывов для демонстрации сайта.</p>
+    <div class="track" id="track" tabindex="0" aria-label="Отзывы посетителей"></div>
+    <div class="review-actions">
+      <button type="button" class="review-open" aria-haspopup="dialog">Оставить отзыв</button>
+    </div>
+  </section>
 
 
 <script src="../meowjs.js"></script>
@@ -172,15 +182,15 @@ body.page-leave{opacity:0;transition:opacity .25s ease}
       <div class="footer-actions">
         <h2>Посетителям</h2>
         <a class="btn" href="../pravila-poseshheniya/pravila-poseshheniya.html">Правила посещения музея</a>
-        <a class="btn" href="../posetitelyam/posetitelyam.html">О билетах, льготах и услугах</a>
-        <a class="btn" href="https://yakutmuseum.ru/questions/">Часто задаваемые вопросы</a>
+        <a class="btn" href="#page-top">О билетах, льготах и услугах</a>
+        <a class="btn" href="../voprosy/voprosy.html">Часто задаваемые вопросы</a>
       </div>
       <div>
         <h2>Мы в сети</h2>
-        <a href="https://vk.com/yakutmuseum">ВКонтакте</a>
-        <a href="https://max.ru/id1435030820_gos">MAX</a>
-        <a href="https://rutube.ru/channel/25608786/">Rutube</a>
-        <a href="https://ok.ru/group/70000000624645">Одноклассники</a>
+        <a target="_blank" rel="noopener noreferrer" href="https://vk.com/yakutmuseum">ВКонтакте</a>
+        <a target="_blank" rel="noopener noreferrer" href="https://max.ru/id1435030820_gos">MAX</a>
+        <a target="_blank" rel="noopener noreferrer" href="https://rutube.ru/channel/25608786/">Rutube</a>
+        <a target="_blank" rel="noopener noreferrer" href="https://ok.ru/group/70000000624645">Одноклассники</a>
       </div>
     </div>
 
@@ -189,7 +199,7 @@ body.page-leave{opacity:0;transition:opacity .25s ease}
       <div class="footer-meta">
         <span>© 1887–2026. Якутский музей</span>
         <a href="../dokumenty/dokumenty.html">Нормативные документы</a>
-        <a href="https://yakutmuseum.ru/sitemap.xml">Карта сайта</a>
+        <a href="../karta-sajta/karta-sajta.html">Карта сайта</a>
         <span class="age-rating" aria-label="Для детей от пяти лет" role="img">5+</span>
       </div>
     </div>

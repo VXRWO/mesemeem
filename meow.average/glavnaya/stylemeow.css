@@ -114,9 +114,9 @@ body .hero .slide .btn, body main .btn.soft { border: 1px solid currentColor; }
   text-align: center;
 }
 .hours.row > * { margin-top: 0; }
-.hours .hours-day, .afisha-date time, .afisha-time, .review figcaption b { color: var(--accent); }
+.hours .hours-day, .afisha-date time, .afisha-time { color: var(--accent); }
 .hours b { color: var(--navy); }
-.afisha-card, .review, .afisha-photo, .links section { border: 1px solid var(--frame); }
+.afisha-card, .afisha-photo, .links section { border: 1px solid var(--frame); }
 
 .afisha-dots { margin: 0 0 16px; }
 .afisha-view {

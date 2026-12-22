@@ -1,0 +1,99 @@
+/* -- Отзывы -- */
+.track {
+  display: flex;
+  gap: 24px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  padding: 4px 2px 12px;
+  scrollbar-width: none;
+}
+
+.track::-webkit-scrollbar {
+  display: none;
+}
+
+.review {
+  margin: 0;
+  flex: 0 0 calc((100% - 48px) / 3);
+  scroll-snap-align: start;
+  background: var(--mist);
+  border-radius: 28px;
+  padding: 30px 28px;
+  min-height: 220px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
+  color: var(--brown);
+}
+
+.review q {
+  quotes: none;
+  font-size: 19px;
+  line-height: 1.4;
+  color: var(--navy);
+}
+
+.review b {
+  font-weight: 600;
+}
+
+.rev {
+  width: min(1120px, 100% - 32px);
+  margin: clamp(40px, 6vw, 88px) auto;
+  min-width: 0;
+}
+.rev > h2 { text-align: center; margin-bottom: 24px; }
+.rev .review {
+  border: 1px solid var(--frame);
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.review q { max-height: 12em; overflow-y: auto; }
+.review figcaption { color: var(--slate); font-size: 15px; }
+.review figcaption b { color: var(--accent); }
+.review-actions {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 16px;
+}
+.review-actions button {
+  background: var(--accent);
+  color: white;
+  padding: 12px 20px;
+  font: 500 16px/1.35 var(--font);
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.review-actions button:is(:hover, :focus-visible), .review-actions .review-close { background: var(--navy); }
+.review-dialog {
+  width: min(480px, 100% - 32px);
+  max-height: 90dvh;
+  margin: auto;
+  padding: clamp(20px, 4vw, 32px);
+  color: var(--navy);
+  border: 0;
+  border-radius: 18px;
+  font: 16px/1.5 var(--font);
+}
+.review-dialog::backdrop { background: #10203299; }
+.review-dialog h2 { margin: 0 0 18px; font-size: 26px; }
+.review-dialog label { display: block; margin-bottom: 16px; }
+.review-dialog :is(input, textarea) {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+  padding: 10px;
+  border: 1px solid var(--steel);
+  border-radius: 6px;
+  font: inherit;
+  resize: vertical;
+}
+.review-status { font-size: 15px; }
+@media (max-width: 780px) {
+  .rev .review { flex-basis: 88%; padding: 22px; }
+}

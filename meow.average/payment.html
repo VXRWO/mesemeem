@@ -1,10 +1,11 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ru">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Payment</title>
+  <title>Оплата билетов — Якутский музей</title>
   <link rel="stylesheet" href="payment.css">
+<link rel="stylesheet" href="search.css">
 </head>
 <body>
 <div class="sticky-head">
@@ -33,8 +34,8 @@
     <button class="tool-pill" id="search-toggle" type="button" aria-expanded="false" aria-controls="museum-search" aria-label="Поиск по сайту" title="Поиск по сайту">
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg>
     </button>
-    <form id="museum-search" role="search" action="https://yakutmuseum.ru/" method="get" hidden>
-      <input type="search" name="s" placeholder="Поиск по сайту" aria-label="Поисковый запрос" required>
+    <form id="museum-search" role="search" autocomplete="off" novalidate hidden>
+      <input type="search" name="s" maxlength="100" placeholder="Поиск по сайту" aria-label="Поисковый запрос" required>
       <button class="tool-pill" type="submit">Найти</button>
     </form>
   </div>
@@ -63,7 +64,7 @@
       <a href="tem-sobytia/sobytiya.html"><span>Архив выставок и мероприятий</span></a>
     </div>
   </details>
-  <details class="current-section" name="home-sections">
+  <details class="current-section" name="home-sections" open>
     <summary>Посетителям</summary>
     <div class="home-panel">
       <a href="pravila-poseshheniya/pravila-poseshheniya.html"><span>Правила посещения музея</span></a>
@@ -105,28 +106,24 @@
 </nav>
 </div>
 <script src="glavnaya/home-nav.js" defer></script>
-  <nav class="breadcrumbs" aria-label="Путь к странице">
-  <a href="glavnaya/glavnaya.html">Главная</a>
-  <span>Посетителям</span>
-  <span aria-current="page">Покупка билетов</span>
-</nav>
-  <form class="payment">
-    <h1>Payment</h1>
+<script src="search-index.js" defer></script>
+<script src="search.js" defer></script>
 
-    <label for="card-name">Name on card</label>
-    <input id="card-name" name="card-name" autocomplete="cc-name" required>
-
-    <label for="card-number">Card number</label>
-    <input id="card-number" name="card-number" inputmode="numeric" autocomplete="cc-number" required>
-
-    <label for="expiry">Expiry</label>
-    <input id="expiry" name="expiry" placeholder="MM/YY" autocomplete="cc-exp" required>
-
-    <label for="cvc">CVC</label>
-    <input id="cvc" name="cvc" inputmode="numeric" autocomplete="cc-csc" required>
-
-    <button type="submit">Pay</button>
-  </form>
+  <main class="payment">
+    <h1>Оплата билетов</h1>
+    <p>Выберите способ оплаты. Оформление билета продолжится на сайте «ВМузей».</p>
+    <section>
+      <h2>Банковская карта</h2>
+      <p>Выберите выставку или экскурсию в афише Якутского музея.</p>
+      <a class="pay-link" href="https://vmuzey.com/museum/yakutskiy-muzey">Выбрать событие</a>
+    </section>
+    <section>
+      <h2>Пушкинская карта</h2>
+      <p>Для посещения постоянной экспозиции главного корпуса выберите дату и билет, затем укажите Пушкинскую карту при оплате.</p>
+      <a class="pay-link" href="https://vmuzey.com/event/vhod-na-postoyannuyu-ekspoziciyu-glavnogo-korpusa-muzeya">Оплатить Пушкинской картой</a>
+      <a href="pushkinskaya-karta/pushkinskaya-karta.html">Другие площадки программы</a>
+    </section>
+  </main>
 <footer class="site-footer">
   <div class="footer-inner">
     <div class="footer-intro">
@@ -154,14 +151,14 @@
         <h2>Посетителям</h2>
         <a class="btn" href="pravila-poseshheniya/pravila-poseshheniya.html">Правила посещения музея</a>
         <a class="btn" href="posetitelyam/posetitelyam.html">О билетах, льготах и услугах</a>
-        <a class="btn" href="https://yakutmuseum.ru/questions/">Часто задаваемые вопросы</a>
+        <a class="btn" href="voprosy/voprosy.html">Часто задаваемые вопросы</a>
       </div>
       <div>
         <h2>Мы в сети</h2>
-        <a href="https://vk.com/yakutmuseum">ВКонтакте</a>
-        <a href="https://max.ru/id1435030820_gos">MAX</a>
-        <a href="https://rutube.ru/channel/25608786/">Rutube</a>
-        <a href="https://ok.ru/group/70000000624645">Одноклассники</a>
+        <a target="_blank" rel="noopener noreferrer" href="https://vk.com/yakutmuseum">ВКонтакте</a>
+        <a target="_blank" rel="noopener noreferrer" href="https://max.ru/id1435030820_gos">MAX</a>
+        <a target="_blank" rel="noopener noreferrer" href="https://rutube.ru/channel/25608786/">Rutube</a>
+        <a target="_blank" rel="noopener noreferrer" href="https://ok.ru/group/70000000624645">Одноклассники</a>
       </div>
     </div>
 
@@ -170,7 +167,7 @@
       <div class="footer-meta">
         <span>© 1887–2026. Якутский музей</span>
         <a href="dokumenty/dokumenty.html">Нормативные документы</a>
-        <a href="https://yakutmuseum.ru/sitemap.xml">Карта сайта</a>
+        <a href="karta-sajta/karta-sajta.html">Карта сайта</a>
         <span class="age-rating" aria-label="Для детей от пяти лет" role="img">5+</span>
       </div>
     </div>

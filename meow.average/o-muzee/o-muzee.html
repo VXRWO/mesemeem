@@ -16,6 +16,10 @@
 
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="page.css">
+<link rel="stylesheet" href="../search.css">
+<link rel="stylesheet" href="../glavnaya/reviews/reviews.css">
+<script defer src="../glavnaya/reviews/examples.js"></script>
+<script defer src="../glavnaya/reviews/reviews.js"></script>
 </head>
 
 <body>
@@ -45,8 +49,8 @@
     <button class="tool-pill" id="search-toggle" type="button" aria-expanded="false" aria-controls="museum-search" aria-label="Поиск по сайту" title="Поиск по сайту">
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg>
     </button>
-    <form id="museum-search" role="search" action="https://yakutmuseum.ru/" method="get" hidden>
-      <input type="search" name="s" placeholder="Поиск по сайту" aria-label="Поисковый запрос" required>
+    <form id="museum-search" role="search" autocomplete="off" novalidate hidden>
+      <input type="search" name="s" maxlength="100" placeholder="Поиск по сайту" aria-label="Поисковый запрос" required>
       <button class="tool-pill" type="submit">Найти</button>
     </form>
   </div>
@@ -56,7 +60,7 @@
 <!-- Меню -->
 <nav class="museum-nav home-nav" aria-label="Основное меню">
   <button class="sections-toggle" type="button" aria-expanded="false">Разделы музея</button>
-  <details class="current-section" name="home-sections">
+  <details class="current-section" name="home-sections" open>
     <summary>О музее</summary>
     <div class="home-panel">
       <a href="../o-muzee/o-muzee.html#tab-history" aria-current="page"><span>История музея</span></a>
@@ -117,16 +121,14 @@
 </nav>
 </div>
 <script src="../glavnaya/home-nav.js" defer></script>
+<script src="../search-index.js" defer></script>
+<script src="../search.js" defer></script>
 
   <!-- Шапка -->
 
 
   <!-- Меню -->
-  <nav class="breadcrumbs" aria-label="Путь к странице">
-  <a href="../glavnaya/glavnaya.html">Главная</a>
-  <span>О музее</span>
-  <span aria-current="page">История музея</span>
-</nav>
+
 
   <main class="container py-4">
 
@@ -154,7 +156,7 @@
               функционирование</a></li>
           <li><a href="../pushkinskaya-karta/pushkinskaya-karta.html">Билеты по Пушкинской карте</a></li>
           <li><a href="https://yakutmuseum.ru/sposob-oplaty/">Способ оплаты</a></li>
-          <li><a href="https://yakutmuseum.ru/recall/">Отзывы</a></li>
+          <li><a href="#reviews">Отзывы</a></li>
 
         </ul>
       </aside>
@@ -730,6 +732,14 @@
       </div>
 
   </main>
+  <section class="rev" id="reviews" aria-labelledby="reviews-title">
+    <h2 class="sec" id="reviews-title">Отзывы</h2>
+    <p class="reviews-note">Примеры отзывов для демонстрации сайта.</p>
+    <div class="track" id="track" tabindex="0" aria-label="Отзывы посетителей"></div>
+    <div class="review-actions">
+      <button type="button" class="review-open" aria-haspopup="dialog">Оставить отзыв</button>
+    </div>
+  </section>
 
   <!-- Подвал -->
 
@@ -795,14 +805,14 @@
         <h2>Посетителям</h2>
         <a class="btn" href="../pravila-poseshheniya/pravila-poseshheniya.html">Правила посещения музея</a>
         <a class="btn" href="../posetitelyam/posetitelyam.html">О билетах, льготах и услугах</a>
-        <a class="btn" href="https://yakutmuseum.ru/questions/">Часто задаваемые вопросы</a>
+        <a class="btn" href="../voprosy/voprosy.html">Часто задаваемые вопросы</a>
       </div>
       <div>
         <h2>Мы в сети</h2>
-        <a href="https://vk.com/yakutmuseum">ВКонтакте</a>
-        <a href="https://max.ru/id1435030820_gos">MAX</a>
-        <a href="https://rutube.ru/channel/25608786/">Rutube</a>
-        <a href="https://ok.ru/group/70000000624645">Одноклассники</a>
+        <a target="_blank" rel="noopener noreferrer" href="https://vk.com/yakutmuseum">ВКонтакте</a>
+        <a target="_blank" rel="noopener noreferrer" href="https://max.ru/id1435030820_gos">MAX</a>
+        <a target="_blank" rel="noopener noreferrer" href="https://rutube.ru/channel/25608786/">Rutube</a>
+        <a target="_blank" rel="noopener noreferrer" href="https://ok.ru/group/70000000624645">Одноклассники</a>
       </div>
     </div>
 
@@ -811,7 +821,7 @@
       <div class="footer-meta">
         <span>© 1887–2026. Якутский музей</span>
         <a href="../dokumenty/dokumenty.html">Нормативные документы</a>
-        <a href="https://yakutmuseum.ru/sitemap.xml">Карта сайта</a>
+        <a href="../karta-sajta/karta-sajta.html">Карта сайта</a>
         <span class="age-rating" aria-label="Для детей от пяти лет" role="img">5+</span>
       </div>
     </div>

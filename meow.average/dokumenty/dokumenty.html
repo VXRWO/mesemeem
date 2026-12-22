@@ -13,7 +13,8 @@ body.page-leave{opacity:0;transition:opacity .25s ease}
 
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Noto+Sans+JP:wght@500&display=swap">
-</head><body>
+<link rel="stylesheet" href="../search.css">
+</head><body id="page-top">
 <div class="sticky-head">
 <header class="top site-header">
   <a class="brand" href="../glavnaya/glavnaya.html" aria-label="Якутский музей — на главную">
@@ -40,8 +41,8 @@ body.page-leave{opacity:0;transition:opacity .25s ease}
     <button class="tool-pill" id="search-toggle" type="button" aria-expanded="false" aria-controls="museum-search" aria-label="Поиск по сайту" title="Поиск по сайту">
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg>
     </button>
-    <form id="museum-search" role="search" action="https://yakutmuseum.ru/" method="get" hidden>
-      <input type="search" name="s" placeholder="Поиск по сайту" aria-label="Поисковый запрос" required>
+    <form id="museum-search" role="search" autocomplete="off" novalidate hidden>
+      <input type="search" name="s" maxlength="100" placeholder="Поиск по сайту" aria-label="Поисковый запрос" required>
       <button class="tool-pill" type="submit">Найти</button>
     </form>
   </div>
@@ -51,7 +52,7 @@ body.page-leave{opacity:0;transition:opacity .25s ease}
 <!-- Меню -->
 <nav class="museum-nav home-nav" aria-label="Основное меню">
   <button class="sections-toggle" type="button" aria-expanded="false">Разделы музея</button>
-  <details class="current-section" name="home-sections">
+  <details class="current-section" name="home-sections" open>
     <summary>О музее</summary>
     <div class="home-panel">
       <a href="../o-muzee/o-muzee.html#tab-history"><span>История музея</span></a>
@@ -112,12 +113,10 @@ body.page-leave{opacity:0;transition:opacity .25s ease}
 </nav>
 </div>
 <script src="../glavnaya/home-nav.js" defer></script>
+<script src="../search-index.js" defer></script>
+<script src="../search.js" defer></script>
 
-<nav class="breadcrumbs" aria-label="Путь к странице">
-  <a href="../glavnaya/glavnaya.html">Главная</a>
-  <span>О музее</span>
-  <span aria-current="page">Документы</span>
-</nav>
+
 <main class="container py-4"><h1>Нормативно-правовые документы</h1>
 <h2>Документация</h2>
 <ul><li><a href="https://yakutmuseum.ru/app/uploads/2025/04/Prikaz-63-OD-ot-10.07.2026-Ob-obrabotke-pers-dannyh.pdf">Приказ «Об обработке персональных данных в ГБУ РС (Я) «Якутский государственный объединенный музей истории и культуры народов Севера им. Ем. Ярославского»</a></li><li><a href="https://yakutmuseum.ru/app/uploads/2025/04/Pravila-obrabotki-personalnyh-dannyh.docx">Правила обработки персональных данных в ГБУ РС (Я) «Якутский государственный объединенный музей истории и культуры народов Севера им. Ем. Ярославского»</a></li><li><a href="https://yakutmuseum.ru/app/uploads/2025/04/Prikaz-ob-utverzhdenii-polozheniya-o-poryadke-i-usloviyah-dostupa-k-muzejnym-predmetam-i-muzejnym-kollektsiyam-nahodyashhimsya-v-YAkutskom-muzee.pdf">Приказ об утверждении положения о порядке и условиях доступа к музейным предметам и музейным коллекциям, находящимся в Якутском музее</a></li><li><a href="https://yakutmuseum.ru/app/uploads/2025/04/Pravila-semki-i-pravila-ispolzovaniya-izobrazhenij-muzejnyh-predmetov-i-muzejnyh-kollektsij.pdf">Правила съемки и правила использования изображений музейных предметов и музейных коллекций, а также зданий и объектов, принадлежащих Якутскому музею</a></li><li><a href="https://yakutmuseum.ru/app/uploads/2025/04/Polozhenie-o-poryadke-i-usloviyah-dostupa-k-muzejnym-predmetam-i-muzejnym-kollektsiyam-nahodyashhimsya-v-YAkutskom-mudee_.pdf">Положение о порядке и условиях доступа к музейным предметам и музейным коллекциям, находящимся в Якутском музее</a></li><li><a href="http://yakutmuseum.ru/app/uploads/2025/04/Administr-reglament-Zapis-na-obzornye.docx">Административный регламент предоставления государственной услуги «Запись на обзорные, тематические и интерактивные экскурсии»</a></li><li><a href="http://yakutmuseum.ru/app/uploads/2025/01/OBSHHIJ-PLAN-NA-2025-G..docx">Сводный план деятельности ГБУ РС (Я) «Якутский музей» на 2025 год</a></li><li><a href="http://yakutmuseum.ru/app/uploads/2025/01/OBSHHIJ-OTCHET-ZA-2024.docx">Отчет о деятельности ГБУ РС(Я) «Якутский государственный объединенный музей истории и культуры народов Севера им. Ем. Ярославского» за 2024 г.</a></li><li><a href="http://yakutmuseum.ru/app/uploads/2024/06/Polozhenie-ob-okazanii-platnyh-uslug.pdf">Положение об оказании платных услуг</a></li><li><a href="http://yakutmuseum.ru/app/uploads/2024/01/OBSHHIJ-OTCHET-za-2023.docx">Отчет о деятельности ГБУ РС(Я) «Якутский государственный объединенный музей истории и культуры народов Севера им. Ем. Ярославского» за 2023 год</a></li></ul>
@@ -155,14 +154,14 @@ body.page-leave{opacity:0;transition:opacity .25s ease}
         <h2>Посетителям</h2>
         <a class="btn" href="../pravila-poseshheniya/pravila-poseshheniya.html">Правила посещения музея</a>
         <a class="btn" href="../posetitelyam/posetitelyam.html">О билетах, льготах и услугах</a>
-        <a class="btn" href="https://yakutmuseum.ru/questions/">Часто задаваемые вопросы</a>
+        <a class="btn" href="../voprosy/voprosy.html">Часто задаваемые вопросы</a>
       </div>
       <div>
         <h2>Мы в сети</h2>
-        <a href="https://vk.com/yakutmuseum">ВКонтакте</a>
-        <a href="https://max.ru/id1435030820_gos">MAX</a>
-        <a href="https://rutube.ru/channel/25608786/">Rutube</a>
-        <a href="https://ok.ru/group/70000000624645">Одноклассники</a>
+        <a target="_blank" rel="noopener noreferrer" href="https://vk.com/yakutmuseum">ВКонтакте</a>
+        <a target="_blank" rel="noopener noreferrer" href="https://max.ru/id1435030820_gos">MAX</a>
+        <a target="_blank" rel="noopener noreferrer" href="https://rutube.ru/channel/25608786/">Rutube</a>
+        <a target="_blank" rel="noopener noreferrer" href="https://ok.ru/group/70000000624645">Одноклассники</a>
       </div>
     </div>
 
@@ -170,8 +169,8 @@ body.page-leave{opacity:0;transition:opacity .25s ease}
       <p>Якутский музей является обладателем исключительных прав на все изображения интерьеров и музейных предметов из собрания Якутского музея, а также на все изображения и текстовую информацию, которые размещены на официальном сайте.</p>
       <div class="footer-meta">
         <span>© 1887–2026. Якутский музей</span>
-        <a href="../dokumenty/dokumenty.html">Нормативные документы</a>
-        <a href="https://yakutmuseum.ru/sitemap.xml">Карта сайта</a>
+        <a href="#page-top">Нормативные документы</a>
+        <a href="../karta-sajta/karta-sajta.html">Карта сайта</a>
         <span class="age-rating" aria-label="Для детей от пяти лет" role="img">5+</span>
       </div>
     </div>

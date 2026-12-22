@@ -534,6 +534,7 @@ body.page-leave{opacity:0;transition:opacity .25s ease}
 
 <link rel="stylesheet" href="style.css">
 <meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Noto+Sans+JP:wght@500&display=swap">
+<link rel="stylesheet" href="../search.css">
 </head>
     <body>
 <div class="sticky-head">
@@ -562,8 +563,8 @@ body.page-leave{opacity:0;transition:opacity .25s ease}
     <button class="tool-pill" id="search-toggle" type="button" aria-expanded="false" aria-controls="museum-search" aria-label="Поиск по сайту" title="Поиск по сайту">
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg>
     </button>
-    <form id="museum-search" role="search" action="https://yakutmuseum.ru/" method="get" hidden>
-      <input type="search" name="s" placeholder="Поиск по сайту" aria-label="Поисковый запрос" required>
+    <form id="museum-search" role="search" autocomplete="off" novalidate hidden>
+      <input type="search" name="s" maxlength="100" placeholder="Поиск по сайту" aria-label="Поисковый запрос" required>
       <button class="tool-pill" type="submit">Найти</button>
     </form>
   </div>
@@ -573,9 +574,10 @@ body.page-leave{opacity:0;transition:opacity .25s ease}
 <!-- Меню -->
 <nav class="museum-nav home-nav" aria-label="Основное меню">
   <button class="sections-toggle" type="button" aria-expanded="false">Разделы музея</button>
-  <details class="current-section" name="home-sections">
+  <details class="current-section" name="home-sections" open>
     <summary>О музее</summary>
     <div class="home-panel">
+      <a href="ministerstvo-kultury.html" aria-current="page"><span>Новости Министерства культуры</span></a>
       <a href="../o-muzee/o-muzee.html#tab-history"><span>История музея</span></a>
       <a href="../o-muzee/o-muzee.html#tab-staff"><span>Руководство и инструкции</span></a>
       <a href="../filialy/filialy.html"><span>Филиалы</span></a>
@@ -633,7 +635,9 @@ body.page-leave{opacity:0;transition:opacity .25s ease}
   <a class="btn nav-tickets" href="../payment.html">Купить билеты</a>
 </nav>
 </div>
-<script src="../glavnaya/home-nav.js" defer></script><div class="container-fluid px-3">
+<script src="../glavnaya/home-nav.js" defer></script>
+<script src="../search-index.js" defer></script>
+<script src="../search.js" defer></script><div class="container-fluid px-3">
         <div class="blind-link">
             <a href="https://yakutmuseum.ru/?theme=yakutmuseum">Обычная версия</a>
         </div>
@@ -2246,11 +2250,7 @@ body.page-leave{opacity:0;transition:opacity .25s ease}
                                 </div>
                             </div>
                         </div>
-                        <nav class="breadcrumbs" aria-label="Путь к странице">
-  <a href="../glavnaya/glavnaya.html">Главная</a>
-  <span>О музее</span>
-  <span aria-current="page">Новости Министерства культуры</span>
-</nav>
+
                     </div>
                     
                 </div>
@@ -2307,14 +2307,14 @@ body.page-leave{opacity:0;transition:opacity .25s ease}
         <h2>Посетителям</h2>
         <a class="btn" href="../pravila-poseshheniya/pravila-poseshheniya.html">Правила посещения музея</a>
         <a class="btn" href="../posetitelyam/posetitelyam.html">О билетах, льготах и услугах</a>
-        <a class="btn" href="https://yakutmuseum.ru/questions/">Часто задаваемые вопросы</a>
+        <a class="btn" href="../voprosy/voprosy.html">Часто задаваемые вопросы</a>
       </div>
       <div>
         <h2>Мы в сети</h2>
-        <a href="https://vk.com/yakutmuseum">ВКонтакте</a>
-        <a href="https://max.ru/id1435030820_gos">MAX</a>
-        <a href="https://rutube.ru/channel/25608786/">Rutube</a>
-        <a href="https://ok.ru/group/70000000624645">Одноклассники</a>
+        <a target="_blank" rel="noopener noreferrer" href="https://vk.com/yakutmuseum">ВКонтакте</a>
+        <a target="_blank" rel="noopener noreferrer" href="https://max.ru/id1435030820_gos">MAX</a>
+        <a target="_blank" rel="noopener noreferrer" href="https://rutube.ru/channel/25608786/">Rutube</a>
+        <a target="_blank" rel="noopener noreferrer" href="https://ok.ru/group/70000000624645">Одноклассники</a>
       </div>
     </div>
 
@@ -2323,7 +2323,7 @@ body.page-leave{opacity:0;transition:opacity .25s ease}
       <div class="footer-meta">
         <span>© 1887–2026. Якутский музей</span>
         <a href="../dokumenty/dokumenty.html">Нормативные документы</a>
-        <a href="https://yakutmuseum.ru/sitemap.xml">Карта сайта</a>
+        <a href="../karta-sajta/karta-sajta.html">Карта сайта</a>
         <span class="age-rating" aria-label="Для детей от пяти лет" role="img">5+</span>
       </div>
     </div>

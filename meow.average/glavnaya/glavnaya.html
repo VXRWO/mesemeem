@@ -11,8 +11,12 @@
 
 <!-- Шапка -->
 <link rel="stylesheet" href="stylemeow.css">
+<link rel="stylesheet" href="../search.css">
+<link rel="stylesheet" href="reviews/reviews.css">
+<script defer src="reviews/examples.js"></script>
+<script defer src="reviews/reviews.js"></script>
 </head>
-<body>
+<body id="page-top">
 <div class="sticky-head">
 <header class="top site-header">
   <a class="brand" href="glavnaya.html" aria-label="Якутский музей — на главную">
@@ -39,8 +43,8 @@
     <button class="tool-pill" id="search-toggle" type="button" aria-expanded="false" aria-controls="museum-search" aria-label="Поиск по сайту" title="Поиск по сайту">
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg>
     </button>
-    <form id="museum-search" role="search" action="https://yakutmuseum.ru/" method="get" hidden>
-      <input type="search" name="s" placeholder="Поиск по сайту" aria-label="Поисковый запрос" required>
+    <form id="museum-search" role="search" autocomplete="off" novalidate hidden>
+      <input type="search" name="s" maxlength="100" placeholder="Поиск по сайту" aria-label="Поисковый запрос" required>
       <button class="tool-pill" type="submit">Найти</button>
     </form>
   </div>
@@ -111,6 +115,8 @@
 </nav>
 </div>
 <script src="home-nav.js" defer></script>
+<script src="../search-index.js" defer></script>
+<script src="../search.js" defer></script>
 
 
 <!-- Объявления -->
@@ -328,18 +334,14 @@
   <div class="all"><a class="btn soft" href="https://yakutmuseum.ru/news/">Все новости</a></div>
 
   <!-- Отзывы -->
-  <h2 class="sec">Отзывы</h2>
-  <p class="text-center text-secondary">Примеры отзывов для демонстрации сайта.</p>
-  <div class="rev" role="region" aria-roledescription="карусель" aria-label="Примеры отзывов">
-    <div class="track" id="track" tabindex="0" aria-label="Отзывы посетителей">
-      <figure class="review"><q>Интересный музей. Узнала много нового о Якутии.</q><figcaption><b>Анна</b></figcaption></figure>
-      <figure class="review"><q>Пришли с детьми. Всем понравилось!</q><figcaption><b>Михаил</b></figcaption></figure>
-      <figure class="review"><q>Спасибо за понятную и увлекательную экскурсию.</q><figcaption><b>Елена</b></figcaption></figure>
-      <figure class="review"><q>Красивые экспонаты. Хочется вернуться ещё раз.</q><figcaption><b>Иван</b></figcaption></figure>
-      <figure class="review"><q>Хорошее место, чтобы провести выходной с семьёй.</q><figcaption><b>Ольга</b></figcaption></figure>
-      <figure class="review"><q>Особенно понравилась выставка старинных вещей.</q><figcaption><b>Алексей</b></figcaption></figure>
+  <section class="rev" id="reviews" aria-labelledby="reviews-title">
+    <h2 class="sec" id="reviews-title">Отзывы</h2>
+    <p class="reviews-note">Примеры отзывов для демонстрации сайта.</p>
+    <div class="track" id="track" tabindex="0" aria-label="Отзывы посетителей"></div>
+    <div class="review-actions">
+      <button type="button" class="review-open" aria-haspopup="dialog">Оставить отзыв</button>
     </div>
-  </div>
+  </section>
 
   <!-- Пушкинская карта -->
   <h2 class="sec">О Пушкинской карте</h2>
@@ -391,20 +393,20 @@
 </script>
 
 <script src="../meowjs.js"></script>
-<script src="reviews.js"></script>
+
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <footer class="site-footer">
   <div class="footer-inner">
     <div class="footer-intro">
       <div class="footer-brand">
-        <a class="footer-logo" href="glavnaya.html" aria-label="Якутский музей — на главную"><img src="../announcements/лого%20в%20белом.png" alt=""></a>
+        <a class="footer-logo" href="#page-top" aria-label="Якутский музей — на главную"><img src="../announcements/лого%20в%20белом.png" alt=""></a>
       </div>
       <p class="footer-name">Государственное бюджетное учреждение культуры Республики Саха (Якутия) «Якутский государственный объединённый музей истории и культуры народов Севера им. Ем. Ярославского»</p>
     </div>
 
     <div class="footer-columns">
       <div class="footer-brand">
-        <p class="footer-motto"><a href="glavnaya.html" aria-label="Тепло в холоде — на главную">ТЕПЛО В ХОЛОДЕ</a></p>
+        <p class="footer-motto"><a href="#page-top" aria-label="Тепло в холоде — на главную">ТЕПЛО В ХОЛОДЕ</a></p>
         <p>Первый музей Якутии.</p>
       </div>
       <div>
@@ -420,14 +422,14 @@
         <h2>Посетителям</h2>
         <a class="btn" href="../pravila-poseshheniya/pravila-poseshheniya.html">Правила посещения музея</a>
         <a class="btn" href="../posetitelyam/posetitelyam.html">О билетах, льготах и услугах</a>
-        <a class="btn" href="https://yakutmuseum.ru/questions/">Часто задаваемые вопросы</a>
+        <a class="btn" href="../voprosy/voprosy.html">Часто задаваемые вопросы</a>
       </div>
       <div>
         <h2>Мы в сети</h2>
-        <a href="https://vk.com/yakutmuseum">ВКонтакте</a>
-        <a href="https://max.ru/id1435030820_gos">MAX</a>
-        <a href="https://rutube.ru/channel/25608786/">Rutube</a>
-        <a href="https://ok.ru/group/70000000624645">Одноклассники</a>
+        <a target="_blank" rel="noopener noreferrer" href="https://vk.com/yakutmuseum">ВКонтакте</a>
+        <a target="_blank" rel="noopener noreferrer" href="https://max.ru/id1435030820_gos">MAX</a>
+        <a target="_blank" rel="noopener noreferrer" href="https://rutube.ru/channel/25608786/">Rutube</a>
+        <a target="_blank" rel="noopener noreferrer" href="https://ok.ru/group/70000000624645">Одноклассники</a>
       </div>
     </div>
 
@@ -436,7 +438,7 @@
       <div class="footer-meta">
         <span>© 1887–2026. Якутский музей</span>
         <a href="../dokumenty/dokumenty.html">Нормативные документы</a>
-        <a href="https://yakutmuseum.ru/sitemap.xml">Карта сайта</a>
+        <a href="../karta-sajta/karta-sajta.html">Карта сайта</a>
         <span class="age-rating" aria-label="Для детей от пяти лет" role="img">5+</span>
       </div>
     </div>

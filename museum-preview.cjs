@@ -3,7 +3,36 @@ const path = require('node:path');
 const fs = require('node:fs');
 const root = path.join(__dirname, 'meow.average');
 const types = {'.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/javascript','.jpg':'image/jpeg','.jpeg':'image/jpeg','.png':'image/png'};
+const {randomUUID} = require('node:crypto');
+const inbox = path.join(__dirname, 'private-reviews');
+async function receiveReview(req,res) {
+  const finish = code => res.writeHead(code, {'Cache-Control':'no-store'}).end();
+  if (req.headers['content-type']?.split(';')[0] !== 'application/json') return finish(415);
+  if (req.headers['sec-fetch-site'] === 'cross-site') return finish(403);
+  const chunks = [];
+  let size = 0;
+  for await (const chunk of req) {
+    size += chunk.length;
+    if (size > 8192) return finish(413);
+    chunks.push(chunk);
+  }
+  let data;
+  try { data = JSON.parse(Buffer.concat(chunks).toString('utf8')); }
+  catch { return finish(400); }
+  if (typeof data?.author !== 'string' || typeof data?.text !== 'string') return finish(400);
+  const author = data.author.trim(), text = data.text.trim();
+  if (author.length > 60 || !/[\p{L}\p{N}]/u.test(author) ||
+      text.length < 5 || text.length > 1500 || !/\p{L}/u.test(text)) return finish(400);
+  const record = {author, text, createdAt:new Date().toISOString(), status:'pending'};
+  await fs.promises.mkdir(inbox, {recursive:true});
+  await fs.promises.writeFile(path.join(inbox,randomUUID()+'.json'), JSON.stringify(record,null,2), {flag:'wx'});
+  finish(201);
+}
 http.createServer((req,res)=>{
+  if(req.url==='/api/reviews' && req.method==='POST') {
+    receiveReview(req,res).catch(()=>res.writeHead(500).end());
+    return;
+  }
   const missing = () => res.writeHead(404).end();
   if (!['GET','HEAD'].includes(req.method)) return missing();
   let url;
@@ -11,7 +40,7 @@ http.createServer((req,res)=>{
   catch { return missing(); }
   if (url === '/') return res.writeHead(302,{Location:'/glavnaya/glavnaya.html'}).end();
   const file = path.resolve(root,'.'+url);
-  const type = types[path.extname(file)];
+  const type = url==='/glavnaya/reviews/reviews.json' ? 'application/json; charset=utf-8' : types[path.extname(file)];
   if (!file.startsWith(root+path.sep) || !type || /[:\x00]/.test(url)) return missing();
   fs.readFile(file,(error,data)=>{
     if(error) return missing();

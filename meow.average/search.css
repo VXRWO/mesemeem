@@ -1,0 +1,33 @@
+﻿#museum-search:not([hidden]) {
+  flex-wrap: wrap;
+  box-sizing: border-box;
+  width: min(440px, 100vw - 32px);
+  border-radius: 16px;
+}
+#museum-search input { min-height: 42px; }
+#search-results:not([hidden]) {
+  flex: 1 0 100%;
+  max-height: min(44dvh, 390px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  border-radius: 9px;
+  background: white;
+  font: 16px/1.4 var(--font);
+  text-align: left;
+}
+#search-results p { margin: 0; padding: 12px; color: var(--navy); font-size: 14px; }
+#search-results a {
+  display: block;
+  padding: 12px;
+  color: var(--navy);
+  border-top: 1px solid var(--frame);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+#search-results a:is(:hover, :focus-visible) {
+  background: #faeee9;
+  box-shadow: inset 3px 0 var(--accent);
+}
+@media (max-width: 600px) {
+  #museum-search:not([hidden]) { position: fixed; top: 72px; right: 16px; }
+}

@@ -1,42 +1,31 @@
-@import url("stylemeow.css");
-
-
+﻿@import url("stylemeow.css");
 
 .payment {
-  width: min(360px, calc(100% - 40px));
-  margin: 64px auto;
-  padding: 24px;
-  border-radius: 12px;
-  background: white;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+  width: min(940px, 100% - 32px);
+  margin: clamp(24px, 5vw, 64px) auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+  gap: 20px;
+  color: var(--navy);
 }
-
-.payment h1 {
-  margin-top: 0;
+main.payment h1, .payment > p { grid-column: 1 / -1; margin: 0; }
+.payment section {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  padding: clamp(18px, 3vw, 32px);
+  border: 1px solid var(--frame);
+  border-radius: 16px;
 }
-
-.payment label {
+.payment h2 { font-size: 24px; margin: 0; }
+.payment .pay-link {
   display: block;
-  margin: 14px 0 6px;
-  font-weight: bold;
-}
-
-.payment input {
-  width: 100%;
-  box-sizing: border-box;
-  padding: 10px;
-  border: 1px solid #ccd3da;
+  padding: 12px 18px;
   border-radius: 6px;
-}
-
-.payment button {
-  width: 100%;
-  margin-top: 18px;
-  padding: 12px;
-  border: 0;
-  border-radius: 6px;
+  background: var(--navy);
   color: white;
-  background: var(--orange);
-  font-size: 16px;
-  cursor: pointer;
+  text-decoration: none;
+  font-weight: 500;
 }
+.payment .pay-link:is(:hover, :focus-visible) { background: var(--accent); }

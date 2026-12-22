@@ -41,3 +41,5 @@
 2026-12-22T21:30:43Z INF precheck component="Cloudflare API" details="API is reachable" run_id=b30503df-9792-47d7-b018-ba980b856729 status=pass target=api.cloudflare.com:443
 2026-12-22T21:30:43Z INF precheck complete hard_fail=false run_id=b30503df-9792-47d7-b018-ba980b856729 suggested_protocol=http2
 2026-12-22T21:30:43Z INF Registered tunnel connection connIndex=0 connection=d7489b3e-c5d5-4a97-a7e8-c90eaf5c42b9 event=0 ip=198.41.200.193 key_exchange=X25519MLKEM768 location=ams20 protocol=http2 signature_algorithm=ECDSA
+2026-12-22T22:15:22Z ERR  error="http2: stream closed" connIndex=0 event=1 ingressRule=0 originService=http://127.0.0.1:8791
+2026-12-22T22:15:22Z ERR failed to serve incoming request error="failed to proxy HTTP: http2: stream closed"

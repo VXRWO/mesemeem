@@ -6,6 +6,19 @@ if (currentSection && performance.getEntriesByType('navigation')[0]?.type === 'r
 }
 
 const wide = matchMedia('(min-width: 1080px)');
+const visionButton = document.getElementById('vision-toggle');
+function setVisionMode(enabled) {
+  document.documentElement.classList.toggle('high-visibility', enabled);
+  visionButton.setAttribute('aria-pressed', String(enabled));
+}
+try {
+  setVisionMode(localStorage.getItem('museum-vision') === 'on');
+} catch { /* Хранилище может быть отключено. */ }
+visionButton.addEventListener('click', () => {
+  const enabled = visionButton.getAttribute('aria-pressed') !== 'true';
+  setVisionMode(enabled);
+  try { localStorage.setItem('museum-vision', enabled ? 'on' : 'off'); } catch {}
+});
 let closeTimer;
 
 function closeSections(except) {
@@ -43,7 +56,7 @@ homeNav.addEventListener('pointerleave', event => {
   }
 });
 homeNav.addEventListener('focusout', event => {
-  if (!currentSection && !homeNav.contains(event.relatedTarget)) closeSections();
+  if (!currentSection && event.relatedTarget && !homeNav.contains(event.relatedTarget)) closeSections();
 });
 document.addEventListener('click', event => {
   if (!currentSection && !homeNav.contains(event.target)) closeSections();
@@ -104,7 +117,8 @@ function resetNav() {
   expandNav(Boolean(currentSection) && !wide.matches);
   if (currentSection) currentSection.open = true;
 }
-wide.addEventListener('change', resetNav);
+if (wide.addEventListener) wide.addEventListener('change', resetNav);
+else wide.addListener(resetNav);
 resetNav();
 homeNav.addEventListener('keydown', event => {
   if (event.key === 'Escape' && !wide.matches && !event.target.closest('details[open]')) {

@@ -104,6 +104,11 @@ main.wrap > h2.sec {
 
 .afisha-dots button[aria-current="true"] { text-decoration: underline 2px currentColor; text-underline-offset: 5px; }
 body .hero .slide .btn, body main .btn.soft { border: 1px solid currentColor; }
+main .card .btn.pos-banner-btn_2:is(:hover, :focus-visible, :active) {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: white;
+}
 
 .hours.row {
   margin: 0;
@@ -150,7 +155,62 @@ body .hero .slide .btn, body main .btn.soft { border: 1px solid currentColor; }
   font-variant-numeric: tabular-nums;
 }
 @media (max-width: 575px) {
-  .afisha-view .afisha-arrow { width: 32px; }
+  .afisha-view .afisha-arrow { width: 44px; }
   .afisha-group > .row > div { padding-inline: 2px; }
   .afisha-card { padding: 16px; }
+}
+@media (pointer: coarse) {
+  .hero .dots button { width: 44px; height: 44px; }
+}
+
+.news-carousel .news {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.news-carousel .news::-webkit-scrollbar { display: none; }
+.news-carousel .item {
+  flex: 0 0 calc(50% - 10px);
+  min-width: 0;
+  scroll-snap-align: start;
+  border: 1px solid var(--frame);
+  border-radius: 16px;
+  padding: clamp(18px, 3vw, 32px);
+  gap: 14px;
+  overflow-wrap: anywhere;
+}
+.news-carousel .item time { color: var(--accent); font-weight: 600; }
+.news-carousel .item :is(h3, p) { margin: 0; }
+.news-carousel .item h3 a { text-decoration: none; }
+.news-carousel .item h3 a:hover { color: var(--accent); }
+.news-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 20px;
+}
+@media (pointer: fine) {
+  .news-carousel .news { cursor: grab; user-select: none; }
+  .news-carousel .news:active { cursor: grabbing; }
+  .news-carousel .news a { cursor: pointer; }
+}
+.news-actions .all-news {
+  padding: 11px 20px;
+  border-radius: var(--button-radius);
+  background: var(--accent);
+  color: white;
+  text-decoration: none;
+  font-weight: 500;
+}
+.news-actions .all-news:is(:hover, :focus-visible) {
+  background: var(--navy);
+  color: white;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .news-carousel .news { scroll-behavior: smooth; }
+}
+@media (max-width: 760px) {
+  .news-carousel .item { flex-basis: 100%; }
+  .news-actions .all-news { padding-inline: 12px; }
 }

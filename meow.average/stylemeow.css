@@ -1211,7 +1211,24 @@ html { scroll-padding-top: 200px; }
 .language-picker span { width: 34px; text-align: center; }
 .language-chevron { transition: transform .18s; }
 .language-picker[aria-expanded="true"] .language-chevron { transform: rotate(180deg); }
-#vision-toggle:disabled { opacity: 1; cursor: default; }
+.high-visibility {
+  --navy: #101820;
+  --accent: #96330d;
+  --slate: #303d49;
+}
+.high-visibility main :is(p, li, td, q, label, button, .btn),
+.high-visibility :is(.home-panel a, .footer-inner a, .footer-inner p) {
+  font-size: max(1.25rem, 20px);
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.high-visibility main a:not(.btn) { text-decoration: underline; }
+@media (pointer: coarse) {
+  html { scroll-behavior: auto; }
+  :is(a, button, summary) { touch-action: manipulation; }
+  .home-nav summary, .home-nav .home-panel a, .museum-tabs-nav .museum-tab-btn,
+  .afisha-dots button, .sections-toggle { min-height: 44px; }
+}
 #language-options {
   position: absolute;
   top: calc(100% + 10px);

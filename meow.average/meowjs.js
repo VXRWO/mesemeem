@@ -6,7 +6,8 @@ window.addEventListener("pageshow", function (event) {
 
 document.addEventListener("click", function (event) {
   var link = event.target.closest("a");
-  if (!link || event.defaultPrevented || link.closest(".site-footer, #search-results")) return;
+  if (!link || event.defaultPrevented || link.closest(".site-footer, #search-results, .pos-banner-btn_2")) return;
+  if (event.pointerType === "touch" || matchMedia("(pointer: coarse)").matches) return;
 
   var href = link.getAttribute("href");
   if (!href) return;

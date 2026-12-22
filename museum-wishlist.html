@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Пожелания к сайту Якутского музея</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f5f4;color:#192e3d;font:16px/1.55 system-ui,sans-serif}
+header{background:#192e3d;color:white;padding:36px 0}
+header div,main{width:min(980px,92%);margin:auto}
+small{font-weight:600;letter-spacing:.08em;color:#ffc09c}
+h1{font-size:clamp(29px,4.7vw,46px);line-height:1.15;margin:12px 0}
+header p{max-width:760px;color:#dbe5ed}
+main{padding-bottom:48px}
+nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:22px 0}
+nav strong{margin-right:auto}
+button,select{font:inherit;padding:8px 14px;border:1px solid #becbd4;background:white;border-radius:8px;color:inherit;cursor:pointer}
+button{color:white;background:#19394d}
+h2{font-size:22px;margin:32px 0 12px}
+section{background:white;border-radius:12px;border:1px solid #dfe4e7}
+label{display:flex;align-items:flex-start;gap:14px;padding:17px 20px;cursor:pointer;break-inside:avoid}
+label+label{border-top:1px solid #e6eaed}
+input{width:20px;height:20px;flex:none;margin:3px 0;accent-color:#a6431c}
+label b{display:block;color:#182f3f;margin-bottom:3px}
+label span{color:#405766}
+input:checked+span b{text-decoration:line-through;color:#527161}
+a{color:#155a76;text-underline-offset:3px}
+aside{border-left:4px solid #c4582c;padding:4px 16px;margin:24px 0}
+code{overflow-wrap:anywhere}
+[hidden]{display:none}
+@media print{body,header{background:white;color:black}header p,small{color:black}nav,#storage{display:none}h2{break-after:avoid}label{padding:9px}}
+</style>
+<header><div>
+<small>ЯКУТСКИЙ МУЗЕЙ · 23 ДЕКАБРЯ 2026</small>
+<h1>Пожелания к сайту музея</h1>
+<p>Предложения для обсуждения с командой. У каждой задачи есть критерий готовности. Приоритеты предварительные, отметки о выполнении ставит команда.</p>
+</div></header>
+<main>
+<nav aria-label="Управление списком">
+<strong id="count" aria-live="polite"></strong>
+<select aria-label="Показать задачи" id="filter"><option value="all">Все задачи</option><option value="todo">Осталось сделать</option><option value="done">Выполнено</option></select>
+<button type="button" onclick="window.print()">Печать / PDF</button>
+</nav>
+<p id="storage">Отметки сохраняются только в этом браузере. Для передачи списка коллегам можно распечатать текущую выборку в PDF.</p>
+<aside><b>С чего начать</b><br>Повторить на телефоне путь посетителя от поиска выставки до выбора билета. Затем разобрать старое боковое меню на странице «Министерство культуры». В нём сосредоточено 477 из 758 ссылок на прежний сайт. <a href="yakutmuseum-links.html">Открыть подробный отчёт</a> · <a href="yakutmuseum-links.csv">Скачать таблицу CSV</a></aside>
+<h2>01 · Проверить перед публикацией</h2>
+<section>
+<label><input type="checkbox" id="phones"><span><b>Проверить кнопки на реальных телефонах</b>На iPhone в Safari и Android в Chrome пройти меню, поиск, афишу, вкладки, покупку билета до ввода данных и форму отзыва. Повторить при медленном интернете. Записать модель телефона, версию браузера и шаги для каждой ошибки.</span></label>
+<label><input type="checkbox" id="audit"><span><b>Провести аудит всех 62 страниц</b>Для каждой страницы записать результат проверки вёрстки, кнопок, ссылок, изображений, орфографии и доступности. Отдельно указать ошибки в консоли, дубли кода, внешние зависимости и время загрузки. У каждого дефекта должны быть приоритет, путь к файлу и способ повторить ошибку.</span></label>
+<label><input type="checkbox" id="legacy"><span><b>Разобрать переходы на yakutmuseum.ru</b>В отчёте 671 переход на страницы и 87 ссылок на файлы. Для каждого адреса выбрать действие — заменить местной страницей, перенести материал, оставить внешний источник или убрать устаревший пункт. Сначала сверить 142 возможные замены по содержанию.</span></label>
+<label><input type="checkbox" id="media"><span><b>Сохранить необходимые документы и изображения</b>Проверить версии документов и права на размещение. Перенести разрешённые материалы в проект, обновить ссылки и проверить открытие без доступа к прежнему домену. Отдельно проверить встроенные фотографии и панорамы, которые не входят в реестр ссылок.</span></label>
+<label><input type="checkbox" id="facts"><span><b>Сверить информацию с сотрудниками музея</b>Проверить цены, льготы, контакты, графики филиалов, праздничные дни и даты событий. На главной, в разделе посетителей и на билетной площадке сведения должны совпадать.</span></label>
+<label><input type="checkbox" id="tickets"><span><b>Проверить оба способа оплаты</b>Пройти путь для обычной и Пушкинской карты. До перехода на «ВМузей» посетитель видит выбранную площадку и событие. После перехода можно найти нужную дату и способ оплаты. Для недоступных событий предусмотрена ссылка на актуальную афишу.</span></label>
+<label><input type="checkbox" id="forms"><span><b>Проверить формы и хранение отзывов</b>Проверить пустой ввод, слишком длинный текст, повторную отправку и потерю сети. Проверить ограничение частоты запросов. Неопубликованные JSON-файлы не должны открываться по публичной ссылке. Текст отзыва выводится без исполнения HTML.</span></label>
+<label><input type="checkbox" id="demo"><span><b>Подготовить отзывы к запуску</b>Заменить шесть демонстрационных отзывов одобренными публикациями или показать приглашение оставить первый отзыв. Проверить все четыре блока и резервные данные для работы без сервера.</span></label>
+<label><input type="checkbox" id="lang"><span><b>Доработать выбор языка</b>Сейчас переключатель меняет обозначение языка. Подготовить переводы на якутский и английский для меню, основных страниц, форм и сообщений об ошибках. Выбранный язык должен сохраняться при переходах.</span></label>
+</section>
+<h2>02 · Упростить посещение музея</h2>
+<section>
+<label><input type="checkbox" id="search"><span><b>Расширить поиск</b>Сохранить поиск по неполному слову, опечаткам и неверной раскладке. Подсветить совпадения, предложить популярные запросы и добавить очищаемую локальную историю. Проверить русские и якутские буквы.</span></label>
+<label><input type="checkbox" id="calendar"><span><b>Сделать календарь афиши</b>Добавить фильтры по дате, филиалу, возрасту и Пушкинской карте. Если подходящих событий нет, предложить ближайшую дату. Прошедшие события доступны в архиве.</span></label>
+<label><input type="checkbox" id="booking"><span><b>Сократить путь к билету</b>Если билетный сервис поддерживает передачу параметров, добавить выбор филиала, даты, времени и количества посетителей. Проверить, что после перехода выбор сохраняется. Иначе вести сразу на карточку события.</span></label>
+<label><input type="checkbox" id="access"><span><b>Расширить режим высокой контрастности</b>Добавить выбор размера текста, контраста и межстрочного интервала. Проверить клавиатурную навигацию, заметный фокус, подписи кнопок и масштаб 200%. Настройки сохраняются между страницами.</span></label>
+<label><input type="checkbox" id="back"><span><b>Упростить возврат к материалам</b>На длинных страницах добавить кнопку «Наверх». При переходе «Назад» восстанавливать позицию и фильтры. Сохранить принятое поведение обновления страницы с переходом на главную.</span></label>
+<label><input type="checkbox" id="moderation"><span><b>Добавить оценку и модерацию отзывов</b>Предложить оценку от 1 до 5 звёзд. В закрытой панели сотрудник может одобрить или отклонить запись. На всех страницах видны только одобренные отзывы.</span></label>
+<label><input type="checkbox" id="notfound"><span><b>Оформить страницу ошибки 404</b>Для несуществующего адреса сервер возвращает код 404 и страницу с поиском, ссылками на главную и карту сайта.</span></label>
+</section>
+<h2>03 · Упростить поддержку сайта</h2>
+<section>
+<label><input type="checkbox" id="templates"><span><b>Собрать шапку, меню и подвал из общих шаблонов</b>Изменение одной ссылки в шаблоне обновляет все страницы после сборки. Активный раздел, относительные пути и отдельные HTML-файлы сохраняются.</span></label>
+<label><input type="checkbox" id="clean"><span><b>Убрать лишний код и согласовать названия</b>Проверить неиспользуемые стили, старые блоки и сторонние скрипты. Описать единый порядок именования. Перед переименованием подготовить перенаправления для опубликованных адресов.</span></label>
+<label><input type="checkbox" id="speed"><span><b>Ускорить загрузку на телефоне</b>Сравнить время появления контента и отклика меню до и после изменений. Подготовить изображения подходящих размеров, отложить загрузку материалов ниже первого экрана. Проверить работу при недоступности внешних виджетов.</span></label>
+<label><input type="checkbox" id="automation"><span><b>Автоматизировать проверку перед публикацией</b>Обновлять индекс поиска и карту сайта, запускать <code>node verify-site.cjs</code> и <code>node verify-links.cjs</code>. Добавить тесты касаний и форм. Отдельно показывать ошибки соединения и подтверждённые ответы 404.</span></label>
+<label><input type="checkbox" id="docs"><span><b>Обновить README</b>Описать запуск <code>node museum-preview.cjs</code>, добавление страницы, пересборку поиска, проверку ссылок, обработку отзывов и публикацию. Проверить инструкцию на чистой копии проекта.</span></label>
+</section>
+<h2>04 · Расширить возможности сайта</h2>
+<section>
+<label><input type="checkbox" id="map"><span><b>Интерактивная карта филиалов</b>Для каждой точки показать адрес, часы работы и ссылку на маршрут. При отключённой карте должен оставаться доступен текстовый список.</span></label>
+<label><input type="checkbox" id="hours"><span><b>Статус «Открыто» или «Закрыто»</b>Считать по времени Якутска с учётом выходных и исключений для конкретного филиала. Показывать время ближайшего открытия или закрытия.</span></label>
+<label><input type="checkbox" id="gallery"><span><b>Галерея экспонатов</b>Добавить увеличение фотографий, подписи и переключение жестами или клавиатурой. После закрытия возвращать посетителя к выбранному экспонату.</span></label>
+<label><input type="checkbox" id="favorites"><span><b>Избранные события</b>Дать возможность сохранить выставку в браузере без регистрации, найти её при следующем визите и удалить из списка.</span></label>
+<label><input type="checkbox" id="tour"><span><b>Виртуальная экскурсия</b>Собрать пробный маршрут по одному залу с панорамой, описаниями предметов и текстовой версией. Проверить управление с телефона до расширения на другие залы.</span></label>
+</section>
+<p id="empty" hidden>В этой выборке пока нет задач.</p>
+</main>
+<script>
+const tasks = [...document.querySelectorAll('input[type=checkbox]')];
+const filter = document.getElementById('filter');
+const key = 'yakutmuseum-wishlist-v1';
+function storageError() {
+  document.getElementById('storage').textContent = 'Хранение в браузере недоступно. Чтобы сохранить отметки, распечатайте список в PDF.';
+}
+function refresh() {
+  const done = tasks.filter(task => task.checked).length;
+  document.getElementById('count').textContent = 'Выполнено ' + done + ' из ' + tasks.length;
+  for (const task of tasks) {
+    task.parentElement.hidden = filter.value !== 'all' && task.checked !== (filter.value === 'done');
+  }
+  for (const section of document.querySelectorAll('section')) {
+    section.hidden = section.previousElementSibling.hidden = !section.querySelector('label:not([hidden])');
+  }
+  document.getElementById('empty').hidden = tasks.some(task => !task.parentElement.hidden);
+}
+try {
+  const saved = new Set(JSON.parse(localStorage.getItem(key) || '[]'));
+  tasks.forEach(task => task.checked = saved.has(task.id));
+} catch { storageError(); }
+for (const task of tasks) task.addEventListener('change', () => {
+  try { localStorage.setItem(key, JSON.stringify(tasks.filter(t => t.checked).map(t => t.id))); }
+  catch { storageError(); }
+  refresh();
+});
+filter.addEventListener('change', refresh);
+refresh();
+</script>
+</html>

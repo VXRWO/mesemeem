@@ -1,5 +1,18 @@
 @import url("../stylemeow.css");
 
+:root { --button-radius: 6px; }
+
+body button {
+  border-radius: var(--button-radius);
+}
+.hero .dots button {
+  width: 22px;
+  border-radius: 3px;
+}
+main.wrap > h2.sec {
+  margin-block: clamp(88px, 8vw, 120px) clamp(48px, 4vw, 64px);
+}
+
 .hero {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -45,7 +58,7 @@
   margin-top: auto;
 
   padding: 11px 26px;
-  border-radius: 24px;
+  border-radius: var(--button-radius);
 }
 
 
@@ -138,7 +151,7 @@ nav.home-nav {
   width: min(100%, 1140px);
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 4px 20px;
+  gap: 10px 28px;
   padding: 24px;
   background: white;
   border-radius: 0 0 18px 18px;
@@ -220,7 +233,7 @@ nav.home-nav {
 }
 .site-header .top-main { padding: 16px 24px; }
 
-nav.home-nav { gap: 0; padding: 8px 0; }
+nav.home-nav { gap: clamp(6px, 5vw - 54px, 32px); padding: 12px 0; }
 .home-nav summary, .home-nav .nav-tickets {
   padding: 13px clamp(8px, 1vw, 20px);
   white-space: nowrap;
@@ -229,7 +242,7 @@ nav.home-nav { gap: 0; padding: 8px 0; }
 .home-nav a.nav-tickets {
   display: block;
   text-align: center;
-  border-radius: 999px;
+  border-radius: var(--button-radius);
 }
 @media (min-width: 1080px) and (max-width: 1199px) {
   .home-nav summary, .home-nav .nav-tickets { font-size: 15px; padding-inline: 8px; }
@@ -251,7 +264,7 @@ body :is(.btn, .home-nav summary, .home-panel a, .afisha-dots button, .ctrl butt
   background: transparent;
   color: var(--navy);
   border: 0;
-  border-radius: 999px;
+  border-radius: var(--button-radius);
   box-shadow: none;
   opacity: 1;
   transition: background-color .18s, color .18s;
@@ -263,7 +276,7 @@ body :is(.btn, .home-nav summary, .home-panel a, .afisha-dots button, .ctrl butt
 body .home-nav a.nav-tickets,
 body .home-nav details[open] summary {
   background: var(--accent);
-  border-radius: 999px;
+  border-radius: var(--button-radius);
   color: white;
   box-shadow: none;
 }
@@ -370,7 +383,7 @@ body > footer.site-footer { display: block; }
   place-items: center;
   width: 44px;
   height: 44px;
-  border-radius: 50%;
+  border-radius: var(--button-radius);
   border: 2px solid currentColor;
   font: 600 20px/1 var(--font);
 }
@@ -408,7 +421,7 @@ body > footer.site-footer { display: block; }
   margin: 0;
   padding: 0 11px;
   border: none;
-  border-radius: 999px;
+  border-radius: var(--button-radius);
   background: #c0c8d0;
   color: #1b2a38;
   font: 600 14px/1 var(--font);
@@ -447,7 +460,7 @@ body > footer.site-footer { display: block; }
   flex: 1;
   min-width: 0;
   border: 0;
-  border-radius: 24px;
+  border-radius: var(--button-radius);
   font-size: 16px;
   padding-inline: 16px;
   color: var(--navy);
@@ -497,7 +510,7 @@ html { scroll-padding-top: 200px; }
   width: 100%;
   gap: 12px;
   border: 0;
-  border-radius: 14px;
+  border-radius: var(--button-radius);
   background: transparent;
   color: var(--navy);
   padding: 13px 12px;
@@ -531,7 +544,7 @@ html { scroll-padding-top: 200px; }
     gap: 8px;
     background: transparent;
     border: 0;
-    border-radius: 40px;
+    border-radius: var(--button-radius);
     font: 500 15px var(--font);
     color: var(--navy);
   }

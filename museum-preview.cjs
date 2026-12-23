@@ -5,6 +5,25 @@ const root = path.join(__dirname, 'meow.average');
 const types = {'.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/javascript','.jpg':'image/jpeg','.jpeg':'image/jpeg','.png':'image/png'};
 const {randomUUID} = require('node:crypto');
 const inbox = path.join(__dirname, 'private-reviews');
+async function publishedReviews(file) {
+  const examples = JSON.parse(await fs.promises.readFile(file, 'utf8'));
+  const files = await fs.promises.readdir(inbox).catch(error => {
+    if (error.code === 'ENOENT') return [];
+    throw error;
+  });
+  const approved = [];
+  for (const name of files) {
+    if (!name.endsWith('.json')) continue;
+    try {
+      const {status, author, text, createdAt} = JSON.parse(await fs.promises.readFile(path.join(inbox, name), 'utf8'));
+      if (status === 'approved' && typeof author === 'string' && typeof text === 'string') {
+        approved.push({author, text, createdAt});
+      }
+    } catch { /* Skip incomplete files during writes. */ }
+  }
+  approved.sort((a,b) => Date.parse(b.createdAt) - Date.parse(a.createdAt));
+  return JSON.stringify([...approved, ...examples]);
+}
 async function receiveReview(req,res) {
   const finish = code => res.writeHead(code, {'Cache-Control':'no-store'}).end();
   if (req.headers['content-type']?.split(';')[0] !== 'application/json') return finish(415);
@@ -40,7 +59,13 @@ http.createServer((req,res)=>{
   catch { return missing(); }
   if (url === '/') return res.writeHead(302,{Location:'/glavnaya/glavnaya.html'}).end();
   const file = path.resolve(root,'.'+url);
-  const type = url==='/glavnaya/reviews/reviews.json' ? 'application/json; charset=utf-8' : types[path.extname(file)];
+  if (url === '/glavnaya/reviews/reviews.json') {
+    publishedReviews(file).then(data => res.writeHead(200, {
+      'Content-Type':'application/json; charset=utf-8', 'Cache-Control':'no-store'
+    }).end(data)).catch(() => res.writeHead(500).end());
+    return;
+  }
+  const type = types[path.extname(file)];
   if (!file.startsWith(root+path.sep) || !type || /[:\x00]/.test(url)) return missing();
   fs.readFile(file,(error,data)=>{
     if(error) return missing();

@@ -25,12 +25,20 @@
   const status = form.querySelector('.review-status');
   const submit = form.querySelector('[type=submit]');
   const offline = location.protocol === 'file:';
+  const storageKey = offline ? 'museumReviews' : 'museumPendingReviews';
+  function savedReviews() {
+    try {
+      const items = JSON.parse(localStorage.getItem(storageKey));
+      if (Array.isArray(items)) return items.filter(item =>
+        typeof item?.author === 'string' && typeof item.text === 'string');
+    } catch { /* Хранилище браузера отключено. */ }
+    return [];
+  }
   region.querySelector('.review-open').addEventListener('click', () => {
     status.textContent = offline
       ? 'Файл открыт без сервера. Отзыв сохранится только в этом браузере.'
       : 'Отзыв поступит на проверку перед публикацией. Не указывайте контактные данные.';
     submit.textContent = offline ? 'Сохранить в браузере' : 'Отправить отзыв';
-    submit.hidden = false;
     dialog.showModal();
   });
   form.querySelector('.review-close').onclick = () => dialog.close();
@@ -45,21 +53,23 @@
     }
     submit.disabled = true;
     try {
-      if (offline) {
-        const saved = JSON.parse(localStorage.getItem('museumReviews') || '[]');
-        saved.push({author, text, createdAt: new Date().toISOString()});
-        localStorage.setItem('museumReviews', JSON.stringify(saved));
-        appendCard({author, text}, true);
-      } else {
+      if (!offline) {
         const response = await fetch('/api/reviews', {
           method: 'POST', headers: {'Content-Type':'application/json'},
           body: JSON.stringify({author, text})
         });
         if (response.status !== 201) throw Error();
       }
+      const item = {author, text, createdAt: new Date().toISOString()};
+      try {
+        localStorage.setItem(storageKey, JSON.stringify([...savedReviews(), item]));
+      } catch (error) {
+        if (offline) throw error;
+      }
+      appendCard(item, true, true);
+      track.scrollTo({left: 0, behavior: 'instant'});
       form.reset();
-      submit.hidden = true;
-      status.textContent = offline ? 'Сохранено в этом браузере.' : 'Спасибо! Отзыв отправлен на проверку.';
+      dialog.close();
     } catch {
       status.textContent = 'Не удалось сохранить отзыв. Текст остался в форме. Попробуйте позже.';
     } finally {
@@ -67,7 +77,7 @@
     }
   });
 
-  function appendCard(item, local = false) {
+  function appendCard(item, local = false, first = false) {
     const card = document.createElement('figure');
     card.className = 'review';
     const quote = document.createElement('q');
@@ -76,30 +86,33 @@
     const author = document.createElement('b');
     author.textContent = item.author;
     caption.append(author);
-    if (local) caption.append(' · только в этом браузере');
+    if (local) caption.append(offline ? ' · только в этом браузере' : ' · на проверке');
     else if (item.demo) caption.append(' · пример');
     card.append(quote, caption);
-    if (local) track.prepend(card);
+    if (first) track.prepend(card);
     else track.append(card);
   }
-  try {
-    const data = offline ? window.museumReviewExamples : await (await fetch(dataUrl)).json();
-    for (const review of data) appendCard(review);
-    region.querySelector('.reviews-note').hidden = data.length > 0;
-  } catch {
-    for (const review of window.museumReviewExamples) appendCard(review);
-  }
-  if (offline) {
+  const saved = savedReviews();
+  let data = window.museumReviewExamples || [];
+  if (!offline) {
     try {
-      for (const review of JSON.parse(localStorage.getItem('museumReviews') || '[]')) appendCard(review, true);
-    } catch { /* Хранилище браузера отключено. */ }
+      const published = await (await fetch(dataUrl, {cache: 'no-store'})).json();
+      if (Array.isArray(published)) data = published;
+    } catch { /* Показываем встроенные примеры. */ }
   }
-  if (!track.children.length) return;
+  for (const review of saved.reverse()) {
+    if (!data.some(item => !item.demo && item.author === review.author && item.text === review.text)) {
+      appendCard(review, true);
+    }
+  }
+  for (const review of data) appendCard(review);
+  region.querySelector('.reviews-note').hidden = track.children.length > 0;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   let timer;
 
   function step(direction) {
     const card = track.querySelector('.review');
+    if (!card) return;
     const width = card.getBoundingClientRect().width + (parseFloat(getComputedStyle(track).columnGap) || 0);
     const max = Math.max(0, track.scrollWidth - track.clientWidth);
     let left = track.scrollLeft + direction * width;

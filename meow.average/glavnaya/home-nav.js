@@ -1,4 +1,35 @@
 const homeNav = document.querySelector('.home-nav');
+const pageContent = document.querySelector('main, body > .container-fluid');
+if (pageContent && !pageContent.id) pageContent.id = 'museum-content';
+for (const link of homeNav.querySelectorAll('.home-panel a[href]')) {
+  if (!link.hash && link.origin === location.origin && link.pathname.endsWith('.html')) {
+    link.hash = 'museum-content';
+  }
+}
+
+const backToTop = document.createElement('button');
+backToTop.type = 'button';
+backToTop.className = 'museum-back-top';
+backToTop.textContent = '↑ Наверх';
+document.body.append(backToTop);
+const museumHeader = document.querySelector('.sticky-head');
+function updateBackToTop() {
+  backToTop.hidden = window.scrollY < Math.min(300, window.innerHeight / 2);
+  if (!backToTop.hidden && museumHeader) {
+    const bottom = Math.max(0, museumHeader.getBoundingClientRect().bottom);
+    backToTop.style.setProperty('--header-bottom', bottom + 'px');
+  }
+}
+if (museumHeader && 'ResizeObserver' in window) {
+  new ResizeObserver(updateBackToTop).observe(museumHeader);
+}
+window.addEventListener('resize', updateBackToTop);
+backToTop.addEventListener('click', () => {
+  document.querySelector('.site-header .brand')?.focus({preventScroll: true});
+  window.scrollTo({top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});
+});
+window.addEventListener('scroll', updateBackToTop, {passive: true});
+updateBackToTop();
 const sections = [...homeNav.querySelectorAll('details')];
 const currentSection = homeNav.querySelector('.current-section');
 if (currentSection && performance.getEntriesByType('navigation')[0]?.type === 'reload') {

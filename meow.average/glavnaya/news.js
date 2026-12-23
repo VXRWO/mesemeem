@@ -1,5 +1,40 @@
-(() => {
+(async () => {
   const track = document.getElementById('news-track');
+  if(location.protocol!=='file:'){
+    try {
+      const response=await fetch('/api/news');
+      if(response.ok){
+        const items=await response.json();
+        const fragment=document.createDocumentFragment();
+        for(const item of items){
+          const href=new URL(item.href,location.href);
+          if(href.origin!==location.origin && href.origin!=='https://yakutmuseum.ru') continue;
+          const card=document.createElement('article');
+          card.className='item';
+          if(item.image && /^[\w.-]+\.(jpg|jpeg|png)$/i.test(item.image)){
+            const photo=document.createElement('img');
+            photo.src='../announcements/'+item.image;
+            photo.alt=item.alt||'';
+            photo.loading='lazy';
+            card.append(photo);
+          }
+          const date=document.createElement('time');
+          date.dateTime=item.publishAt;
+          date.textContent=new Date(item.publishAt).toLocaleDateString('ru-RU',{timeZone:'Asia/Yakutsk',dateStyle:'long'});
+          const title=document.createElement('h3');
+          const link=document.createElement('a');
+          link.href=href.href;
+          link.textContent=item.title;
+          title.append(link);
+          const summary=document.createElement('p');
+          summary.textContent=item.summary;
+          card.append(date,title,summary);
+          fragment.append(card);
+        }
+        track.prepend(fragment);
+      }
+    } catch { /* При недоступности сервера остаются статические новости. */ }
+  }
   const cards = [...track.children];
   if (cards.length < 2) return;
 

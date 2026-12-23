@@ -32,9 +32,7 @@ window.addEventListener('scroll', updateBackToTop, {passive: true});
 updateBackToTop();
 const sections = [...homeNav.querySelectorAll('details')];
 const currentSection = homeNav.querySelector('.current-section');
-if (currentSection && performance.getEntriesByType('navigation')[0]?.type === 'reload') {
-  location.replace(new URL('glavnaya.html', document.currentScript.src));
-}
+
 
 const wide = matchMedia('(min-width: 1080px)');
 const visionButton = document.getElementById('vision-toggle');
@@ -62,7 +60,7 @@ function closeSections(except) {
 for (const section of sections) {
   const summary = section.querySelector('summary');
   summary.addEventListener('pointerenter', event => {
-    if (currentSection || !wide.matches || event.pointerType !== 'mouse') return;
+    if (!wide.matches || event.pointerType !== 'mouse') return;
     closeSections(section);
     section.open = true;
   });
@@ -78,19 +76,19 @@ for (const section of sections) {
   });
 }
 homeNav.querySelector('.nav-tickets').addEventListener('pointerenter', event => {
-  if (!currentSection && wide.matches && event.pointerType === 'mouse') closeSections();
+  if (wide.matches && event.pointerType === 'mouse') closeSections();
 });
 homeNav.addEventListener('pointerenter', () => clearTimeout(closeTimer));
 homeNav.addEventListener('pointerleave', event => {
-  if (!currentSection && wide.matches && event.pointerType === 'mouse') {
+  if (wide.matches && event.pointerType === 'mouse') {
     closeTimer = setTimeout(closeSections, 180);
   }
 });
 homeNav.addEventListener('focusout', event => {
-  if (!currentSection && event.relatedTarget && !homeNav.contains(event.relatedTarget)) closeSections();
+  if (event.relatedTarget && !homeNav.contains(event.relatedTarget)) closeSections();
 });
 document.addEventListener('click', event => {
-  if (!currentSection && !homeNav.contains(event.target)) closeSections();
+  if (!homeNav.contains(event.target)) closeSections();
 });
 
 const toolsBar = document.querySelector('.header-tools');
@@ -122,9 +120,7 @@ language.addEventListener('click', event => {
 });
 for (const option of options.children) {
   option.addEventListener('click', () => {
-    language.querySelector('span').textContent = option.dataset.code;
-    language.setAttribute('aria-label', 'Язык: ' + option.textContent);
-    for (const item of options.children) item.setAttribute('aria-pressed', String(item === option));
+    translateInterface(option);
     showLanguages(false);
     language.focus();
   });
@@ -141,10 +137,9 @@ function expandNav(open) {
   homeNav.classList.toggle('expanded', open);
   sectionsToggle.setAttribute('aria-expanded', String(open));
   if (!open) closeSections();
-  else if (currentSection && !homeNav.querySelector('details[open]')) currentSection.open = true;
 }
 sectionsToggle.addEventListener('click', () => expandNav(!homeNav.classList.contains('expanded')));
-if (!currentSection) {
+{
   homeNav.addEventListener('click', event => {
     const link = event.target.closest('.home-panel a');
     if (!link || !link.hash || link.origin !== location.origin ||
@@ -157,8 +152,7 @@ if (!currentSection) {
   });
 }
 function resetNav() {
-  expandNav(Boolean(currentSection) && !wide.matches);
-  if (currentSection) currentSection.open = true;
+  expandNav(false);
 }
 if (wide.addEventListener) wide.addEventListener('change', resetNav);
 else wide.addListener(resetNav);
@@ -171,7 +165,7 @@ homeNav.addEventListener('keydown', event => {
 });
 function dismissPanels(event) {
   if (!options.contains(event.target) && !language.contains(event.target)) showLanguages(false);
-  if (!currentSection && !homeNav.contains(event.target) && homeNav.classList.contains('expanded')) expandNav(false);
+  if (!homeNav.contains(event.target) && homeNav.classList.contains('expanded')) expandNav(false);
 }
 document.addEventListener('click', dismissPanels);
 document.addEventListener('focusin', dismissPanels);
@@ -220,3 +214,115 @@ if (currentSection) {
     showCurrentTab();
   }
 }
+
+// Панель чтения доступна с любой страницы с общей шапкой.
+const reading = document.createElement('section');
+reading.className = 'reading-tools';
+reading.id = 'reading-tools';
+reading.setAttribute('aria-label','Настройки чтения');
+reading.innerHTML = `
+  <label>Шрифт <select name="size"><option value="20">20 px</option><option value="24">24 px</option><option value="28">28 px</option></select></label>
+  <label>Цвет <select name="palette"><option value="normal">Контрастный</option><option value="light">Чёрный на белом</option><option value="dark">Белый на чёрном</option></select></label>
+  <label><input type="checkbox" name="space"> Интервалы</label>
+  <label><input type="checkbox" name="serif"> С засечками</label>
+  <label><input type="checkbox" name="mono"> Монохром</label>
+  <label><input type="checkbox" name="noImages"> Без фото</label>
+  <button type="button">Обычная версия</button>`;
+museumHeader.after(reading);
+visionButton.setAttribute('aria-controls',reading.id);
+function applyReading() {
+  reading.hidden = visionButton.getAttribute('aria-pressed') !== 'true';
+  const root = document.documentElement;
+  for (const field of reading.querySelectorAll('select,input')) {
+    if(field.name==='size') root.style.setProperty('--reading-size',field.value+'px');
+    else if(field.name==='palette') root.dataset.palette=field.value;
+    else root.classList.toggle('read-'+field.name,field.checked);
+  }
+}
+for(const field of reading.querySelectorAll('select,input')){
+  const key='museum-reading-'+field.name;
+  try {
+    const saved=localStorage.getItem(key);
+    if(field.type==='checkbox') field.checked=saved==='true';
+    else if([...field.options].some(o=>o.value===saved)) field.value=saved;
+  } catch {}
+  field.onchange=()=>{
+    try {localStorage.setItem(key,field.type==='checkbox'?field.checked:field.value)} catch {}
+    applyReading();
+  };
+}
+visionButton.addEventListener('click',()=>{
+  applyReading();
+  if(!reading.hidden)reading.querySelector('select').focus();
+});
+reading.querySelector('button').onclick=()=>{visionButton.click();visionButton.focus()};
+applyReading();
+
+const translations = new Map([
+  ['Главная','Home','Сүрүн сирэй'],
+  ['О музее','About','Муһуай туһунан'],
+  ['Выставки и события','What’s on','Быыстапкалар уонна тэрээһиннэр'],
+  ['Посетителям','Visit','Кэлээччилэргэ'],
+  ['Виртуальный музей','Virtual museum','Виртуальнай муһуай'],
+  ['Музейное собрание','Collections','Муһуай хомуура'],
+  ['Разделы музея','Menu','Салаалар'],
+  ['Купить билеты','Buy tickets','Билиэт атыылаһыы'],
+  ['Главные объявления','Highlights','Сүрүн биллэриилэр'],
+  ['Новости','News','Сонуннар'],
+  ['Все новости','All news','Бары сонуннар'],
+  ['Полезные ссылки','Useful links','Туһалаах сигэлэр'],
+  ['Афиша','Events','Афиша'],
+  ['Отзывы','Reviews','Санаалар'],
+  ['Подробнее','Learn more','Сиһилии'],
+  ['Выставки','Exhibitions','Быыстапкалар'],
+  ['Туры','Tours','Туурдар'],
+  ['Экскурсии','Guided tours','Экскурсиялар'],
+  ['Лекции','Lectures','Лекциялар'],
+  ['Мастер-классы','Workshops','Маастар-кылаастар'],
+  ['Музей детям','Children','Оҕолорго'],
+  ['Детям','Children','Оҕолорго'],
+  ['НАМ 140 ЛЕТ','140 years','Биһиэхэ 140 саас'],
+  ['Руководство и структура','Management and structure','Салалта уонна тутул'],
+  ['Филиалы','Branches','Филиаллар'],
+  ['Партнёры и спонсоры','Partners and sponsors','Партнёрдар уонна спонсордар'],
+  ['Документы','Documents','Докумуоннар'],
+  ['Пресс-центр','Press centre','Пресс-киин'],
+  ['Правила посещения музея','Visitor rules','Муһуайга сырыы быраабылалара'],
+  ['Адреса и график работы','Locations and hours','Аадырыстар уонна үлэ бириэмэтэ'],
+  ['Билеты, льготы и услуги','Tickets, concessions and services','Билиэттэр, чэпчэтиилэр уонна өҥөлөр'],
+  ['Время работы','Opening hours','Үлэ бириэмэтэ'],
+  ['Контакты','Contacts','Сибээс'],
+  ['Карта сайта','Site map','Сайт каартата'],
+  ['Обратная связь','Contact us','Төннөрү сибээс'],
+  ['Часто задаваемые вопросы','Frequently asked questions','Элбэхтик бэриллэр ыйытыылар'],
+  ['Издания','Publications','Кинигэлэр'],
+  ['В календарь','Add to calendar','Календарга эбии'],
+  ['Сбросить','Reset','Төннөрүү'],
+  ['Найти','Search','Көрдөө'],
+  ['Понятно','OK','Өйдөнөр'],
+  ['Принять все','Accept all','Барытын ылыныы'],
+  ['Не принимать','Decline','Ылымыахха']
+].map(([ru,en,sah])=>[ru,{ru,en,sah}]));
+const localized = [];
+function translateInterface(option) {
+  const lang = ({'САХ':'sah','EN':'en'})[option.dataset.code] || 'ru';
+  for(const [element,entry] of localized){
+    element.textContent=entry[lang];
+    element.lang=lang;
+  }
+  language.querySelector('span').textContent=option.dataset.code;
+  language.setAttribute('aria-label','Язык: '+option.textContent);
+  for(const item of options.children)item.setAttribute('aria-pressed',String(item===option));
+  try {localStorage.setItem('museum-language',option.dataset.code)} catch {}
+}
+window.addEventListener('DOMContentLoaded',()=>{
+  for(const el of document.querySelectorAll('summary, a, button, h1, h2, .home-panel span')){
+    if(el.childElementCount || el.closest('#language-options'))continue;
+    const entry=translations.get(el.textContent.trim());
+    if(entry)localized.push([el,entry]);
+  }
+  let code;
+  try {code=localStorage.getItem('museum-language')}catch{}
+  const initial=[...options.children].find(el=>el.dataset.code===code);
+  if(initial)translateInterface(initial);
+});

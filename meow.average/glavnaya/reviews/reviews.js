@@ -14,6 +14,9 @@
       <label>Впечатления от посещения
         <textarea name="text" rows="5" minlength="5" maxlength="1500" required></textarea>
       </label>
+      <label><input type="checkbox" name="consent" required>
+        Согласен на обработку имени или псевдонима и текста отзыва для проверки и публикации на сайте музея.</label>
+      <a href="https://yakutmuseum.ru/politika-zashhity-i-obrabotki-personalnyh-dannyh-2/" target="_blank" rel="noopener">Политика обработки персональных данных</a>
       <p class="review-status" role="status"></p>
       <div class="review-actions">
         <button type="button" class="review-close">Закрыть</button>
@@ -56,7 +59,7 @@
       if (!offline) {
         const response = await fetch('/api/reviews', {
           method: 'POST', headers: {'Content-Type':'application/json'},
-          body: JSON.stringify({author, text})
+          body: JSON.stringify({author, text, consent:form.elements.consent.checked})
         });
         if (response.status !== 201) throw Error();
       }

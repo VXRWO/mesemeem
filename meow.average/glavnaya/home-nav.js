@@ -144,6 +144,18 @@ function expandNav(open) {
   else if (currentSection && !homeNav.querySelector('details[open]')) currentSection.open = true;
 }
 sectionsToggle.addEventListener('click', () => expandNav(!homeNav.classList.contains('expanded')));
+if (!currentSection) {
+  homeNav.addEventListener('click', event => {
+    const link = event.target.closest('.home-panel a');
+    if (!link || !link.hash || link.origin !== location.origin ||
+        link.pathname !== location.pathname || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    const target = document.getElementById(link.hash.slice(1));
+    if (!target) return;
+    expandNav(false);
+    target.tabIndex = -1;
+    target.focus({preventScroll: true});
+  });
+}
 function resetNav() {
   expandNav(Boolean(currentSection) && !wide.matches);
   if (currentSection) currentSection.open = true;

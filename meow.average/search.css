@@ -5,8 +5,34 @@
   border-radius: 16px;
 }
 #museum-search input { min-height: 42px; }
+#search-results button {
+  margin: 0 0 8px 8px;
+  padding: 9px 13px;
+  min-height: 44px;
+  max-width: calc(100% - 16px);
+  overflow-wrap: anywhere;
+  border: 1px solid var(--frame);
+  border-radius: 22px;
+  background: var(--mist);
+  color: var(--navy);
+  font: inherit;
+  cursor: pointer;
+}
+#search-results .clear-history {
+  display: block;
+  background: transparent;
+  border-color: transparent;
+  text-decoration: underline;
+}
+#search-results button:is(:hover, :focus-visible) {
+  border-color: var(--navy);
+  background: #faeee9;
+}
+#search-results small { display: block; margin-top: 4px; font-size: 14px; }
+#search-results mark { background: #ffe09b; color: #172f46; border-radius: 3px; }
 #search-results:not([hidden]) {
   flex: 1 0 100%;
+  min-width: 0;
   max-height: min(44dvh, 390px);
   overflow: auto;
   overscroll-behavior: contain;

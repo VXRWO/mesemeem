@@ -61,51 +61,141 @@
     }).filter(Boolean).sort((a,b) => b.total - a.total);
   }
 
-  function render() {
+  const historyKey = 'museum.search.history';
+  const popular = ['Билеты', 'Афиша', 'Часы работы', 'Выставки', 'Пушкинская карта'];
+  function recent() {
+    try {
+      const list = JSON.parse(localStorage.getItem(historyKey));
+      if (Array.isArray(list)) return list.filter(q => typeof q === 'string').slice(0, 5);
+    } catch { /* Хранилище недоступно. */ }
+    return [];
+  }
+  function remember(query) {
+    const list = recent().filter(q => q.toLowerCase() !== query.toLowerCase());
+    try { localStorage.setItem(historyKey, JSON.stringify([query, ...list].slice(0, 5))); }
+    catch { /* Поиск работает без истории. */ }
+  }
+  function button(label, action) {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.textContent = label;
+    btn.onclick = action;
+    output.append(btn);
+    return btn;
+  }
+  function suggestions() {
+    const list = recent();
+    for (const [label, queries] of [['Популярные запросы', popular], ['История поиска', list]]) {
+      if (!queries.length) continue;
+      const heading = document.createElement('p');
+      heading.textContent = label;
+      output.append(heading);
+      for (const q of queries) button(q, () => {
+        input.value = q;
+        form.requestSubmit();
+      });
+    }
+    if (list.length) button('Очистить историю', () => {
+      try { localStorage.removeItem(historyKey); }
+      catch { return; }
+      input.focus();
+      render();
+    }).className = 'clear-history';
+  }
+  function highlight(parent, text) {
+    const mark = document.createElement('mark');
+    mark.textContent = text;
+    parent.append(mark);
+  }
+  function resultTitle(link, page, terms) {
+    const remaining = new Set(terms);
+    for (const part of page.title.split(/([\p{L}\p{N}]+)/gu)) {
+      const word = words(part)[0];
+      const matches = word ? terms.filter(q => word.startsWith(q) || near(q, word)) : [];
+      if (matches.length) {
+        highlight(link, part);
+        matches.forEach(q => remaining.delete(q));
+      } else link.append(part);
+    }
+    if (!remaining.size) return;
+    const hint = document.createElement('small');
+    hint.append('Совпадение: ');
+    const found = new Set();
+    for (const q of remaining) {
+      const prefix = w => w.startsWith(q);
+      const fuzzy = w => near(q, w);
+      const word = page.aliases.find(prefix) || page.body.find(prefix) ||
+        page.aliases.find(fuzzy) || page.body.find(fuzzy);
+      if (word && !found.has(word)) {
+        if (found.size) hint.append(', ');
+        highlight(hint, word);
+        found.add(word);
+      }
+    }
+    if (found.size) link.append(hint);
+  }
+  function render(submitted = false) {
+    clearTimeout(timer);
     output.replaceChildren();
     output.hidden = false;
+    output.scrollTop = 0;
+    const query = input.value.trim();
+    if (!query) {
+      input.removeAttribute('aria-invalid');
+      suggestions();
+      return;
+    }
     const status = document.createElement('p');
     status.setAttribute('role','status');
     output.append(status);
-    const raw = input.value.toLowerCase().trim();
+    const raw = query.toLowerCase();
     const corrected = raw.replace(/[a-z,.;'\[\]]/g, ch => russian[latin.indexOf(ch)]);
-    const valid = words(raw).some(w => w.length >= 2);
+    const valid = words(raw).some(w => w.length >= 2) || words(corrected).some(w => w.length >= 2);
     input.setAttribute('aria-invalid', String(!valid));
     if (!valid) {
       status.textContent = 'Введите хотя бы две буквы или цифры подряд.';
       return;
     }
     let results = search(raw);
-    if (!results.length && corrected !== raw) results = search(corrected);
+    let used = raw;
+    if (!results.length && corrected !== raw) {
+      results = search(corrected);
+      used = corrected;
+    }
+    if (submitted) remember(query);
+    const terms = words(used).filter(w => w.length > 1 || /\d/.test(w));
     status.textContent = results.length ? 'Найдено страниц: ' + results.length :
       'Ничего не найдено. Попробуйте другое слово, например «выставки».';
+    if (results.length && used !== raw) status.append(' · Поиск по запросу «' + used + '»');
     for (const {page} of results) {
       const link = document.createElement('a');
       link.href = new URL(page.file, root).href;
-      link.textContent = page.title;
+      resultTitle(link, page, terms);
+      link.addEventListener('click', () => remember(query));
       output.append(link);
     }
     output.scrollTop = 0;
   }
   let timer;
+  document.getElementById('search-toggle').addEventListener('click', () => {
+    if (!form.hidden) render();
+  });
   input.addEventListener('input', () => {
     clearTimeout(timer);
-    if (!input.value) {
-      input.removeAttribute('aria-invalid');
-      output.hidden = true;
-    } else timer = setTimeout(render, 150);
+    if (!input.value.trim()) render();
+    else timer = setTimeout(render, 150);
   });
   form.addEventListener('submit', event => {
     event.preventDefault();
     clearTimeout(timer);
-    render();
+    render(true);
     if (output.querySelector('a')) output.querySelector('a').focus();
     else input.focus();
   });
   form.addEventListener('keydown', event => {
     if (!['ArrowDown', 'ArrowUp'].includes(event.key) || output.hidden) return;
     event.preventDefault();
-    const items = [input, ...output.querySelectorAll('a')];
+    const items = [input, ...output.querySelectorAll('a, button')];
     const index = items.indexOf(document.activeElement);
     items[(index + (event.key === 'ArrowDown' ? 1 : -1) + items.length) % items.length].focus();
   });

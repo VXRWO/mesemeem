@@ -40,7 +40,7 @@
   min-height: 44px;
   padding: 10px 18px;
   border: 1px solid var(--steel);
-  border-radius: 999px;
+  border-radius: var(--button-radius);
   background: var(--mist);
   color: var(--navy);
   text-align: center;
@@ -110,7 +110,7 @@
 
 .filial-directory {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1fr);
   gap: 18px;
   max-width: 1000px;
   margin: 0 auto;
@@ -141,10 +141,6 @@
 }
 
 @media (max-width: 700px) {
-  .filial-directory {
-    grid-template-columns: 1fr;
-  }
-
   .filial-switcher {
     justify-content: stretch;
   }

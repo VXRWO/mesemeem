@@ -12,7 +12,7 @@
   max-width: calc(100% - 16px);
   overflow-wrap: anywhere;
   border: 1px solid var(--frame);
-  border-radius: 22px;
+  border-radius: var(--button-radius);
   background: var(--mist);
   color: var(--navy);
   font: inherit;

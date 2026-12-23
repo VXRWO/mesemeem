@@ -837,6 +837,15 @@ body > footer.site-footer > .foot {
 
 
 :root { --button-radius: 6px; }
+
+/* Общая форма кнопок, включая ссылки-кнопки и стили встроенных виджетов. */
+body :is(
+  button, input[type="button"], input[type="submit"], input[type="reset"],
+  [role="button"], .btn, .filial-switch-btn, .pay-link, .blindmode-btn,
+  .wp-block-button__link, .home-nav summary, .home-nav .nav-tickets
+) {
+  border-radius: var(--button-radius) !important;
+}
 /* Home page navigation */
 nav.home-nav {
   position: relative;

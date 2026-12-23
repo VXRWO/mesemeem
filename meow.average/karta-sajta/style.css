@@ -1,10 +1,18 @@
-﻿@import url("../stylemeow.css");
+@import url("../stylemeow.css");
 
-main.container { --content-width: 1080px; }
-main section { break-inside: avoid; margin: 0 0 28px; }
-main section h2 { font-size: 22px; color: var(--navy); }
-main li { padding-block: 4px; }
-@media (min-width: 800px) {
-  main.container { columns: 2; column-gap: 48px; }
-  main h1 { column-span: all; }
+main.container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(min(440px,100%),1fr));
+  gap: var(--card-gap);
+  align-items: start;
 }
+main.container h1 { grid-column: 1/-1; margin-bottom: 0; }
+main section {
+  break-inside: avoid;
+  padding: var(--card-inset);
+  border: 1px solid var(--frame);
+  border-radius: var(--card-radius);
+}
+main section h2 { font: 600 22px/1.35 var(--font); margin-bottom: 12px; }
+main section ul { padding-left: 20px; margin:0; }
+main li { padding-block: 5px; }

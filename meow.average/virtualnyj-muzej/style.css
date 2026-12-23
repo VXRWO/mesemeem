@@ -1,15 +1,15 @@
 /* Shared site theme; section overrides can be added below. */
 @import url("../stylemeow.css");
 
-main > ul {
+main.container.virtual-directory > ul:not([class]) {
   display:grid;
   grid-template-columns:repeat(auto-fit,minmax(min(290px,100%),1fr));
-  gap:20px;
+  gap:var(--card-gap);
   padding:0;
   list-style:none;
   counter-reset:section;
 }
-main > ul li { counter-increment:section; }
+main.container.virtual-directory > ul:not([class]) > li { counter-increment:section; margin:0; }
 main > ul li a {
   display:flex;
   flex-direction:column;
@@ -18,7 +18,7 @@ main > ul li a {
   min-height:160px;
   border:1px solid var(--steel);
   border-radius:16px;
-  padding:24px;
+  padding:var(--card-inset);
   font:600 21px/1.3 var(--font);
 }
 main > ul li a::before { content:"0" counter(section); color:#98401d; font-size:16px; }

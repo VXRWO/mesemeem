@@ -1,3 +1,5 @@
+@import url("interior.css");
+
 /* Общая тема */
 :root {
   --navy: #1b2a38;
@@ -1369,68 +1371,6 @@ body:has(.home-nav .current-section) {
   font: 17px/1.65 var(--font);
   background: var(--paper);
   color: var(--navy);
-}
-body main.container:not(.wrap), body .wrapper > .page {
-  width: 100%;
-  max-width: var(--content-width, 1120px);
-  margin: 0 auto 56px;
-  padding-inline: clamp(18px, 4vw, 48px);
-  overflow-wrap: anywhere;
-}
-body main.container:not(.wrap) h1, .wrapper :is(.page-title, .single-title), .payment h1 {
-  margin: 16px 0 32px;
-  font: 600 clamp(28px, 4vw, 46px)/1.15 var(--font);
-  color: var(--navy);
-  text-wrap: balance;
-}
-main.container:not(.wrap) > h2 {
-  margin: 1.6em 0 .65em;
-  font: 600 clamp(22px, 3vw, 30px)/1.25 var(--font);
-}
-main.container:not(.wrap) > ul:not([class]) {
-  margin-block: 24px;
-  padding-left: 1.25em;
-}
-main.container:not(.wrap) > ul > li { margin-block: .6em; }
-main.container:not(.wrap) li::marker { color: var(--accent); }
-:is(main.container:not(.wrap), .page-content, .single-content) a:not([class]) {
-  color: var(--navy);
-  text-underline-offset: .2em;
-  text-decoration-color: var(--accent);
-}
-:is(main.container:not(.wrap), .page-content, .single-content) a:not([class]):hover { color: var(--accent); }
-.wrapper :is(.page-content, .single-content) {
-  font: 17px/1.65 var(--font);
-  color: var(--navy);
-  overflow-wrap: anywhere;
-}
-.wrapper :is(img, iframe, video) { max-width: 100%; }
-.wrapper img { height: auto; }
-.wrapper .main-menu-block, .container-fluid > .blindmode { display: none; }
-body .container-fluid > .wrapper { width: 100%; max-width: none; margin: 0; }
-@media (max-width: 760px) {
-  .wrapper .page > :is(.single-body, .left) { float: none; width: 100%; margin: 0; }
-  :is(main, .wrapper) table { display: block; max-width: 100%; overflow-x: auto; }
-}
-main.wrapper > .single {
-  width: min(100%, var(--content-width, 1120px));
-  margin: 0 auto 56px;
-  padding-inline: clamp(18px, 4vw, 48px);
-}
-main.wrapper .page:has(> .left) {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 24px;
-}
-main.wrapper .page-menu ul { padding: 0; list-style: none; }
-main.wrapper .page-menu a { display: block; padding: 8px; color: var(--navy); }
-main.wrapper .page-menu a:hover { color: var(--accent); }
-main.wrapper .single-date { color: var(--slate); margin-bottom: 20px; }
-main.wrapper .single-thumbnail { aspect-ratio: 3/1; background: center / cover; border-radius: 16px; }
-main.wrapper :is(.single-body, .left, figure) { min-width: 0; max-width: 100%; }
-main.wrapper .content :is(figure, img) { margin-inline: auto; }
-@media (min-width: 900px) {
-  main.wrapper .page:has(> .left) { grid-template-columns: 240px minmax(0, 1fr); gap: 48px; }
 }
 body footer.site-footer:has(.footer-inner) { background: var(--navy); color: white; }
 

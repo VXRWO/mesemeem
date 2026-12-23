@@ -136,3 +136,9 @@
 2026-12-22T23:23:02Z ERR Connection terminated error="Error shutting down control stream: client disconnected" connIndex=0
 2026-12-22T23:25:09Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.200.193
 2026-12-22T23:25:10Z INF Registered tunnel connection connIndex=0 connection=b8cef2b3-b396-45fe-af36-8e5a98e3ad19 event=0 ip=198.41.200.193 key_exchange=X25519MLKEM768 location=ams18 protocol=http2 signature_algorithm=ECDSA
+2026-12-23T20:24:35Z ERR Serve tunnel error error="Error shutting down control stream: client disconnected" connIndex=0 event=0 ip=198.41.200.193
+2026-12-23T20:24:35Z ERR failed to serve incoming request error="Error shutting down control stream: client disconnected"
+2026-12-23T20:24:35Z INF Retrying connection in up to 2s connIndex=0 event=0 ip=198.41.200.193
+2026-12-23T20:24:36Z ERR Connection terminated error="Error shutting down control stream: client disconnected" connIndex=0
+2026-12-23T20:24:39Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.200.193
+2026-12-23T20:24:41Z INF Registered tunnel connection connIndex=0 connection=9edfbbee-bda2-4d65-954e-ffdf3a61abef event=0 ip=198.41.200.193 key_exchange=X25519MLKEM768 location=ams20 protocol=http2 signature_algorithm=ECDSA

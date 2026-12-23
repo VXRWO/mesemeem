@@ -1,0 +1,218 @@
+/* Interior pages share the home page's spacing, colours and type. */
+body main:is(.container:not(.wrap), .payment, .ministry-page) {
+  --content-pad: clamp(16px, 4vw, 48px);
+  --card-inset: clamp(16px, 2vw, 24px);
+  --card-gap: clamp(16px, 2vw, 24px);
+  --card-radius: 16px;
+  --heading-space: clamp(20px, 2vw, 32px);
+  --section-space: clamp(40px, 5vw, 72px);
+  width: 100%;
+  max-width: 1200px;
+  padding-inline: var(--content-pad);
+  /* Bootstrap's py-4 utility sets both properties with !important. */
+  padding-block: clamp(24px, 3vw, 40px) var(--section-space) !important;
+  margin: 0 auto;
+  color: var(--navy);
+  font: 400 17px/1.6 var(--font);
+  overflow-wrap: anywhere;
+}
+
+body main:is(.container:not(.wrap), .payment, .ministry-page) h1 {
+  margin: 0 auto var(--heading-space);
+  max-width: 40ch;
+  font: 500 clamp(23px, 2.6vw, 32px)/1.28 var(--font-accent);
+  letter-spacing: .02em;
+  text-transform: uppercase;
+  text-align: center;
+  text-wrap: balance;
+  color: var(--navy);
+}
+body main:is(.container:not(.wrap), .payment, .ministry-page) h1::after {
+  content: "";
+  display: block;
+  width: 56px;
+  height: 3px;
+  margin: 10px auto 0;
+  background: var(--accent);
+}
+body main.container:not(.wrap) > h2,
+main.container .partners-section h2,
+main.container #request h2 {
+  margin-block: clamp(28px, 3vw, 40px) 14px;
+  border: 0;
+  padding: 0;
+  color: var(--navy);
+  font: 600 clamp(21px, 2vw, 26px)/1.3 var(--font);
+  text-wrap: balance;
+}
+main.container:not(.wrap) > :is(p, ol, details) { max-width: 80ch; }
+main.container:not(.wrap) > ul:not([class]) { padding-inline-start: 1.3em; }
+main.container:not(.wrap) li::marker { color: var(--accent); }
+main.container:not(.wrap) > ul:not([class]) > li { margin-block: 10px; }
+main.container:not(.wrap) a:not([class]) {
+  text-decoration-color: var(--accent);
+  text-underline-offset: .22em;
+}
+main.container:not(.wrap) a:not([class]):hover { text-decoration-thickness: 2px; }
+body main:not(.wrap) :is(a, button, summary, select, input, textarea):focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* Shared panels and grids. */
+main.container :is(.filial-directory,.visit-grid,.partners-list,.museum-cards-grid),
+body main.payment { gap: var(--card-gap); }
+main.container .filial-directory {
+  grid-template-columns: repeat(auto-fit,minmax(min(320px,100%),1fr));
+  max-width: none;
+}
+main.container :is(.filial-directory-card,.visit-grid article,.partners-list li,.museum-tab-panel,.visitor-request),
+body main.payment section, .ministry-page .news-item {
+  min-width: 0;
+  padding: var(--card-inset);
+  border: 1px solid var(--frame);
+  border-radius: var(--card-radius);
+  background: var(--paper);
+  color: var(--navy);
+}
+main.container :is(.filial-directory-card,.visit-grid article,.museum-card, .partners-section) h2,
+body .payment section h2 {
+  color: var(--navy);
+  font: 600 21px/1.3 var(--font);
+}
+main.container .museum-card-body { padding: var(--card-inset); }
+body main.payment { grid-template-columns: repeat(auto-fit,minmax(min(380px,100%),1fr)); }
+body main.payment h1 { margin-bottom: 0; }
+body main.payment > p { text-align: center; }
+main.container .museum-tab-panel { min-height: 0; }
+main.container .partners-page { padding: 0; color: var(--navy); }
+main.container .partners-list { padding: 0; }
+main.container .partners-list li { margin: 0; }
+main.container .filial-switcher { padding: 0; margin-bottom: var(--heading-space); }
+main.container .filial-directory-card .filial-open-btn,
+main.container .museum-card .btn-solid, body main.payment .pay-link,
+main.container .visitor-request button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 10px 18px;
+  border: 1px solid transparent;
+  border-radius: var(--button-radius);
+  background: var(--navy);
+  color: white;
+  text-decoration: none;
+  font: 500 16px/1.4 var(--font);
+}
+main.container :is(.filial-directory-card,.museum-card,.visitor-request) :is(.filial-open-btn,.btn-solid,button):hover,
+body main.payment .pay-link:hover { background: var(--accent); }
+main.container .museum-tabs-nav .museum-tab-btn,
+main.container .filial-switcher .filial-switch-btn {
+  padding: 10px 14px;
+  border: 1px solid var(--steel);
+  border-radius: var(--button-radius);
+  background: var(--paper);
+  color: var(--navy);
+  font: 500 15px/1.45 var(--font);
+}
+main.container :is(.museum-tabs-nav,.filial-switcher) :is(.museum-tab-btn,.filial-switch-btn):hover {
+  border-color: var(--accent);
+  background: var(--paper);
+  color: var(--navy);
+}
+main.container :is(.museum-tabs-nav,.filial-switcher) :is(.museum-tab-btn,.filial-switch-btn).active {
+  background: var(--navy);
+  color: white;
+  box-shadow: inset 0 -3px var(--accent);
+}
+
+/* Reading pages and collection sidebars. */
+main.wrapper > .page, main.wrapper > .single { margin: 0; padding: 0; width: 100%; }
+main.wrapper .page:has(> .left), main.container .pushkin_menu {
+  display: grid;
+  align-items: start;
+  gap: var(--heading-space);
+  grid-template-columns: minmax(0,1fr);
+}
+main.wrapper :is(.left,.single-body,figure), main.container .pushkin_menu > * {
+  min-width: 0;
+  max-width: 100%;
+}
+main.wrapper .page-menu, main.container .pushkin_menu .sidebar {
+  position: static;
+  background: var(--paper);
+  border: 1px solid var(--frame);
+  border-radius: var(--card-radius);
+  overflow: hidden;
+  padding: 8px;
+}
+main.wrapper .page-menu ul { padding: 0; list-style: none; margin: 0; }
+main.wrapper .page-menu ul ul { padding-left: 12px; }
+main.wrapper .page-menu a, main.container .pushkin_menu .sidebar a {
+  display: block;
+  padding: 11px 12px;
+  border-radius: var(--button-radius);
+  color: var(--navy);
+  font: 500 15px/1.45 var(--font);
+  text-decoration: none;
+}
+main.container .pushkin_menu .sidebar li { border: 0; background: transparent; }
+main.wrapper .page-menu a:hover, main.container .pushkin_menu .sidebar a:hover,
+main.wrapper .current-menu-item > a, main.container .pushkin_menu .sidebar a.active {
+  background: #edf2f6;
+  box-shadow: inset 3px 0 var(--accent);
+  color: var(--navy);
+}
+@media (min-width: 992px) {
+  main.wrapper .page:has(> .left), main.container .pushkin_menu,
+  main.container .pushkin_menu.about-menu { grid-template-columns: 260px minmax(0,1fr); }
+}
+@media (max-width: 991px) {
+  main.container .pushkin_menu.about-menu { grid-template-columns: minmax(0,1fr); }
+  main.wrapper .page-menu > div > ul, main.container .sidebar .sidebar-links {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(min(210px,100%),1fr));
+  }
+}
+main.wrapper .single-date {
+  color: var(--slate);
+  text-align: center;
+  margin-bottom: var(--heading-space);
+}
+main.wrapper .single-thumbnail {
+  aspect-ratio: 3 / 1;
+  max-height: 320px;
+  background: center / cover;
+  border-radius: var(--card-radius);
+  margin-bottom: var(--heading-space);
+}
+main.container:not(.wrap) :is(iframe,video,img,figure) { max-width: 100%; }
+main.container:not(.wrap) :is(.page-content,.single-content,.filial-content,.museum-tab-panel) img {
+  height: auto;
+  border-radius: var(--card-radius);
+}
+main.container:not(.wrap) :is(figure,img) { margin-inline: auto; }
+main.container:not(.wrap) table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-block: var(--card-gap);
+}
+main.container:not(.wrap) :is(td,th) {
+  border: 1px solid var(--frame);
+  padding: 12px 16px;
+  vertical-align: top;
+}
+main.container:not(.wrap) th { background: #edf2f6; }
+@media (max-width: 760px) {
+  main.container:not(.wrap) table { display: block; max-width: 100%; overflow-x: auto; }
+}
+main.container:not(.wrap) :is(input:not([type=checkbox]),textarea,select) {
+  min-width: 0;
+  max-width: 100%;
+  min-height: 44px;
+  padding: 10px 14px;
+  border: 1px solid var(--slate);
+  border-radius: var(--button-radius);
+}
+main.container #collection-filter { display: block; width: 100%; margin-block: 8px; }
+

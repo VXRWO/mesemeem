@@ -177,7 +177,11 @@
     output.scrollTop = 0;
   }
   let timer;
-  document.getElementById('search-toggle').addEventListener('click', () => {
+  const toggle = document.getElementById('search-toggle');
+  if (!toggle) input.addEventListener('focus', () => {
+    if (output.hidden) render();
+  });
+  toggle?.addEventListener('click', () => {
     if (!form.hidden) render();
   });
   input.addEventListener('input', () => {

@@ -18,13 +18,19 @@ function checkCss(file,parents=[]){
 for(const file of files){
  const html=fs.readFileSync(file,'utf8');
  const localStyles=[...html.matchAll(/<link\b[^>]*>/g)].filter(m=>/rel=["']stylesheet["']/.test(m[0])).map(m=>m[0].match(/href=["']([^"']+)["']/)?.[1]).filter(h=>h&&!/^(https?:)?\/\//.test(h));
- const searchPrefix=file===path.join(root,'payment.html')?'':'../';
+ const searchPrefix=path.dirname(file)===root?'':'../';
  for(const asset of ['search.css','search-index.js','search.js']){
   if(!html.includes('"'+searchPrefix+asset+'"')||!fs.existsSync(path.join(root,asset)))errors.push(file+': missing '+asset);
  }
  const themes=localStyles.map(h=>checkCss(path.resolve(path.dirname(file),h)));
  const pageStyles=localStyles.filter(h=>h!==searchPrefix+'search.css');
  if(!themes.some(Boolean))errors.push(file+': shared theme missing');
+ if(file===path.join(root,'404.html')){
+  for(const item of ['<base href="/">','id="museum-search"','href="glavnaya/glavnaya.html"','href="karta-sajta/karta-sajta.html"']){
+   if(!html.includes(item))errors.push(file+': missing '+item);
+  }
+  continue;
+ }
  const section=path.relative(root,file).split(path.sep)[0];
  if(['tem-sobytia','tem-fondi','corrup','otsenka','filialy'].includes(section)){
   const expected=path.join(root,section,'style.css');

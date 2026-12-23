@@ -14,7 +14,7 @@ const aliases = {
 };
 const clean = s => s.replace(/<(script|style|nav)\b[^>]*>[^]*?<\/\1>/gi,' ')
   .replace(/<[^>]*>|&(?:#?\w+);/g,' ').replace(/\s+/g,' ').trim();
-const pages = fs.globSync('**/*.html',{cwd:root}).sort().map(file => {
+const pages = fs.globSync('**/*.html',{cwd:root}).filter(file => file !== '404.html').sort().map(file => {
   const html = fs.readFileSync(path.join(root,file),'utf8').replace(/<!--[^]*?-->/g,'');
   const key = path.basename(file,'.html');
   const panel = html.match(/<details class="current-section"[^]*?<\/details>/)?.[0] || '';

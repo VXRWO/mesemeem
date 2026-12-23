@@ -52,12 +52,19 @@ http.createServer((req,res)=>{
     receiveReview(req,res).catch(()=>res.writeHead(500).end());
     return;
   }
-  const missing = () => res.writeHead(404).end();
+  const missing = () => fs.readFile(path.join(root, '404.html'), (error, page) => {
+    res.writeHead(404, {
+      'Content-Type': 'text/html; charset=utf-8',
+      'Cache-Control': 'no-store',
+      'X-Content-Type-Options': 'nosniff'
+    }).end(error ? '404 — Страница не найдена' : page);
+  });
   if (!['GET','HEAD'].includes(req.method)) return missing();
   let url;
   try { url = decodeURIComponent(new URL(req.url,'http://localhost').pathname); }
   catch { return missing(); }
   if (url === '/') return res.writeHead(302,{Location:'/glavnaya/glavnaya.html'}).end();
+  if (url === '/404.html') return missing();
   const file = path.resolve(root,'.'+url);
   if (url === '/glavnaya/reviews/reviews.json') {
     publishedReviews(file).then(data => res.writeHead(200, {

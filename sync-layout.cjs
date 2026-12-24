@@ -15,15 +15,18 @@ for(const file of pages){
   if(file!==home){
     const old=html.match(section)?.[0];
     if(!old||!header.test(html)||!footer.test(html))throw Error(file);
-    const prefix=file.includes('/')?'../':'';
+    const prefix='../'.repeat(file.split('/').length-1);
     const local=block=>block.replace(/(src|href)="(\.\.\/|glavnaya.html|#page-top)/g,(_,attr,url)=>
       attr+'="'+prefix+(url==='../'?'':home));
     let head=local(base.match(header)[0]);
     const oldLink=old.match(active)?.[0];
-    const current=file==='payment.html'?'Посетителям':file==='tem-fondi/muzei-3d.html'?'Виртуальный музей':old.match(/<summary>(.*?)<\/summary>/)[1];
+    const current=file==='payment.html'?'Посетителям':old.match(/<summary[^>]*>(.*?)<\/summary>/)[1];
     head=head.replace(/<details name="home-sections">[\s\S]*?<\/details>/g,group=>{
       if(!group.includes('<summary>'+current+'</summary>'))return group;
       group=group.replace('<details ','<details class="current-section" ');
+      if(file==='virtualnyj-muzej/virtualnyj-muzej.html'){
+        return group.replace('<summary>','<summary aria-current="page">');
+      }
       if(!oldLink)return group;
       const href=prefix+file+(file==='o-muzee/o-muzee.html'?'#tab-history':'');
       const marker='href="'+href+'"';
@@ -31,7 +34,12 @@ for(const file of pages){
         group.replace('<div class="home-panel">','<div class="home-panel">\n      '+oldLink);
     });
     if(file==='payment.html')head=head.replace('class="btn nav-tickets"','class="btn nav-tickets" aria-current="page"');
-    html=html.replace(header,()=>head).replace(footer,()=>local(base.match(footer)[0]));
+    let foot=local(base.match(footer)[0]);
+    if(file.startsWith('virtualnyj-muzej/')){
+      foot=foot.replace('https://yakutmuseum.ru/politika-zashhity-i-obrabotki-personalnyh-dannyh-2/',
+        prefix+'dokumenty/dokumenty.html#personal-data');
+    }
+    html=html.replace(header,()=>head).replace(footer,()=>foot);
     fs.writeFileSync(name,html);
   }
   links.push('  <url><loc>https://yakutmuseum.ru/'+file+'</loc></url>');

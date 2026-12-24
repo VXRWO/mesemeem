@@ -18,7 +18,7 @@ function checkCss(file,parents=[]){
 for(const file of files){
  const html=fs.readFileSync(file,'utf8');
  const localStyles=[...html.matchAll(/<link\b[^>]*>/g)].filter(m=>/rel=["']stylesheet["']/.test(m[0])).map(m=>m[0].match(/href=["']([^"']+)["']/)?.[1]).filter(h=>h&&!/^(https?:)?\/\//.test(h));
- const searchPrefix=path.dirname(file)===root?'':'../';
+ const searchPrefix='../'.repeat(path.relative(root,file).split(path.sep).length-1);
  for(const asset of ['search.css','search-index.js','search.js']){
   if(!html.includes('"'+searchPrefix+asset+'"')||!fs.existsSync(path.join(root,asset)))errors.push(file+': missing '+asset);
  }

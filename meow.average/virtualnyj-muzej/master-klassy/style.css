@@ -1,0 +1,22 @@
+@import url("../style.css");
+
+main.virtual-directory > ul:not([class]) li a {
+  justify-content: flex-start;
+  gap: 1rem;
+}
+main.virtual-directory > ul:not([class]) li a:has(img:not([hidden]))::before {
+  content: none;
+}
+.workshop-photos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr));
+  gap: var(--card-gap);
+  margin-block: var(--heading-space);
+}
+.workshop-photos:not(:has(img:not([hidden]))) { display: none; }
+.virtual-directory img {
+  width: 100%;
+  height: auto;
+  border-radius: var(--card-radius);
+}
+.virtual-directory img[hidden] { display: none; }

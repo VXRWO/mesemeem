@@ -1,0 +1,8 @@
+@import url("../style.css");
+
+body main.container.virtual-directory {
+  max-width: 1480px;
+}
+.virtual-directory .visit-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 480px), 1fr));
+}

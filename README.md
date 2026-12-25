@@ -79,4 +79,6 @@ git status --short
 
 ## Документация
 
+[Архитектура и зависимости](ARCHITECTURE.md) · [Единый реестр задач](ROADMAP.md)
+
 [Инструкции для агентов](AGENTS.md) · [Состояние проекта](MUSEUM-STATUS.md) · [Аудит от 24.12.2026](AUDIT-2026-12-24.md) · [Пожелания музея](museum-wishlist.html)

@@ -1088,16 +1088,25 @@ body.page-leave{opacity:0;transition:opacity .25s ease}
     </article>
   </div>
   <button id="more" hidden>Показать ещё</button>
-  <dialog aria-labelledby="gallery-title">
+  <dialog id="gallery" aria-labelledby="gallery-title">
     <div class="gallery-bar">
       <strong id="gallery-title"></strong>
       <button id="close-gallery">Закрыть</button>
     </div>
-    <a target="_blank" rel="noopener noreferrer" id="original"><img alt=""></a>
+    <div class="gallery-view" tabindex="0" role="region" aria-label="Изображение выставки">
+      <a target="_blank" rel="noopener noreferrer" id="original"><img alt=""></a>
+    </div>
     <div class="gallery-bar">
+      <div class="gallery-buttons">
       <button id="previous" aria-label="Предыдущий слайд">←</button>
       <span aria-live="polite"></span>
       <button id="next" aria-label="Следующий слайд">→</button>
+      </div>
+      <div class="gallery-buttons">
+        <button id="gallery-minus" aria-label="Уменьшить">−</button>
+        <button id="gallery-fit" title="Вписать изображение в окно" aria-label="Сбросить масштаб">100%</button>
+        <button id="gallery-plus" aria-label="Увеличить">+</button>
+      </div>
     </div>
   </dialog>
   <script src="catalog.js" defer></script>

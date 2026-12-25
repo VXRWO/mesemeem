@@ -36,7 +36,8 @@
   more.onclick = () => render(true);
   render();
 
-  const viewer = document.querySelector('main dialog');
+  const viewer = document.querySelector('#gallery');
+  const view = viewer.querySelector('.gallery-view');
   const image = viewer.querySelector('img');
   const original = viewer.querySelector('a');
   const heading = viewer.querySelector('strong');
@@ -44,9 +45,45 @@
   const next = viewer.querySelector('#next');
   let slides = [];
   let index = 0;
+  const minus = viewer.querySelector('#gallery-minus');
+  const plus = viewer.querySelector('#gallery-plus');
+  const fit = viewer.querySelector('#gallery-fit');
+  const levels = [50, 75, 100, 125, 150, 200, 250, 300, 400];
+  const initial = levels.indexOf(100);
+  let zoom = initial;
+
+  function resize(level = zoom) {
+    if (!viewer.open || !image.complete || !image.naturalWidth) return;
+    const centerX = (view.scrollLeft + view.clientWidth / 2) / view.scrollWidth;
+    const centerY = (view.scrollTop + view.clientHeight / 2) / view.scrollHeight;
+    zoom = Math.max(0, Math.min(level, levels.length - 1));
+    const scale = Math.min(view.clientWidth / image.naturalWidth, view.clientHeight / image.naturalHeight);
+    image.style.width = Math.floor(image.naturalWidth * scale * levels[zoom] / 100) + 'px';
+    view.scrollLeft = centerX * view.scrollWidth - view.clientWidth / 2;
+    view.scrollTop = centerY * view.scrollHeight - view.clientHeight / 2;
+    fit.textContent = levels[zoom] + '%';
+    minus.disabled = zoom === 0;
+    plus.disabled = zoom === levels.length - 1;
+  }
+  image.onload = () => resize(initial);
+  new ResizeObserver(() => resize()).observe(view);
+  minus.onclick = () => resize(zoom - 1);
+  plus.onclick = () => resize(zoom + 1);
+  fit.onclick = () => resize(initial);
+
+  let background;
+  viewer.addEventListener('pointerdown', event => {
+    background = event.target === viewer || event.target === view ? event.target : null;
+  });
+  viewer.addEventListener('click', event => {
+    if (background === event.target) viewer.close();
+    background = null;
+  });
   function show(i) {
     if (i < 0 || i >= slides.length) return;
     index = i;
+    zoom = initial;
+    image.style.width = '0px';
     original.href = image.src = slides[i];
     image.alt = heading.textContent + ', слайд ' + (i + 1) + '. Открыть в полном размере';
     viewer.querySelector('span').textContent = (i + 1) + ' из ' + slides.length;
@@ -71,5 +108,9 @@
   viewer.addEventListener('keydown', event => {
     if (event.key === 'ArrowLeft') show(index - 1);
     if (event.key === 'ArrowRight') show(index + 1);
+    if (event.ctrlKey || event.metaKey) return;
+    if (event.key === '+' || event.key === '=') resize(zoom + 1);
+    if (event.key === '-') resize(zoom - 1);
+    if (event.key === '0') resize(initial);
   });
 })();

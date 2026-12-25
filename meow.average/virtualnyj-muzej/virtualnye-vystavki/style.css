@@ -69,6 +69,9 @@ body main.virtual-directory .exhibits article h2 {
 }
 .exhibits .alternate { padding: 0 var(--card-inset) 16px; }
 .virtual-directory dialog {
+  position: fixed;
+  inset: 0;
+  margin: auto;
   width: min(1120px,96vw);
   max-width: 96vw;
   box-sizing: border-box;
@@ -80,12 +83,24 @@ body main.virtual-directory .exhibits article h2 {
 .virtual-directory dialog::backdrop { background: rgb(7 22 40 / 78%); }
 .gallery-bar { align-items: center; justify-content: space-between; }
 .gallery-bar strong { flex: 1 1 230px; }
-#original img { display: block; width: 100%; height: 65vh; object-fit: contain; margin-block: 12px; }
+#gallery { max-height: 96dvh; }
+.gallery-view {
+  display: flex;
+  overflow: auto;
+  overscroll-behavior: contain;
+  height: 65vh;
+  background: #e3eaf1;
+  margin-block: 12px;
+}
+#original { flex: none; margin: auto; }
+#original img { display: block; max-width: none; height: auto; }
+.gallery-buttons { display: flex; align-items: center; gap: 8px; margin-inline: auto; }
+.gallery-buttons button { min-width: 44px; }
 .high-visibility main.virtual-directory :is(.exhibits article h2,.exhibits article span, .gallery-bar strong) {
   font-size: var(--reading-size,20px);
 }
 @media (max-width: 540px) {
-  #original img { height: 45vh; }
+  .gallery-view { height: 45vh; }
   .gallery-bar button { padding-inline: 10px; }
 }
 
@@ -142,7 +157,7 @@ body main.virtual-directory .exhibits article h2 {
   min-width: 0;
 }
 .pdf-view canvas { flex: none; max-width: none; margin: auto; }
-body:has(#pdf-reader[open]) { overflow: hidden; }
+body:has(#pdf-reader[open], #gallery[open]) { overflow: hidden; }
 @media (max-width: 640px), (max-height: 540px) {
   #pdf-reader { width: 100vw; max-width: 100vw; max-height: 100dvh; border-radius: 0; }
   .pdf-panel { height: 100dvh; }

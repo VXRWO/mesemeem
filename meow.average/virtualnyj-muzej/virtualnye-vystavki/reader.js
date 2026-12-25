@@ -129,7 +129,17 @@ new ResizeObserver(() => {
   if (dialog.open) resizeTimer = setTimeout(draw, 150);
 }).observe(view);
 control('close').onclick = () => dialog.close();
+// A drag starting on the page must not dismiss the reader.
+let background;
+dialog.addEventListener('pointerdown', event => {
+  background = event.target === dialog || event.target === view ? event.target : null;
+});
+dialog.addEventListener('click', event => {
+  if (background === event.target) dialog.close();
+  background = null;
+});
 dialog.onclose = () => {
+  background = null;
   if (document.fullscreenElement === panel) document.exitFullscreen();
   revision++;
   renderTask?.cancel();

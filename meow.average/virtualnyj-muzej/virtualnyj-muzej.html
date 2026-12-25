@@ -56,7 +56,7 @@ body.page-leave{opacity:0;transition:opacity .25s ease}
     <div class="home-panel">
       <a href="../glavnaya/glavnaya.html#page-top"><span>Главные объявления</span></a>
       <a href="../glavnaya/glavnaya.html#news-title"><span>Новости</span></a>
-      <a href="../glavnaya/glavnaya.html#afisha"><span>Афиша</span></a>
+      <a href="../glavnaya/glavnaya.html#afisha"><span>Актуальные афиши</span></a>
       <a href="../glavnaya/glavnaya.html#useful-links"><span>Полезные ссылки</span></a>
     </div>
   </details>
@@ -75,7 +75,7 @@ body.page-leave{opacity:0;transition:opacity .25s ease}
   <details name="home-sections">
     <summary>Выставки и события</summary>
     <div class="home-panel">
-      <a href="../glavnaya/glavnaya.html#afisha"><span>Афиша</span></a>
+      <a href="../tem-sobytia/afisha.html"><span>Афиша</span></a>
       <a href="../postoyannye-ekspozicii/postoyannye-ekspozicii.html"><span>Постоянные экспозиции</span></a>
       <a href="../vyezdnye-vystavki/vyezdnye-vystavki.html"><span>Выездные выставки</span></a>
       <a href="../tem-sobytia/sobytiya.html"><span>Архив выставок и мероприятий</span></a>
@@ -132,16 +132,59 @@ body.page-leave{opacity:0;transition:opacity .25s ease}
 <script src="../search.js" defer></script>
 
 
-<main class="container py-4 virtual-directory">
-<h1>Виртуальный музей</h1>
-<ul>
-  <li><a href="virtualnye-vystavki/virtualnye-vystavki.html">Виртуальные выставки</a></li>
-  <li><a href="virtualnye-ekskursii/virtualnye-ekskursii.html">Виртуальные экскурсии</a></li>
-  <li><a href="virtualnye-tury/virtualnye-tury.html">Виртуальный тур</a></li>
-  <li><a href="lektsii/lektsii.html">Виртуальные лекции</a></li>
-  <li><a href="master-klassy/master-klassy.html">Мастер-классы</a></li>
-  <li><a href="muzei-3d/muzei-3d.html">Музейные предметы в 3D</a></li>
-</ul>
+<main class="container py-4 virtual-directory museum-hub">
+  <nav class="breadcrumbs" aria-label="Путь по сайту"><ol><li><a href="../glavnaya/glavnaya.html">Главная</a></li></ol></nav>
+  <h1>Виртуальный музей</h1>
+  <ul class="hub-grid" aria-label="Разделы виртуального музея">
+    <li>
+      <a class="hub-tile" href="virtualnye-vystavki/virtualnye-vystavki.html">
+        <svg aria-hidden="true" viewBox="0 0 32 32" width="38" height="38"><path d="M3 4h26v24H3z M3 22l7-7 6 6 5-5 8 8 M20 10a2 2 0 1 0 4 0 2 2 0 1 0-4 0"/></svg>
+        <strong>Виртуальные выставки</strong>
+        <span>Листайте альбомы и смотрите выставки об истории, природе и культуре Якутии.</span>
+      </a>
+    </li>
+    <li>
+      <a class="hub-tile" href="virtualnye-ekskursii/virtualnye-ekskursii.html">
+        <svg aria-hidden="true" viewBox="0 0 32 32" width="38" height="38"><path d="M6 22a3 3 0 1 0 0 6 3 3 0 1 0 0-6 M9 25h14a4 4 0 0 0 0-8H9a4 4 0 0 1 0-8h5 M28 9c0 4-5 9-5 9s-5-5-5-9a5 5 0 0 1 10 0Z M23 9h.1"/></svg>
+        <strong>Виртуальные экскурсии</strong>
+        <span>Узнайте, что рассказывают хранители о предметах из музейных коллекций.</span>
+      </a>
+    </li>
+    <li>
+      <a class="hub-tile" href="virtualnye-tury/virtualnye-tury.html">
+        <svg aria-hidden="true" viewBox="0 0 32 32" width="38" height="38"><path d="M3 6q13 5 26 0v20q-13-5-26 0Z M10 16h12 M13 13l-3 3 3 3 M19 13l3 3-3 3"/></svg>
+        <strong>Виртуальный тур</strong>
+        <span>Пройдите по залам музея и рассмотрите витрины на круговой панораме.</span>
+      </a>
+    </li>
+    <li>
+      <a class="hub-tile" href="lektsii/lektsii.html">
+        <svg aria-hidden="true" viewBox="0 0 32 32" width="38" height="38"><path d="M3 5h26v18H3z M13 10l8 4-8 4Z M16 23v5 M10 28h12"/></svg>
+        <strong>Виртуальные лекции</strong>
+        <span>Слушайте рассказы археологов и историков о Якутии на русском и якутском языках.</span>
+      </a>
+    </li>
+    <li>
+      <a class="hub-tile" href="master-klassy/master-klassy.html">
+        <svg aria-hidden="true" viewBox="0 0 32 32" width="38" height="38"><path d="M11 19 24 4a3 3 0 0 1 4 4L13 21 M10 18c-6 0-3 7-7 9 10 2 14-7 7-9Z M19 10l3 3"/></svg>
+        <strong>Мастер-классы</strong>
+        <span>Выберите занятие по резьбе, росписи фарфора, лепке или бисероплетению.</span>
+      </a>
+    </li>
+    <li>
+      <a class="hub-tile" href="muzei-3d/muzei-3d.html">
+        <svg aria-hidden="true" viewBox="0 0 32 32" width="38" height="38"><path d="M16 3 28 10v13l-12 7-12-7V10Z M4 10l12 7 12-7 M16 17v13 M10 6.5l12 7"/></svg>
+        <strong>Музейные предметы в 3D</strong>
+        <span>Поверните модель и рассмотрите детали резьбы на нартах, солонке и подсвечниках.</span>
+      </a>
+    </li>
+  </ul>
+  <h2>Рекомендуем посмотреть</h2>
+  <ul class="hub-grid hub-picks">
+    <li><a href="../vir-vistavki/музей/choron.pdf" target="_blank" rel="noopener"><span>Выставка · PDF, 25 стр.</span>Чороны. Гипотезы происхождения</a></li>
+    <li><a href="https://rutube.ru/play/embed/d086a3eacdcca4c7cf9799b1f50c488f" target="_blank" rel="noopener"><span>Лекция · Rutube</span>Что керамика рассказывает археологам</a></li>
+    <li><a href="master-klassy/keramika.html"><span>Мастер-класс</span>Керамика</a></li>
+  </ul>
 </main>
 
 

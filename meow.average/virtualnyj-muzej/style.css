@@ -46,3 +46,72 @@ main.virtual-directory > ul:not([class]) li a:is(:hover,:focus-visible) { backgr
 .virtual-directory > p { max-width: 75ch; }
 .virtual-directory .btn { white-space: normal; }
 .high-visibility main.virtual-directory > ul:not([class]) li a { font-size: var(--reading-size,20px); }
+
+/* Входная страница виртуального музея */
+body main.container.museum-hub { max-width: 1360px; }
+.museum-hub .hub-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--card-gap);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.museum-hub .hub-grid li { margin: 0; min-width: 0; }
+.museum-hub .hub-grid a {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  height: 100%;
+  box-sizing: border-box;
+  color: var(--navy);
+  text-decoration: none;
+}
+.museum-hub .hub-tile {
+  position: relative;
+  padding: clamp(20px, 2.2vw, 32px);
+  border: 1px solid var(--steel);
+  border-radius: var(--card-radius);
+  background: var(--paper);
+}
+.museum-hub .hub-tile svg {
+  color: var(--accent);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.65;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  margin-bottom: 16px;
+}
+.museum-hub .hub-tile::after {
+  content: "→";
+  position: absolute;
+  top: clamp(20px, 2.2vw, 32px);
+  right: clamp(20px, 2.2vw, 32px);
+  font: 400 28px/38px var(--font);
+}
+.museum-hub .hub-tile strong { font: 600 clamp(21px, 1.75vw, 25px)/1.25 var(--font); }
+.museum-hub .hub-tile span { line-height: 1.5; }
+.museum-hub .hub-tile:is(:hover,:focus-visible) {
+  border-color: var(--navy);
+  background: #edf2f7;
+}
+.museum-hub .hub-picks a {
+  padding-block: 18px;
+  border-top: 2px solid var(--accent);
+  font: 600 20px/1.35 var(--font);
+}
+.museum-hub .hub-picks span { font: 500 16px/1.4 var(--font); color: #98401d; }
+.museum-hub .hub-picks a:is(:hover,:focus-visible) { text-decoration: underline; }
+.high-visibility .museum-hub .hub-tile strong { font-size: var(--reading-size,20px); }
+@media (prefers-reduced-motion: no-preference) {
+  .museum-hub .hub-tile::after { transition: transform .18s ease; }
+  .museum-hub .hub-tile:is(:hover,:focus-visible)::after { transform: translateX(5px); }
+}
+@media (max-width: 1023px) {
+  .museum-hub .hub-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 680px) {
+  .museum-hub .hub-grid { grid-template-columns: minmax(0, 1fr); }
+  .museum-hub .hub-tile svg { margin-bottom: 6px; }
+}

@@ -58,7 +58,7 @@
     <div class="home-panel">
       <a href="glavnaya.html#page-top"><span>Главные объявления</span></a>
       <a href="glavnaya.html#news-title"><span>Новости</span></a>
-      <a href="glavnaya.html#afisha"><span>Афиша</span></a>
+      <a href="glavnaya.html#afisha"><span>Актуальные афиши</span></a>
       <a href="glavnaya.html#useful-links"><span>Полезные ссылки</span></a>
     </div>
   </details>
@@ -77,7 +77,7 @@
   <details name="home-sections">
     <summary>Выставки и события</summary>
     <div class="home-panel">
-      <a href="glavnaya.html#afisha"><span>Афиша</span></a>
+      <a href="../tem-sobytia/afisha.html"><span>Афиша</span></a>
       <a href="../postoyannye-ekspozicii/postoyannye-ekspozicii.html"><span>Постоянные экспозиции</span></a>
       <a href="../vyezdnye-vystavki/vyezdnye-vystavki.html"><span>Выездные выставки</span></a>
       <a href="../tem-sobytia/sobytiya.html"><span>Архив выставок и мероприятий</span></a>
@@ -192,138 +192,10 @@
   <script src="news.js" defer></script>
 
   <!-- Афиша -->
-  <h2 class="sec" id="afisha">Афиша</h2>
-  <section class="container afisha" aria-roledescription="карусель" aria-label="Афиша событий по датам">
-    <div class="row g-2">
-      <div class="col-12">
-        <div class="afisha-dots" role="group" aria-label="Выбор даты афиши"></div>
-        <div class="afisha-view" id="afishaView" aria-live="polite">
-          <button type="button" class="btn afisha-arrow" id="afishaPrev" aria-label="Предыдущая дата"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3 7 12l9 9"/></svg></button>
-          <button type="button" class="btn afisha-arrow" id="afishaNext" aria-label="Следующая дата"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3l9 9-9 9"/></svg></button>
-
-          <div class="afisha-group on">
-            <div class="afisha-date"><time datetime="2026-12-08">Вторник, 8 декабря 2026</time></div>
-            <div class="row g-3">
-              <div class="col-md-4">
-                <article class="afisha-card">
-                  <span class="afisha-type">Выставка</span>
-                  <h3>«Былыр. Бүгүн. Эволюция простого»</h3>
-                  <p>Повседневные вещи народов Севера: от берестяной чаши до пластикового стакана.</p>
-                  <span class="afisha-time">12:00 — Главное здание</span>
-                </article>
-              </div>
-              <div class="col-md-4">
-                <article class="afisha-card">
-                  <span class="afisha-type">Экскурсия</span>
-                  <h3>«Сокровища Якутии»</h3>
-                  <p>Обзорная экскурсия по главным залам музея с экскурсоводом.</p>
-                  <span class="afisha-time">14:00 — Главное здание</span>
-                </article>
-              </div>
-              <div class="col-md-4">
-                <article class="afisha-card">
-                  <span class="afisha-type">Лекция</span>
-                  <h3>Алмазный фонд Якутии</h3>
-                  <p>Лекция о добыче и огранке алмазов в Республике Саха (Якутия).</p>
-                  <span class="afisha-time">16:30 — Лекторий</span>
-                </article>
-              </div>
-            </div>
-          </div>
-
-          <div class="afisha-group">
-            <div class="afisha-date"><time datetime="2026-12-10">Четверг, 10 декабря 2026</time></div>
-            <div class="row g-3">
-              <div class="col-md-4">
-                <article class="afisha-card">
-                  <span class="afisha-type">Мастер-класс</span>
-                  <h3>Традиционная вышивка</h3>
-                  <p>Практическое занятие по якутской орнаментальной вышивке.</p>
-                  <span class="afisha-time">13:00 — Рабочая зона</span>
-                </article>
-              </div>
-              <div class="col-md-4">
-                <article class="afisha-card">
-                  <span class="afisha-type">Экскурсия</span>
-                  <h3>«Зимовье северного народа»</h3>
-                  <p>Погружение в быт и культуру коренных народов Севера.</p>
-                  <span class="afisha-time">15:00 — Этнография</span>
-                </article>
-              </div>
-              <div class="col-md-4">
-                <article class="afisha-card">
-                  <span class="afisha-type">Концерт</span>
-                  <h3>Голос Севера</h3>
-                  <p>Выступление фольклорного коллектива республики.</p>
-                  <span class="afisha-time">17:00 — Актовый зал</span>
-                </article>
-              </div>
-            </div>
-          </div>
-
-          <div class="afisha-group">
-            <div class="afisha-date"><time datetime="2026-12-13">Воскресенье, 13 декабря 2026</time></div>
-            <div class="row g-3">
-              <div class="col-md-4">
-                <article class="afisha-card">
-                  <span class="afisha-type">Семейная программа</span>
-                  <h3>«Северные сказки»</h3>
-                  <p>Интерактивная программа для детей и родителей о народных сказках.</p>
-                  <span class="afisha-time">11:00 — Детский центр</span>
-                </article>
-              </div>
-              <div class="col-md-4">
-                <article class="afisha-card">
-                  <span class="afisha-type">Выставка</span>
-                  <h3>Фотопроект «Холод и свет»</h3>
-                  <p>Полярная природа и жизнь северных поселков в работах якутских фотографов.</p>
-                  <span class="afisha-time">12:00 — Выставочный зал</span>
-                </article>
-              </div>
-              <div class="col-md-4">
-                <article class="afisha-card">
-                  <span class="afisha-type">Экскурсия</span>
-                  <h3>«Пушкинская карта»</h3>
-                  <p>Специальная экскурсия для обладателей Пушкинской карты.</p>
-                  <span class="afisha-time">15:00 — Главное здание</span>
-                </article>
-              </div>
-            </div>
-          </div>
-
-          <div class="afisha-group">
-            <div class="afisha-date"><time datetime="2026-12-16">Среда, 16 декабря 2026</time></div>
-            <div class="row g-3">
-              <div class="col-md-4">
-                <article class="afisha-card">
-                  <span class="afisha-type">Лекция</span>
-                  <h3>История основания музея</h3>
-                  <p>К 140-летию музея: от первой коллекции до современности.</p>
-                  <span class="afisha-time">14:00 — Лекторий</span>
-                </article>
-              </div>
-              <div class="col-md-4">
-                <article class="afisha-card">
-                  <span class="afisha-type">Мастер-класс</span>
-                  <h3>Резьба по кости</h3>
-                  <p>Знакомство с традиционным промыслом и практика под руководством мастера.</p>
-                  <span class="afisha-time">16:00 — Рабочая зона</span>
-                </article>
-              </div>
-              <div class="col-md-4">
-                <article class="afisha-card">
-                  <span class="afisha-type">Концерт</span>
-                  <h3>Вечер хомуса</h3>
-                  <p>Звуки варгана в исполнении лучших исполнителей республики.</p>
-                  <span class="afisha-time">18:00 — Актовый зал</span>
-                </article>
-              </div>
-            </div>
-          </div>
-
-        </div>
-      </div>
-    </div>
+  <h2 class="sec" id="afisha">Актуальные афиши</h2>
+  <section class="afisha-preview" aria-labelledby="afisha">
+    <div class="upcoming" aria-live="polite"></div>
+    <div class="news-actions"><a class="all-news" href="../tem-sobytia/afisha.html">Вся афиша</a></div>
   </section>
 
   <!-- Отзывы -->
@@ -379,23 +251,18 @@
 (function(){
   var slides=[].slice.call(document.querySelectorAll('.slide')),box=document.querySelector('.dots'),i=0,t;
   slides.forEach(function(_,n){var b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Слайд '+(n+1));
-    b.onclick=function(){go(n);toggle(true)};box.appendChild(b)});
+    b.onclick=function(){go(n);clearInterval(t)};box.appendChild(b)});
   function go(n){i=n;slides.forEach(function(s,k){s.classList.toggle('on',k===n)});
     [].forEach.call(box.children,function(b,k){b.setAttribute('aria-current',k===n)})}
   function start(){clearInterval(t);if(!matchMedia('(prefers-reduced-motion:reduce)').matches)t=setInterval(function(){go((i+1)%slides.length)},6000)}
-  var pause=document.createElement('button'),paused=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  pause.type='button';
-  pause.className='hero-pause';
-  function toggle(value){
-    paused=value;
-    pause.textContent=paused?'Продолжить':'Пауза';
-    clearInterval(t);
-    if(!paused)start();
-  }
-  pause.onclick=function(){toggle(!paused)};
-  box.after(pause);
-  document.querySelector('.hero').addEventListener('focusin',function(event){if(event.target!==pause)toggle(true)});
-  go(0);toggle(paused);
+  var hero=document.querySelector('.hero');
+  function stop(){clearInterval(t)}
+  function resume(){if(!hero.matches(':hover, :focus-within'))start()}
+  hero.addEventListener('mouseenter',stop);
+  hero.addEventListener('mouseleave',resume);
+  hero.addEventListener('focusin',stop);
+  hero.addEventListener('focusout',function(){setTimeout(resume,0)});
+  go(0);resume();
 })();
 
 </script>

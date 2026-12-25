@@ -216,3 +216,46 @@ main.container:not(.wrap) :is(input:not([type=checkbox]),textarea,select) {
 }
 main.container #collection-filter { display: block; width: 100%; margin-block: 8px; }
 
+
+/* Ссылки на родительские разделы перед заголовком страницы */
+main > .breadcrumbs {
+  display: block;
+  padding: 0;
+  text-align: left;
+  grid-column: 1 / -1;
+  min-width: 0;
+  margin: 0 0 18px;
+  color: var(--navy);
+  font: 500 16px/1.5 var(--font);
+}
+main > .breadcrumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+main > .breadcrumbs li {
+  display: flex;
+  align-items: baseline;
+  min-width: 0;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+}
+main > .breadcrumbs li + li::before {
+  content: "/";
+  color: var(--accent);
+}
+main > .breadcrumbs a {
+  color: inherit;
+  font: inherit;
+  border: 0;
+  padding-block: 4px;
+  overflow-wrap: anywhere;
+  text-decoration: underline;
+  text-underline-offset: .22em;
+}
+main > .breadcrumbs a:is(:hover, :focus-visible) { text-decoration-thickness: 2px; }
+.container section > :is(#events, #visitors) { scroll-margin-top: 180px; }

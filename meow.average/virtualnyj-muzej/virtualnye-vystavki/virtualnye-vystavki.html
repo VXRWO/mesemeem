@@ -56,7 +56,7 @@ body.page-leave{opacity:0;transition:opacity .25s ease}
     <div class="home-panel">
       <a href="../../glavnaya/glavnaya.html#page-top"><span>Главные объявления</span></a>
       <a href="../../glavnaya/glavnaya.html#news-title"><span>Новости</span></a>
-      <a href="../../glavnaya/glavnaya.html#afisha"><span>Афиша</span></a>
+      <a href="../../glavnaya/glavnaya.html#afisha"><span>Актуальные афиши</span></a>
       <a href="../../glavnaya/glavnaya.html#useful-links"><span>Полезные ссылки</span></a>
     </div>
   </details>
@@ -75,7 +75,7 @@ body.page-leave{opacity:0;transition:opacity .25s ease}
   <details name="home-sections">
     <summary>Выставки и события</summary>
     <div class="home-panel">
-      <a href="../../glavnaya/glavnaya.html#afisha"><span>Афиша</span></a>
+      <a href="../../tem-sobytia/afisha.html"><span>Афиша</span></a>
       <a href="../../postoyannye-ekspozicii/postoyannye-ekspozicii.html"><span>Постоянные экспозиции</span></a>
       <a href="../../vyezdnye-vystavki/vyezdnye-vystavki.html"><span>Выездные выставки</span></a>
       <a href="../../tem-sobytia/sobytiya.html"><span>Архив выставок и мероприятий</span></a>
@@ -133,7 +133,7 @@ body.page-leave{opacity:0;transition:opacity .25s ease}
 
 
 <main class="container py-4 virtual-directory">
-  <a href="../virtualnyj-muzej.html">Виртуальный музей</a>
+  <nav class="breadcrumbs" aria-label="Путь по сайту"><ol><li><a href="../../glavnaya/glavnaya.html">Главная</a></li><li><a href="../virtualnyj-muzej.html">Виртуальный музей</a></li></ol></nav>
   <h1>Виртуальные выставки</h1>
   <div class="exhibit-tools" hidden>
     <label>Поиск по выставкам<input type="search" placeholder="Название или фамилия"></label>
@@ -1098,18 +1098,18 @@ body.page-leave{opacity:0;transition:opacity .25s ease}
     </div>
     <div class="gallery-bar">
       <div class="gallery-buttons">
-      <button id="previous" aria-label="Предыдущий слайд">←</button>
-      <span aria-live="polite"></span>
-      <button id="next" aria-label="Следующий слайд">→</button>
-      </div>
-      <div class="gallery-buttons">
         <button id="gallery-minus" aria-label="Уменьшить">−</button>
         <button id="gallery-fit" title="Вписать изображение в окно" aria-label="Сбросить масштаб">100%</button>
         <button id="gallery-plus" aria-label="Увеличить">+</button>
       </div>
+      <div class="gallery-buttons">
+        <button id="previous" aria-label="Предыдущий слайд">←</button>
+        <span aria-live="polite"></span>
+        <button id="next" aria-label="Следующий слайд">→</button>
+      </div>
     </div>
   </dialog>
-  <script src="catalog.js" defer></script>
+  <script type="module" src="catalog.js"></script>
   <dialog id="pdf-reader" aria-labelledby="pdf-title">
     <div class="pdf-panel">
       <div class="pdf-heading">

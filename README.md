@@ -24,7 +24,7 @@ node museum-preview.cjs
 | Внутренние страницы | [interior.css](meow.average/interior.css) и CSS соответствующего раздела |
 | Только главная | [glavnaya/stylemeow.css](meow.average/glavnaya/stylemeow.css) |
 | Навигация и настройки чтения | [home-nav.js](meow.average/glavnaya/home-nav.js) |
-| Афиша и экспорт в календарь | Карточки главной и [events.js](meow.average/glavnaya/events.js) |
+| Афиша и экспорт в календарь | [Карточки полной афиши](meow.average/tem-sobytia/afisha.html) и [events.js](meow.average/glavnaya/events.js) |
 | Новости | [editorial/news.json](editorial/news.json) и [news.js](meow.average/glavnaya/news.js) |
 | Поиск | [search.js](meow.average/search.js) и [build-search.cjs](build-search.cjs) |
 | Формы и модерация | [museum-preview.cjs](museum-preview.cjs), [отзывы](meow.average/glavnaya/reviews/reviews.js), [обращения](meow.average/obratnaya-svyaz/request.js) |

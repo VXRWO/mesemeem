@@ -1,3 +1,4 @@
+import { enableGestures, zoomAnchor } from './gestures.js';
 ﻿(() => {
   const tools = document.querySelector('.exhibit-tools');
   const search = tools.querySelector('input');
@@ -52,15 +53,13 @@
   const initial = levels.indexOf(100);
   let zoom = initial;
 
-  function resize(level = zoom) {
+  function resize(level = zoom, pointer) {
     if (!viewer.open || !image.complete || !image.naturalWidth) return;
-    const centerX = (view.scrollLeft + view.clientWidth / 2) / view.scrollWidth;
-    const centerY = (view.scrollTop + view.clientHeight / 2) / view.scrollHeight;
+    const restore = zoomAnchor(view, image, pointer);
     zoom = Math.max(0, Math.min(level, levels.length - 1));
     const scale = Math.min(view.clientWidth / image.naturalWidth, view.clientHeight / image.naturalHeight);
     image.style.width = Math.floor(image.naturalWidth * scale * levels[zoom] / 100) + 'px';
-    view.scrollLeft = centerX * view.scrollWidth - view.clientWidth / 2;
-    view.scrollTop = centerY * view.scrollHeight - view.clientHeight / 2;
+    restore();
     fit.textContent = levels[zoom] + '%';
     minus.disabled = zoom === 0;
     plus.disabled = zoom === levels.length - 1;
@@ -71,14 +70,8 @@
   plus.onclick = () => resize(zoom + 1);
   fit.onclick = () => resize(initial);
 
-  let background;
-  viewer.addEventListener('pointerdown', event => {
-    background = event.target === viewer || event.target === view ? event.target : null;
-  });
-  viewer.addEventListener('click', event => {
-    if (background === event.target) viewer.close();
-    background = null;
-  });
+  enableGestures(view, image, (step, pointer) => resize(zoom + step, pointer), step => show(index + step));
+
   function show(i) {
     if (i < 0 || i >= slides.length) return;
     index = i;

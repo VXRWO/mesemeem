@@ -35,15 +35,6 @@ main.wrap > .card p { margin-bottom: 16px; }
 main.wrap .links { gap: clamp(16px, 2vw, 24px); }
 main.wrap .links section { min-height: 0; }
 
-main.wrap > .afisha {
-  max-width: none;
-  padding-inline: 0;
-}
-.afisha > .row > .col-12 { padding-inline: 0; }
-.afisha-card :is(h3, p) { margin: 0; }
-.afisha-view .afisha-card { padding: var(--card-inset); }
-.afisha-card .afisha-type { border-radius: var(--button-radius); }
-
 .hero {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -150,7 +141,6 @@ main.wrap > .afisha {
   }
 }
 
-.afisha-dots button[aria-current="true"] { text-decoration: underline 2px currentColor; text-underline-offset: 5px; }
 body .hero .slide .btn, body main .btn.soft { border: 1px solid currentColor; }
 main .card .btn.pos-banner-btn_2:is(:hover, :focus-visible, :active) {
   background-color: var(--accent);
@@ -167,45 +157,10 @@ main .card .btn.pos-banner-btn_2:is(:hover, :focus-visible, :active) {
   text-align: center;
 }
 .hours.row > * { margin-top: 0; }
-.hours .hours-day, .afisha-date time, .afisha-time { color: var(--accent); }
+.hours .hours-day { color: var(--accent); }
 .hours b { color: var(--navy); }
-.afisha-card, .afisha-photo, .links section { border: 1px solid var(--frame); }
+.links section { border: 1px solid var(--frame); }
 
-.afisha-dots { margin: 0 0 16px; }
-.afisha-view {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
-}
-/* Все даты занимают одни и те же ячейки. Высоту задаёт самый высокий набор карточек. */
-.afisha-view .afisha-group {
-  display: contents;
-  visibility: hidden;
-  animation: none;
-}
-.afisha-view .afisha-group.on { visibility: visible; }
-.afisha-date { grid-area: 1 / 1 / 2 / -1; }
-.afisha-group > .row {
-  grid-area: 2 / 2;
-  margin-top: 0;
-  row-gap: 1rem;
-}
-.afisha-group > .row > div { margin-top: 0; }
-.afisha-view .afisha-arrow {
-  position: static;
-  transform: none;
-  grid-row: 2;
-  align-self: center;
-}
-#afishaPrev { grid-column: 1; }
-#afishaNext { grid-column: 3; }
-.afisha-time {
-  margin-top: auto;
-  font-variant-numeric: tabular-nums;
-}
-@media (max-width: 575px) {
-  .afisha-view .afisha-arrow { width: 44px; }
-  .afisha-group > .row > div { padding-inline: 2px; }
-}
 @media (pointer: coarse) {
   .hero .dots button { width: 44px; height: 44px; }
 }
@@ -262,44 +217,14 @@ main .card .btn.pos-banner-btn_2:is(:hover, :focus-visible, :active) {
   .news-actions .all-news { padding-inline: 12px; }
 }
 
-.hero-pause, .save-event, .event-filters button {
-  background: white;
-  color: var(--navy);
-  border: 1px solid var(--steel);
-  min-height: 44px;
-  padding: 6px 12px;
-  font: 500 15px var(--font);
+.upcoming {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+  gap: var(--card-gap);
 }
-.hero-pause { position:absolute; bottom:4px; right:4%; }
-.hero .dots { right: 118px; left: 118px; }
-.archive-note, .event-filters + p { text-align:center; margin: 12px auto; }
-.event-filters {
-  display:grid;
-  grid-template-columns: repeat(auto-fit,minmax(min(175px,100%),1fr));
-  align-items:end;
-  gap:12px;
-  margin-block:20px;
-}
-.event-filters label { font:500 15px var(--font); }
-.event-filters select {
-  display:block;
-  width:100%;
-  margin-top:6px;
-  min-height:44px;
-  border:1px solid var(--steel);
-  background:white;
-  color:var(--navy);
-  border-radius:var(--button-radius);
-  padding:6px;
-}
-.event-filters button { color:white; background:var(--navy); }
-.afisha [hidden] { display:none !important; }
-.afisha .afisha-arrow:disabled { visibility:hidden; }
-.afisha .afisha-group:not(.on) { display:none; }
-.afisha-group .row { justify-content:center; }
-.afisha-group .row > div { flex-grow:1; max-width:540px; }
-.afisha-card .save-event { align-self:start; }
-@media(max-width:600px) {
-  .hero .dots { left:0; right:120px; justify-content:center; }
-  .hero-pause { right:8px; }
-}
+.upcoming .afisha-card { border: 1px solid var(--frame); padding: var(--card-inset); }
+.upcoming .afisha-card :is(h3,p) { margin: 0; }
+.upcoming time { font-weight: 600; }
+.upcoming .afisha-time { margin-top: auto; }
+.upcoming > p { text-align: center; margin: 0; }
+.afisha-preview .news-actions { justify-content: center; }

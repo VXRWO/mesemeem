@@ -8,6 +8,34 @@ const section=/<details class="current-section"[^>]*>[\s\S]*?<\/details>/;
 const active=/<a [^>]*aria-current="page"[^>]*>[\s\S]*?<\/a>/;
 const pages=fs.globSync('**/*.html',{cwd:root}).map(f=>f.replaceAll('\\','/')).sort();
 const links=[];
+const siteMap='karta-sajta/karta-sajta.html';
+const sections={
+  'О музее':'o-muzee/o-muzee.html#tab-history',
+  'Выставки и события':siteMap+'#events',
+  'Посетителям':siteMap+'#visitors',
+  'Виртуальный музей':'virtualnyj-muzej/virtualnyj-muzej.html',
+  'Музейное собрание':'tem-fondi/fondy.html'
+};
+const parents={
+  'filialy':['filialy/filialy.html','Филиалы'],
+  'corrup':['corrup/protivodeystvie-korrupcii.html','Противодействие коррупции'],
+  'otsenka':['otsenka/nezavisimaya-otsenka.html','Независимая оценка качества'],
+  'tem-sobytia':['tem-sobytia/sobytiya.html','Архив выставок и мероприятий'],
+  'virtualnyj-muzej/master-klassy':['virtualnyj-muzej/master-klassy/master-klassy.html','Мастер-классы']
+};
+function breadcrumbs(file,current){
+  const dir=path.posix.dirname(file);
+  const trail=[[home,'Главная']];
+  if(file!==siteMap){
+    const target=sections[current];
+    if(target && target.split('#')[0]!==file)trail.push([target,current]);
+    const parent=parents[dir];
+    if(parent && parent[0]!==file && file!=='tem-sobytia/afisha.html')trail.push(parent);
+  }
+  const items=trail.map(([target,label])=>
+    `<li><a href="${path.posix.relative(dir,target)}">${label}</a></li>`);
+  return '<nav class="breadcrumbs" aria-label="Путь по сайту"><ol>'+items.join('')+'</ol></nav>';
+}
 for(const file of pages){
   if(file==='404.html')continue;
   const name=path.join(root,file);
@@ -40,6 +68,8 @@ for(const file of pages){
         prefix+'dokumenty/dokumenty.html#personal-data');
     }
     html=html.replace(header,()=>head).replace(footer,()=>foot);
+    html=html.replace(/(<main\b[^>]*>)\s*(?:<nav class="breadcrumbs"[^>]*>[\s\S]*?<\/nav>\s*)?/,
+      (_,main)=>main+'\n  '+breadcrumbs(file,current)+'\n  ');
     fs.writeFileSync(name,html);
   }
   links.push('  <url><loc>https://yakutmuseum.ru/'+file+'</loc></url>');

@@ -52,11 +52,16 @@ for(const file of files){
  if(html.includes('section-index'))errors.push(file+': obsolete section index');
  const active=menu.match(/<details class="current-section"[^>]*>[^]*?<\/details>/)?.[0]||'';
  if((menu.match(/class="current-section"/g)||[]).length!==(home?0:1))errors.push(file+': incorrect active section');
+ const trails=html.match(/<nav class="breadcrumbs"[^>]*>[^]*?<\/nav>/g)||[];
+ const trail=trails[0]||'';
+ if(trails.length!==(home?0:1) || (!home && (!trail.includes('aria-label="Путь по сайту"') ||
+    !trail.includes('href="'+searchPrefix+'glavnaya/glavnaya.html"') || html.indexOf(trail)>html.indexOf('<h1'))))
+   errors.push(file+': incorrect breadcrumb navigation');
  if(file===path.join(root,'payment.html')){
   if(active.includes('href="payment.html"')||!menu.includes('nav-tickets" aria-current="page"'))errors.push(file+': incorrect ticket navigation');
   continue;
  }
- if(html.includes('class="breadcrumbs"') || (!home && !active.includes('aria-current="page"')))errors.push(file+': incorrect active page');
+ if(!home && !active.includes('aria-current="page"'))errors.push(file+': incorrect active page');
  if(path.basename(file)==='index.html')errors.push(file+': generic filename');
  if(!html.includes('bootstrap@5.3.3/dist/css/bootstrap.min.css')||!html.includes('bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js')||!html.includes('container'))errors.push(file+': Bootstrap/container missing');
 }

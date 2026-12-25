@@ -1,5 +1,52 @@
 (() => {
-  const groups = [...document.querySelectorAll('.afisha-group')];
+  const now = Date.now();
+  function startTime(day, card) {
+    const date = day.querySelector('time').dateTime;
+    const time = card.querySelector('.afisha-time').textContent.split(' — ')[0];
+    return Date.parse(date + 'T' + time + ':00+09:00');
+  }
+  function decorate(card) {
+    if(card.dataset.image){
+      const img=document.createElement('img');
+      img.src='../announcements/'+card.dataset.image;
+      img.loading='lazy';
+      img.alt=card.dataset.alt||'';
+      card.prepend(img);
+    }
+    if(card.dataset.age)card.querySelector('.afisha-type').append(' · '+card.dataset.age);
+  }
+  const preview = document.querySelector('.upcoming');
+  if (preview) {
+    // The full calendar is the single source for both pages.
+    const link = document.querySelector('.afisha-preview a');
+    fetch(link.href).then(response => {
+      if (!response.ok) throw Error(response.status);
+      return response.text();
+    }).then(html => {
+      const template = document.createElement('template');
+      template.innerHTML = html;
+      const events = [...template.content.querySelectorAll('.afisha-group .afisha-card')]
+        .map(card => {
+          const day = card.closest('.afisha-group');
+          return { card, date: day.querySelector('time'), start: startTime(day, card) };
+        })
+        .filter(event => event.start >= now)
+        .sort((a, b) => a.start - b.start);
+      if (!events.length) {
+        preview.innerHTML = '<p>Новые даты пока не объявлены.</p>';
+      }
+      for (const {card, date} of events.slice(0, 3)) {
+        decorate(card);
+        card.prepend(date.cloneNode(true));
+        preview.append(card);
+      }
+    }).catch(() => {
+      preview.innerHTML = '<p>Не удалось загрузить события. Откройте полную афишу.</p>';
+    });
+    return;
+  }
+  const groups = [...document.querySelectorAll('.afisha-group')].sort((a,b) =>
+    a.querySelector('time').dateTime.localeCompare(b.querySelector('time').dateTime));
   const dots = document.querySelector('.afisha-dots');
   const view = document.querySelector('.afisha-view');
   const prev = document.querySelector('#afishaPrev');
@@ -49,20 +96,13 @@
     const date = day.querySelector('time');
     const button = document.createElement('button');
     button.type = 'button';
-    button.textContent = date.textContent.split(',')[0];
+    button.textContent = date.textContent.split(', ').pop();
     button.setAttribute('aria-label', date.textContent);
     button.onclick = () => show(day);
     day.dateButton = button;
     dots.append(button);
     for(const card of day.querySelectorAll('.afisha-card')) {
-      if(card.dataset.image){
-        const img=document.createElement('img');
-        img.src='../announcements/'+card.dataset.image;
-        img.loading='lazy';
-        img.alt=card.dataset.alt||'';
-        card.prepend(img);
-      }
-      if(card.dataset.age)card.querySelector('.afisha-type').append(' · '+card.dataset.age);
+      decorate(card);
       const [time,place] = card.querySelector('.afisha-time').textContent.split(' — ');
       const item = {card,day,time,place,date:date.dateTime,id:items.length,
         title:card.querySelector('h3').textContent,type:card.querySelector('.afisha-type').textContent.split(' · ')[0],
@@ -77,11 +117,11 @@
       card.append(save);
     }
   }
-  const today = new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Yakutsk'});
-  if(items.every(item=>item.date<today)){
+  current = items.find(item => startTime(item.day, item.card) >= now)?.day;
+  if(!current && items.length){
     const archive=document.createElement('p');
     archive.className='archive-note';
-    archive.innerHTML='Архив событий · <a href="https://yakutmuseum.ru/sobytiya/">Смотреть актуальную афишу музея</a>';
+    archive.textContent='Все события в афише уже прошли.';
     filters.before(archive);
   }
   const controls = [];

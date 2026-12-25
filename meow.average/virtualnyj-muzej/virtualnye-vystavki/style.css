@@ -165,3 +165,8 @@ body:has(#pdf-reader[open], #gallery[open]) { overflow: hidden; }
   .pdf-heading strong { flex-basis: 145px; font-size: 16px; }
   .pdf-controls button, #pdf-close { padding: 5px 8px; }
 }
+
+:is(.gallery-view, .pdf-view) { user-select: none; }
+:is(.gallery-view, .pdf-view).can-pan :is(canvas, img) { cursor: grab; }
+:is(.gallery-view, .pdf-view).dragging,
+:is(.gallery-view, .pdf-view).dragging * { cursor: grabbing; }

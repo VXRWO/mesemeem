@@ -1,3 +1,4 @@
+import { enableGestures, zoomAnchor } from './gestures.js';
 ﻿// PDF.js 4.10.38, Apache 2.0. The local preview server serves ES modules as .js.
 const dialog = document.querySelector('#pdf-reader');
 const panel = dialog.querySelector('.pdf-panel');
@@ -22,7 +23,7 @@ function updateControls() {
   control('fit').textContent = Math.round(steps[current.zoom] * 100) + '%';
 }
 
-async function draw() {
+async function draw(restore) {
   if (!current?.pdf) return;
   const token = ++revision;
   renderTask?.cancel();
@@ -43,7 +44,8 @@ async function draw() {
     canvas.style.width = Math.floor(viewport.width) + 'px';
     canvas.style.height = Math.floor(viewport.height) + 'px';
     canvas.setAttribute('aria-label', 'Страница ' + page + ' из ' + pdf.numPages);
-    view.scrollTo(0, 0);
+    if (restore) restore();
+    else view.scrollTo(0, 0);
     renderTask = sheet.render({ canvasContext: canvas.getContext('2d'), viewport,
       transform: [ratio, 0, 0, ratio, 0, 0] });
     await renderTask.promise;
@@ -89,10 +91,10 @@ function go(page) {
   current.page = value;
   draw();
 }
-function zoomTo(index) {
+function zoomTo(index, pointer) {
   if (!current?.pdf || index < 0 || index >= steps.length) return;
   current.zoom = index;
-  draw();
+  draw(zoomAnchor(view, view.querySelector('canvas'), pointer));
 }
 control('prev').onclick = () => go(current.page - 1);
 control('next').onclick = () => go(current.page + 1);
@@ -126,20 +128,15 @@ panel.onfullscreenchange = () => {
 };
 new ResizeObserver(() => {
   clearTimeout(resizeTimer);
-  if (dialog.open) resizeTimer = setTimeout(draw, 150);
-}).observe(view);
+  if (dialog.open) resizeTimer = setTimeout(() => {
+    draw(zoomAnchor(view, view.querySelector('canvas')));
+  }, 150);
+}).observe(view, { box: 'border-box' });
 control('close').onclick = () => dialog.close();
-// A drag starting on the page must not dismiss the reader.
-let background;
-dialog.addEventListener('pointerdown', event => {
-  background = event.target === dialog || event.target === view ? event.target : null;
-});
-dialog.addEventListener('click', event => {
-  if (background === event.target) dialog.close();
-  background = null;
-});
+enableGestures(view, view.querySelector('canvas'),
+  (step, pointer) => { if (current) zoomTo(current.zoom + step, pointer); },
+  step => { if (current) go(current.page + step); });
 dialog.onclose = () => {
-  background = null;
   if (document.fullscreenElement === panel) document.exitFullscreen();
   revision++;
   renderTask?.cancel();

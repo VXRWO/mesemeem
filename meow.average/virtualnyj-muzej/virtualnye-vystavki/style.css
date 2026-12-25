@@ -1,1 +1,152 @@
 @import url("../style.css");
+
+.virtual-directory [hidden] { display: none; }
+.exhibit-tools, .gallery-bar {
+  display: flex;
+  align-items: end;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.exhibit-tools { margin-block: 24px 12px; }
+.exhibit-tools label { flex: 1 1 210px; min-width: 0; font-weight: 600; }
+.exhibit-tools label:first-child { flex-grow: 3; }
+.exhibit-tools :is(input,select), .virtual-directory button {
+  display: block;
+  padding: 10px 16px;
+  min-height: 48px;
+  max-width: 100%;
+  border-radius: 12px;
+  border: 1px solid var(--steel);
+  font: inherit;
+  color: var(--navy);
+  background: var(--paper);
+}
+.exhibit-tools :is(input,select) { width: 100%; margin-top: 6px; font-weight: 400; }
+.virtual-directory button { cursor: pointer; }
+.virtual-directory button:disabled { opacity: .45; cursor: default; }
+.virtual-directory button:enabled:hover, .virtual-directory #more { background: var(--navy); color: var(--paper); }
+.virtual-directory #more { margin: 28px auto; }
+.exhibits {
+  display: grid;
+  grid-template-columns: repeat(auto-fill,minmax(min(100%,310px),1fr));
+  gap: var(--card-gap);
+}
+.exhibits article {
+  min-width: 0;
+  border: 1px solid var(--frame);
+  border-radius: var(--card-radius);
+  background: var(--paper);
+  gap: 0;
+}
+.exhibits article:hover { border-color: var(--navy); }
+.exhibits article > a:first-child {
+  display: block;
+  flex: 1;
+  border-radius: inherit;
+  color: var(--navy);
+  text-decoration: none;
+  padding-bottom: var(--card-inset);
+}
+.exhibits article img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16/10;
+  object-fit: contain;
+  background: #edf2f7;
+  border-radius: var(--card-radius) var(--card-radius) 0 0;
+}
+.exhibits article span {
+  display: block;
+  padding: 18px var(--card-inset) 8px;
+  color: #98401d;
+  font: 600 15px/1.4 var(--font);
+}
+body main.virtual-directory .exhibits article h2 {
+  padding-inline: var(--card-inset);
+  font: 600 21px/1.3 var(--font);
+  text-transform: none;
+  text-align: left;
+}
+.exhibits .alternate { padding: 0 var(--card-inset) 16px; }
+.virtual-directory dialog {
+  width: min(1120px,96vw);
+  max-width: 96vw;
+  box-sizing: border-box;
+  padding: 16px;
+  border-radius: var(--card-radius);
+  border: none;
+  color: var(--navy);
+}
+.virtual-directory dialog::backdrop { background: rgb(7 22 40 / 78%); }
+.gallery-bar { align-items: center; justify-content: space-between; }
+.gallery-bar strong { flex: 1 1 230px; }
+#original img { display: block; width: 100%; height: 65vh; object-fit: contain; margin-block: 12px; }
+.high-visibility main.virtual-directory :is(.exhibits article h2,.exhibits article span, .gallery-bar strong) {
+  font-size: var(--reading-size,20px);
+}
+@media (max-width: 540px) {
+  #original img { height: 45vh; }
+  .gallery-bar button { padding-inline: 10px; }
+}
+
+/* PDF exhibitions */
+#pdf-reader {
+  padding: 0;
+  width: min(1320px, 96vw);
+  max-height: 96dvh;
+  background: var(--paper);
+}
+.pdf-panel {
+  background: var(--paper);
+  color: var(--navy);
+  height: 92vh;
+  height: 92dvh;
+  display: grid;
+  grid-template-rows: auto minmax(160px,1fr) auto auto;
+  overflow: auto;
+}
+.pdf-panel:fullscreen { height: 100%; }
+.pdf-heading, .pdf-controls, .pdf-info, .pdf-controls > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.pdf-heading, .pdf-controls { padding: 12px 18px; }
+.pdf-heading strong { flex: 1 1 200px; line-height: 1.3; }
+.pdf-info { padding: 0 18px 12px; font-size: 15px; }
+.pdf-controls { justify-content: center; gap: 12px 24px; }
+.pdf-controls > div { gap: 5px; }
+.pdf-controls button, #pdf-close {
+  padding: 6px 12px;
+  min-height: 44px;
+  min-width: 44px;
+}
+#pdf-page {
+  width: 4.5em;
+  max-width: 100%;
+  min-height: 44px;
+  border: 1px solid var(--steel);
+  border-radius: 10px;
+  color: inherit;
+  background: inherit;
+  font: inherit;
+  text-align: center;
+}
+.pdf-view {
+  background: #e3eaf1;
+  display: flex;
+  overflow: auto;
+  overscroll-behavior: contain;
+  min-width: 0;
+}
+.pdf-view canvas { flex: none; max-width: none; margin: auto; }
+body:has(#pdf-reader[open]) { overflow: hidden; }
+@media (max-width: 640px), (max-height: 540px) {
+  #pdf-reader { width: 100vw; max-width: 100vw; max-height: 100dvh; border-radius: 0; }
+  .pdf-panel { height: 100dvh; }
+  .pdf-heading, .pdf-controls, .pdf-info { padding: 6px 8px; gap: 6px; }
+  .pdf-heading strong { flex-basis: 145px; font-size: 16px; }
+  .pdf-controls button, #pdf-close { padding: 5px 8px; }
+}

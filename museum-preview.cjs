@@ -97,8 +97,20 @@ const server=http.createServer((req,res)=>{
     }).end(data)).catch(() => res.writeHead(500).end());
     return;
   }
-  const type = types[path.extname(file)];
+  const isPdf = path.extname(file).toLowerCase() === '.pdf'
+    && path.dirname(file) === path.join(root,'vir-vistavki','музей');
+  const type = isPdf ? 'application/pdf' : types[path.extname(file)];
   if (!file.startsWith(root+path.sep) || !type || /[:\x00]/.test(url)) return missing();
+  if (isPdf) {
+    return fs.stat(file,(error,stat)=>{
+      if(error || !stat.isFile()) return missing();
+      res.writeHead(200,{'Content-Type':type,'Content-Length':stat.size});
+      if(req.method === 'HEAD') return res.end();
+      const stream = fs.createReadStream(file);
+      res.on('close',()=>stream.destroy());
+      stream.on('error',()=>res.destroy()).pipe(res);
+    });
+  }
   fs.readFile(file,(error,data)=>{
     if(error) return missing();
     res.writeHead(200,{'Content-Type':type}).end(data);

@@ -1,0 +1,31 @@
+﻿@import url("stylemeow.css");
+
+.payment {
+  width: min(940px, 100% - 32px);
+  margin: clamp(24px, 5vw, 64px) auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+  gap: 20px;
+  color: var(--navy);
+}
+main.payment h1, .payment > p { grid-column: 1 / -1; margin: 0; }
+.payment section {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  padding: clamp(18px, 3vw, 32px);
+  border: 1px solid var(--frame);
+  border-radius: 16px;
+}
+.payment h2 { font-size: 24px; margin: 0; }
+.payment .pay-link {
+  display: block;
+  padding: 12px 18px;
+  border-radius: 6px;
+  background: var(--navy);
+  color: white;
+  text-decoration: none;
+  font-weight: 500;
+}
+.payment .pay-link:is(:hover, :focus-visible) { background: var(--accent); }

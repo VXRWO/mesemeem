@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Партнеры и спонсоры — Якутский музей им. Ем. Ярославского</title>
+  <link rel="icon" href="https://yakutmuseum.ru/app/uploads/2025/04/cropped-Logotip-svetlyj_2-1-32x32.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+
+
+<link rel="stylesheet" href="../search.css">
+</head>
+<body>
+  <div class="sticky-head">
+<header class="top site-header">
+  <a class="brand" href="../glavnaya/glavnaya.html" aria-label="Якутский музей — на главную">
+    <img src="../announcements/лого%20в%20белом.png" alt="">
+    <span>Якутский<br>музей</span>
+  </a>
+  <div class="top-main">
+    <div class="title">Якутский государственный объединённый музей истории и культуры народов Севера им. Ем. Ярославского</div>
+  </div>
+  <div class="header-tools">
+    <button class="tool-pill" id="vision-toggle" type="button" aria-pressed="false" aria-label="Крупный текст и высокая контрастность" title="Крупный текст и высокая контрастность">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12Q12 -3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3.3"/></svg>
+    </button>
+    <button type="button" class="tool-pill language-picker" aria-label="Язык: Русский" aria-controls="language-options" aria-expanded="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M3 9h18M3 15h18"/></svg>
+      <span aria-hidden="true">РУ</span>
+      <svg class="language-chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="m3 6 5 5 5-5"/></svg>
+    </button>
+    <div id="language-options" role="group" aria-label="Выбор языка" hidden>
+      <button type="button" data-code="РУ" aria-pressed="true">Русский</button>
+      <button type="button" data-code="EN" aria-pressed="false">Английский</button>
+      <button type="button" data-code="САХ" aria-pressed="false">Саха</button>
+    </div>
+    <button class="tool-pill" id="search-toggle" type="button" aria-expanded="false" aria-controls="museum-search" aria-label="Поиск по сайту" title="Поиск по сайту">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg>
+    </button>
+    <form id="museum-search" role="search" autocomplete="off" novalidate hidden>
+      <input type="search" name="s" maxlength="100" placeholder="Поиск по сайту" aria-label="Поисковый запрос" required>
+      <button class="tool-pill" type="submit">Найти</button>
+    </form>
+  </div>
+</header>
+
+
+<!-- Меню -->
+<nav class="museum-nav home-nav" aria-label="Основное меню">
+  <button class="sections-toggle" type="button" aria-expanded="false">Разделы музея</button>
+  <details class="current-section" name="home-sections" open>
+    <summary>О музее</summary>
+    <div class="home-panel">
+      <a href="../o-muzee/o-muzee.html#tab-history"><span>История музея</span></a>
+      <a href="../o-muzee/o-muzee.html#tab-staff"><span>Руководство и инструкции</span></a>
+      <a href="../filialy/filialy.html"><span>Филиалы</span></a>
+      <a href="../partnery/partnery.html" aria-current="page"><span>Партнёры и спонсоры</span></a>
+      <a href="../dokumenty/dokumenty.html"><span>Документы</span></a>
+      <a href="../press-centr/press-centr.html"><span>Пресс-центр</span></a>
+    </div>
+  </details>
+  <details name="home-sections">
+    <summary>Выставки и события</summary>
+    <div class="home-panel">
+      <a href="../postoyannye-ekspozicii/postoyannye-ekspozicii.html"><span>Постоянные экспозиции</span></a>
+      <a href="../vyezdnye-vystavki/vyezdnye-vystavki.html"><span>Выездные выставки</span></a>
+      <a href="../tem-sobytia/sobytiya.html"><span>Архив выставок и мероприятий</span></a>
+    </div>
+  </details>
+  <details name="home-sections">
+    <summary>Посетителям</summary>
+    <div class="home-panel">
+      <a href="../pravila-poseshheniya/pravila-poseshheniya.html"><span>Правила посещения музея</span></a>
+      <a href="../posetitelyam/posetitelyam.html"><span>Билеты, льготы и услуги</span></a>
+      <a href="../detyam/detyam.html"><span>Музей детям</span></a>
+      <a href="../dopolnitelnoe-obrazovanie/dopolnitelnoe-obrazovanie.html"><span>Дополнительное образование</span></a>
+      <a href="../dostupnyj-muzej/dostupnyj-muzej.html"><span>Доступный музей</span></a>
+      <a href="../obratnaya-svyaz/obratnaya-svyaz.html"><span>Обратная связь</span></a>
+      <a href="../voprosy/voprosy.html"><span>Часто задаваемые вопросы</span></a>
+    </div>
+  </details>
+  <details name="home-sections">
+    <summary>Виртуальный музей</summary>
+    <div class="home-panel">
+      <a href="../virtualnye-vystavki/virtualnye-vystavki.html"><span>Выставки</span></a>
+      <a href="../virtualnye-ekskursii/virtualnye-ekskursii.html"><span>Экскурсии</span></a>
+      <a href="../virtualnye-tury/virtualnye-tury.html"><span>Туры</span></a>
+      <a href="../master-klassy/master-klassy.html"><span>Мастер-классы</span></a>
+      <a href="../tem-fondi/muzei-3d.html"><span>Музейные предметы в 3D</span></a>
+    </div>
+  </details>
+  <details name="home-sections">
+    <summary>Музейное собрание</summary>
+    <div class="home-panel">
+      <a href="../tem-fondi/fondy.html"><span>О собрании и концепция комплектования</span></a>
+      <a href="../priroda-severa/priroda-severa.html"><span>Природа и палеонтология Севера</span></a>
+      <a href="../tem-fondi/grafika-i-arheologiya.html"><span>Археология и древнейшие пласты истории</span></a>
+      <a href="../tem-fondi/kollekciya-odezhdy.html"><span>Этнография и традиционная культура народов Якутии</span></a>
+      <a href="../tem-fondi/istoricheskaya-kollekciya.html"><span>История освоения Севера</span></a>
+      <a href="../voennaya-istoriya/voennaya-istoriya.html"><span>Военная история Якутии</span></a>
+      <a href="../personalii/personalii.html"><span>Персоналии</span></a>
+      <a href="../tem-fondi/kollekciya-dokumentov.html"><span>Общественная и политическая жизнь</span></a>
+      <a href="../iskusstvo/iskusstvo.html"><span>Искусство, архитектура и дизайн</span></a>
+      <a href="../izdaniya/izdaniya.html"><span>Издания</span></a>
+      <a href="../tem-fondi/kollekciya-hraniteley.html"><span>Хранители рассказывают</span></a>
+    </div>
+  </details>
+  <a class="btn nav-tickets" href="../payment.html">Купить билеты</a>
+</nav>
+</div>
+<script src="../glavnaya/home-nav.js" defer></script>
+<script src="../search-index.js" defer></script>
+<script src="../search.js" defer></script>
+
+  <main class="container">
+    <h1>О музее</h1>
+    <div class="museum-tabs-box">
+      <div class="museum-tabs-nav" aria-label="Разделы музея">
+        <a class="museum-tab-btn" href="../o-muzee/o-muzee.html">История музея</a>
+        <a class="museum-tab-btn" href="../o-muzee/o-muzee.html#tab-staff">Руководство и структура</a>
+        <a class="museum-tab-btn" href="../filialy/filialy.html">Филиалы</a>
+        <a class="museum-tab-btn" href="../o-muzee/o-muzee.html#tab-friends">Друзья Якутского музея</a>
+        <a class="museum-tab-btn active" href="partnery.html" aria-current="page">Партнеры и спонсоры</a>
+        <a class="museum-tab-btn" href="../o-muzee/o-muzee.html#tab-docs">Учредительные документы</a>
+        <a class="museum-tab-btn" href="../o-muzee/o-muzee.html#tab-acts">Локальные нормативные акты</a>
+        <a class="museum-tab-btn" href="../o-muzee/o-muzee.html#tab-reports">Отчет о деятельности</a>
+        <a class="museum-tab-btn" href="../gosudarstvennoe-zadanie/gosudarstvennoe-zadanie.html">Госзадание</a>
+        <a class="museum-tab-btn" href="../o-muzee/o-muzee.html#tab-antiterror">Противодействие терроризму</a>
+        <a class="museum-tab-btn" href="../corrup/protivodeystvie-korrupcii.html">Противодействие коррупции</a>
+        <a class="museum-tab-btn" href="../o-muzee/o-muzee.html#tab-memory">Страницы памяти</a>
+      </div>
+      <div class="partners-page">
+        <p class="partners-intro">Якутский государственный объединенный музей истории и культуры народов Севера им. Ем. Ярославского выражает сердечную признательность спонсорам, меценатам и партнерам за поддержку и вклад, внесенный в развитие музейного дела, сохранение и приумножение исторических и культурных ценностей и памятников нашего времени.</p>
+        <p class="partners-intro">Благодаря помощи спонсоров, меценатов и партнеров реставрируются музейные памятники, проводятся выставки и различные мероприятия, выходят в свет научные труды, осуществляются большее количество проектов, каждый из которых является событием в культурной жизни республики.</p>
+
+        <section class="partners-section">
+          <h2>Спонсоры и меценаты музея</h2>
+          <ul class="partners-list">
+            <li><span class="partner-name">ООО «ХОЗМАРКЕТ»</span><span class="partner-person">Генеральный директор — Феоктистов Максим Владимирович</span></li>
+            <li><span class="partner-name">АО «РИК ПЛЮС»</span><span class="partner-person">Генеральный директор — Алексеев Петр Вячеславович</span></li>
+            <li><span class="partner-name">ООО «САХАБАЗАЛЬТ»</span><span class="partner-person">Генеральный директор — Кондаков Александр Николаевич</span></li>
+            <li><span class="partner-name">АО «Национальная издательская компания «Айар»</span><span class="partner-person">Генеральный директор — Егоров Август Васильевич</span></li>
+            <li><span class="partner-name">ООО «Киэргэ»</span><span class="partner-person">Директор — Павлов Александр Кириллович</span></li>
+            <li><span class="partner-name">ООО «Книжный маркет»</span><span class="partner-person">Генеральный директор — Евтюшин Владимир Семенович</span></li>
+            <li><span class="partner-name">МАУ «Кинотеатр Лена» ГО «Город Якутск»</span><span class="partner-person">Руководитель — Егоров Алексей Алексеевич</span></li>
+            <li><span class="partner-name">ООО «ЕМЕЯН»</span><span class="partner-person">Генеральный директор — Емельянов Ян Владимирович</span></li>
+            <li><span class="partner-name">Алексеев Аркадий Михайлович</span><span class="partner-person">Народный артист РС(Я), заслуженный работник культуры РС(Я)</span></li>
+            <li><span class="partner-name">Самсонова Тамара Парфеньевна</span><span class="partner-person">Отличник народного просвещения РСФСР, заслуженный учитель ЯАССР, Учитель учителей РС(Я)</span></li>
+          </ul>
+        </section>
+
+        <section class="partners-section">
+          <h2>Партнеры музея</h2>
+          <ul class="partners-list">
+            <li><span class="partner-name">Министерство экологии, природопользования и лесного хозяйства Республики Саха (Якутия)</span><span class="partner-person">И.о. министра — Перфильев Евгений Андреевич</span></li>
+            <li><span class="partner-name">Компания «Камелек»</span><span class="partner-person">Директор — Григорьева Ольга Григорьевна</span></li>
+            <li><span class="partner-name">ЧУК «Народный музей»</span><span class="partner-person">Владельцы — Мордовская Майя Аркадьевна и Олесов Роман Юрьевич</span></li>
+            <li><span class="partner-name">Специализированная детская библиотека «Моя библиотека»</span><span class="partner-person">Заведующая — Сивцева Мария Егоровна</span></li>
+            <li><span class="partner-name">Ботанический сад СВФУ им. М.К. Аммосова</span><span class="partner-person">Директор — Иванова Наталья Сергеевна</span></li>
+            <li><span class="partner-name">Дворец детского творчества им. Ф.И. Авдеевой</span><span class="partner-person">Директор — Петрова Мария Петровна</span></li>
+            <li><span class="partner-name">Лига женщин г. Якутска</span><span class="partner-person">Председатель — Титова Анастасия Степановна</span></li>
+            <li><span class="partner-name">ГКУ РС(Я) «Национальная библиотека Республики Саха (Якутия)»</span><span class="partner-person">Директор — Максимова Саргылана Васильевна</span></li>
+            <li><span class="partner-name">ГАУ РС(Я) «Национальный центр аудиовизуального наследия народов Республики Саха (Якутия) им. И.С. Жараева»</span><span class="partner-person">Директор — Москвитин Степан Иванович</span></li>
+            <li><span class="partner-name">ГКОУ РС(Я) «Республиканская специальная (коррекционная) школа-интернат для неслышащих обучающихся»</span><span class="partner-person">Директор — Винокурова Оксана Александровна</span></li>
+            <li><span class="partner-name">Высшая школа швейного мастерства «Уран иис» СВФУ им. М.К. Аммосова</span><span class="partner-person">Руководитель — Петрова Светлана Ивановна</span></li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-intro">
+      <div class="footer-brand">
+        <a class="footer-logo" href="../glavnaya/glavnaya.html" aria-label="Якутский музей — на главную"><img src="../announcements/лого%20в%20белом.png" alt=""></a>
+      </div>
+      <p class="footer-name">Государственное бюджетное учреждение культуры Республики Саха (Якутия) «Якутский государственный объединённый музей истории и культуры народов Севера им. Ем. Ярославского»</p>
+    </div>
+
+    <div class="footer-columns">
+      <div class="footer-brand">
+        <p class="footer-motto"><a href="../glavnaya/glavnaya.html" aria-label="Тепло в холоде — на главную">ТЕПЛО В ХОЛОДЕ</a></p>
+        <p>Первый музей Якутии.</p>
+      </div>
+      <div>
+        <h2>Контакты</h2>
+        <address>
+          <p>677000, Республика Саха (Якутия),<br>г. Якутск, пр. Ленина, 5/2</p>
+          <a href="tel:+74112343527">Тел. (4112) 34 35 27</a>
+          <a href="tel:+74112425174">(4112) 42 51 74 <span>(для СМИ и посетителей)</span></a>
+          <a href="mailto:museum1887@gov14.ru">museum1887@gov14.ru</a>
+        </address>
+      </div>
+      <div class="footer-actions">
+        <h2>Посетителям</h2>
+        <a class="btn" href="../pravila-poseshheniya/pravila-poseshheniya.html">Правила посещения музея</a>
+        <a class="btn" href="../posetitelyam/posetitelyam.html">О билетах, льготах и услугах</a>
+        <a class="btn" href="../voprosy/voprosy.html">Часто задаваемые вопросы</a>
+      </div>
+      <div>
+        <h2>Мы в сети</h2>
+        <a target="_blank" rel="noopener noreferrer" href="https://vk.com/yakutmuseum">ВКонтакте</a>
+        <a target="_blank" rel="noopener noreferrer" href="https://max.ru/id1435030820_gos">MAX</a>
+        <a target="_blank" rel="noopener noreferrer" href="https://rutube.ru/channel/25608786/">Rutube</a>
+        <a target="_blank" rel="noopener noreferrer" href="https://ok.ru/group/70000000624645">Одноклассники</a>
+      </div>
+    </div>
+
+    <div class="footer-legal">
+      <p>Якутский музей является обладателем исключительных прав на все изображения интерьеров и музейных предметов из собрания Якутского музея, а также на все изображения и текстовую информацию, которые размещены на официальном сайте.</p>
+      <div class="footer-meta">
+        <span>© 1887–2026. Якутский музей</span>
+        <a href="../dokumenty/dokumenty.html">Нормативные документы</a>
+        <a href="../karta-sajta/karta-sajta.html">Карта сайта</a>
+        <span class="age-rating" aria-label="Для детей от пяти лет" role="img">5+</span>
+      </div>
+    </div>
+  </div>
+</footer>
+  <script async src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../meowjs.js"></script>
+</body>
+</html>

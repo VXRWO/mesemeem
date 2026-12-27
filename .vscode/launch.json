@@ -7,8 +7,8 @@
         {
             "type": "chrome",
             "request": "launch",
-            "name": "Open meow.html",
-            "file": "c:\\mesemeem\\meow.average\\meow.html"
+            "name": "Open museum homepage",
+            "file": "${workspaceFolder}/meow.average/glavnaya/glavnaya.html"
         }
     ]
 }

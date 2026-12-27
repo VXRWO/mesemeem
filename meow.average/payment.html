@@ -1,75 +1,177 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ru">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Payment</title>
-  <style>
-    body {
-      margin: 0;
-      min-height: 100vh;
-      display: grid;
-      place-items: center;
-      font-family: Arial, sans-serif;
-      background: #f4f6f8;
-    }
-
-    .payment {
-      width: min(360px, calc(100% - 40px));
-      padding: 24px;
-      border-radius: 12px;
-      background: white;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
-    }
-
-    h1 {
-      margin-top: 0;
-    }
-
-    label {
-      display: block;
-      margin: 14px 0 6px;
-      font-weight: bold;
-    }
-
-    input {
-      width: 100%;
-      box-sizing: border-box;
-      padding: 10px;
-      border: 1px solid #ccd3da;
-      border-radius: 6px;
-    }
-
-    button {
-      width: 100%;
-      margin-top: 18px;
-      padding: 12px;
-      border: 0;
-      border-radius: 6px;
-      color: white;
-      background: #2563eb;
-      font-size: 16px;
-      cursor: pointer;
-    }
-  </style>
+  <title>Оплата билетов — Якутский музей</title>
+  <link rel="stylesheet" href="payment.css">
+<link rel="stylesheet" href="search.css">
 </head>
 <body>
-  <form class="payment">
-    <h1>Payment</h1>
+<div class="sticky-head">
+<header class="top site-header">
+  <a class="brand" href="glavnaya/glavnaya.html" aria-label="Якутский музей — на главную">
+    <img src="announcements/лого%20в%20белом.png" alt="">
+    <span>Якутский<br>музей</span>
+  </a>
+  <div class="top-main">
+    <div class="title">Якутский государственный объединённый музей истории и культуры народов Севера им. Ем. Ярославского</div>
+  </div>
+  <div class="header-tools">
+    <button class="tool-pill" id="vision-toggle" type="button" aria-pressed="false" aria-label="Крупный текст и высокая контрастность" title="Крупный текст и высокая контрастность">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12Q12 -3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3.3"/></svg>
+    </button>
+    <button type="button" class="tool-pill language-picker" aria-label="Язык: Русский" aria-controls="language-options" aria-expanded="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M3 9h18M3 15h18"/></svg>
+      <span aria-hidden="true">РУ</span>
+      <svg class="language-chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="m3 6 5 5 5-5"/></svg>
+    </button>
+    <div id="language-options" role="group" aria-label="Выбор языка" hidden>
+      <button type="button" data-code="РУ" aria-pressed="true">Русский</button>
+      <button type="button" data-code="EN" aria-pressed="false">Английский</button>
+      <button type="button" data-code="САХ" aria-pressed="false">Саха</button>
+    </div>
+    <button class="tool-pill" id="search-toggle" type="button" aria-expanded="false" aria-controls="museum-search" aria-label="Поиск по сайту" title="Поиск по сайту">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg>
+    </button>
+    <form id="museum-search" role="search" autocomplete="off" novalidate hidden>
+      <input type="search" name="s" maxlength="100" placeholder="Поиск по сайту" aria-label="Поисковый запрос" required>
+      <button class="tool-pill" type="submit">Найти</button>
+    </form>
+  </div>
+</header>
 
-    <label for="card-name">Name on card</label>
-    <input id="card-name" name="card-name" autocomplete="cc-name" required>
 
-    <label for="card-number">Card number</label>
-    <input id="card-number" name="card-number" inputmode="numeric" autocomplete="cc-number" required>
+<!-- Меню -->
+<nav class="museum-nav home-nav" aria-label="Основное меню">
+  <button class="sections-toggle" type="button" aria-expanded="false">Разделы музея</button>
+  <details name="home-sections">
+    <summary>О музее</summary>
+    <div class="home-panel">
+      <a href="o-muzee/o-muzee.html#tab-history"><span>История музея</span></a>
+      <a href="o-muzee/o-muzee.html#tab-staff"><span>Руководство и инструкции</span></a>
+      <a href="filialy/filialy.html"><span>Филиалы</span></a>
+      <a href="partnery/partnery.html"><span>Партнёры и спонсоры</span></a>
+      <a href="dokumenty/dokumenty.html"><span>Документы</span></a>
+      <a href="press-centr/press-centr.html"><span>Пресс-центр</span></a>
+    </div>
+  </details>
+  <details name="home-sections">
+    <summary>Выставки и события</summary>
+    <div class="home-panel">
+      <a href="postoyannye-ekspozicii/postoyannye-ekspozicii.html"><span>Постоянные экспозиции</span></a>
+      <a href="vyezdnye-vystavki/vyezdnye-vystavki.html"><span>Выездные выставки</span></a>
+      <a href="tem-sobytia/sobytiya.html"><span>Архив выставок и мероприятий</span></a>
+    </div>
+  </details>
+  <details class="current-section" name="home-sections" open>
+    <summary>Посетителям</summary>
+    <div class="home-panel">
+      <a href="pravila-poseshheniya/pravila-poseshheniya.html"><span>Правила посещения музея</span></a>
+      <a href="posetitelyam/posetitelyam.html"><span>Билеты, льготы и услуги</span></a>
+      <a href="detyam/detyam.html"><span>Музей детям</span></a>
+      <a href="dopolnitelnoe-obrazovanie/dopolnitelnoe-obrazovanie.html"><span>Дополнительное образование</span></a>
+      <a href="dostupnyj-muzej/dostupnyj-muzej.html"><span>Доступный музей</span></a>
+      <a href="obratnaya-svyaz/obratnaya-svyaz.html"><span>Обратная связь</span></a>
+      <a href="voprosy/voprosy.html"><span>Часто задаваемые вопросы</span></a>
+    </div>
+  </details>
+  <details name="home-sections">
+    <summary>Виртуальный музей</summary>
+    <div class="home-panel">
+      <a href="virtualnye-vystavki/virtualnye-vystavki.html"><span>Выставки</span></a>
+      <a href="virtualnye-ekskursii/virtualnye-ekskursii.html"><span>Экскурсии</span></a>
+      <a href="virtualnye-tury/virtualnye-tury.html"><span>Туры</span></a>
+      <a href="master-klassy/master-klassy.html"><span>Мастер-классы</span></a>
+      <a href="tem-fondi/muzei-3d.html"><span>Музейные предметы в 3D</span></a>
+    </div>
+  </details>
+  <details name="home-sections">
+    <summary>Музейное собрание</summary>
+    <div class="home-panel">
+      <a href="tem-fondi/fondy.html"><span>О собрании и концепция комплектования</span></a>
+      <a href="priroda-severa/priroda-severa.html"><span>Природа и палеонтология Севера</span></a>
+      <a href="tem-fondi/grafika-i-arheologiya.html"><span>Археология и древнейшие пласты истории</span></a>
+      <a href="tem-fondi/kollekciya-odezhdy.html"><span>Этнография и традиционная культура народов Якутии</span></a>
+      <a href="tem-fondi/istoricheskaya-kollekciya.html"><span>История освоения Севера</span></a>
+      <a href="voennaya-istoriya/voennaya-istoriya.html"><span>Военная история Якутии</span></a>
+      <a href="personalii/personalii.html"><span>Персоналии</span></a>
+      <a href="tem-fondi/kollekciya-dokumentov.html"><span>Общественная и политическая жизнь</span></a>
+      <a href="iskusstvo/iskusstvo.html"><span>Искусство, архитектура и дизайн</span></a>
+      <a href="izdaniya/izdaniya.html"><span>Издания</span></a>
+      <a href="tem-fondi/kollekciya-hraniteley.html"><span>Хранители рассказывают</span></a>
+    </div>
+  </details>
+  <a class="btn nav-tickets" aria-current="page" href="payment.html">Купить билеты</a>
+</nav>
+</div>
+<script src="glavnaya/home-nav.js" defer></script>
+<script src="search-index.js" defer></script>
+<script src="search.js" defer></script>
 
-    <label for="expiry">Expiry</label>
-    <input id="expiry" name="expiry" placeholder="MM/YY" autocomplete="cc-exp" required>
+  <main class="payment">
+    <h1>Оплата билетов</h1>
+    <p>Выберите способ оплаты. Оформление билета продолжится на сайте «ВМузей».</p>
+    <section>
+      <h2>Банковская карта</h2>
+      <p>Выберите выставку или экскурсию в афише Якутского музея.</p>
+      <a class="pay-link" href="https://vmuzey.com/museum/yakutskiy-muzey">Выбрать событие</a>
+    </section>
+    <section>
+      <h2>Пушкинская карта</h2>
+      <p>Для посещения постоянной экспозиции главного корпуса выберите дату и билет, затем укажите Пушкинскую карту при оплате.</p>
+      <a class="pay-link" href="https://vmuzey.com/event/vhod-na-postoyannuyu-ekspoziciyu-glavnogo-korpusa-muzeya">Оплатить Пушкинской картой</a>
+      <a href="pushkinskaya-karta/pushkinskaya-karta.html">Другие площадки программы</a>
+    </section>
+  </main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-intro">
+      <div class="footer-brand">
+        <a class="footer-logo" href="glavnaya/glavnaya.html" aria-label="Якутский музей — на главную"><img src="announcements/лого%20в%20белом.png" alt=""></a>
+      </div>
+      <p class="footer-name">Государственное бюджетное учреждение культуры Республики Саха (Якутия) «Якутский государственный объединённый музей истории и культуры народов Севера им. Ем. Ярославского»</p>
+    </div>
 
-    <label for="cvc">CVC</label>
-    <input id="cvc" name="cvc" inputmode="numeric" autocomplete="cc-csc" required>
+    <div class="footer-columns">
+      <div class="footer-brand">
+        <p class="footer-motto"><a href="glavnaya/glavnaya.html" aria-label="Тепло в холоде — на главную">ТЕПЛО В ХОЛОДЕ</a></p>
+        <p>Первый музей Якутии.</p>
+      </div>
+      <div>
+        <h2>Контакты</h2>
+        <address>
+          <p>677000, Республика Саха (Якутия),<br>г. Якутск, пр. Ленина, 5/2</p>
+          <a href="tel:+74112343527">Тел. (4112) 34 35 27</a>
+          <a href="tel:+74112425174">(4112) 42 51 74 <span>(для СМИ и посетителей)</span></a>
+          <a href="mailto:museum1887@gov14.ru">museum1887@gov14.ru</a>
+        </address>
+      </div>
+      <div class="footer-actions">
+        <h2>Посетителям</h2>
+        <a class="btn" href="pravila-poseshheniya/pravila-poseshheniya.html">Правила посещения музея</a>
+        <a class="btn" href="posetitelyam/posetitelyam.html">О билетах, льготах и услугах</a>
+        <a class="btn" href="voprosy/voprosy.html">Часто задаваемые вопросы</a>
+      </div>
+      <div>
+        <h2>Мы в сети</h2>
+        <a target="_blank" rel="noopener noreferrer" href="https://vk.com/yakutmuseum">ВКонтакте</a>
+        <a target="_blank" rel="noopener noreferrer" href="https://max.ru/id1435030820_gos">MAX</a>
+        <a target="_blank" rel="noopener noreferrer" href="https://rutube.ru/channel/25608786/">Rutube</a>
+        <a target="_blank" rel="noopener noreferrer" href="https://ok.ru/group/70000000624645">Одноклассники</a>
+      </div>
+    </div>
 
-    <button type="submit">Pay</button>
-  </form>
+    <div class="footer-legal">
+      <p>Якутский музей является обладателем исключительных прав на все изображения интерьеров и музейных предметов из собрания Якутского музея, а также на все изображения и текстовую информацию, которые размещены на официальном сайте.</p>
+      <div class="footer-meta">
+        <span>© 1887–2026. Якутский музей</span>
+        <a href="dokumenty/dokumenty.html">Нормативные документы</a>
+        <a href="karta-sajta/karta-sajta.html">Карта сайта</a>
+        <span class="age-rating" aria-label="Для детей от пяти лет" role="img">5+</span>
+      </div>
+    </div>
+  </div>
+</footer>
 </body>
 </html>

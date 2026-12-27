@@ -1,0 +1,10 @@
+﻿@import url("../stylemeow.css");
+
+main.container { --content-width: 1080px; }
+main section { break-inside: avoid; margin: 0 0 28px; }
+main section h2 { font-size: 22px; color: var(--navy); }
+main li { padding-block: 4px; }
+@media (min-width: 800px) {
+  main.container { columns: 2; column-gap: 48px; }
+  main h1 { column-span: all; }
+}

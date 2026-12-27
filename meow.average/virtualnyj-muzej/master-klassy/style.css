@@ -4,7 +4,7 @@ main.virtual-directory > ul:not([class]) li a {
   justify-content: flex-start;
   gap: 1rem;
 }
-main.virtual-directory > ul:not([class]) li a:has(img:not([hidden]))::before {
+main.virtual-directory > ul:not([class]) li a::before {
   content: none;
 }
 .workshop-photos {
@@ -13,10 +13,19 @@ main.virtual-directory > ul:not([class]) li a:has(img:not([hidden]))::before {
   gap: var(--card-gap);
   margin-block: var(--heading-space);
 }
-.workshop-photos:not(:has(img:not([hidden]))) { display: none; }
+.high-visibility.read-noImages .workshop-photos { display: none; }
+.workshop-photos a {
+  display: block;
+  border-radius: var(--card-radius);
+  cursor: zoom-in;
+}
+.workshop-photos a:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
 .virtual-directory img {
+  display: block;
   width: 100%;
   height: auto;
   border-radius: var(--card-radius);
 }
-.virtual-directory img[hidden] { display: none; }

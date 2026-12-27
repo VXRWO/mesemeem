@@ -7,6 +7,36 @@ for (const link of homeNav.querySelectorAll('.home-panel a[href]')) {
   }
 }
 
+const pageMenu = document.querySelector('main.wrapper .page-menu');
+if (pageMenu) {
+  const desktop = matchMedia('(min-width: 992px)');
+  const toggle = document.createElement('button');
+  toggle.type = 'button';
+  toggle.className = 'page-menu-toggle';
+  toggle.textContent = pageMenu.querySelector('#menu-fondy') ? 'Коллекции' : 'Меню раздела';
+  pageMenu.id ||= 'page-menu';
+  toggle.setAttribute('aria-controls', pageMenu.id);
+  pageMenu.before(toggle);
+
+  function expandMenu(open) {
+    pageMenu.hidden = !open;
+    toggle.setAttribute('aria-expanded', String(open));
+  }
+  function adaptMenu() {
+    toggle.hidden = desktop.matches;
+    expandMenu(desktop.matches || pageMenu.contains(document.activeElement));
+  }
+  toggle.addEventListener('click', () => expandMenu(pageMenu.hidden));
+  pageMenu.parentElement.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && !desktop.matches && !pageMenu.hidden) {
+      expandMenu(false);
+      toggle.focus();
+    }
+  });
+  desktop.addEventListener('change', adaptMenu);
+  adaptMenu();
+}
+
 const backToTop = document.createElement('button');
 backToTop.type = 'button';
 backToTop.className = 'museum-back-top';

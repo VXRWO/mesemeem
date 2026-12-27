@@ -7,12 +7,12 @@
 Запуск из корня проекта в Node.js 26. Для сервера нужен свободный порт 8791. Уже запущенный старый процесс автоматически не обновляется.
 
 ```sh
-node sync-layout.cjs
-node build-search.cjs
-node verify-site.cjs
-node verify-links.cjs
-node verify-submissions.cjs
-node museum-preview.cjs
+node tools/sync-layout.cjs
+node tools/build-search.cjs
+node tools/verify-site.cjs
+node tools/verify-links.cjs
+node tools/verify-submissions.cjs
+node tools/museum-preview.cjs
 ```
 
 Адрес для локального просмотра — http://127.0.0.1:8791/. При открытии HTML с диска приём заявок и загрузка запланированных новостей недоступны.

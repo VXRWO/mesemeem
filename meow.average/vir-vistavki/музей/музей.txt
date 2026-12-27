@@ -66,3 +66,7 @@ https://youtu.be/RTgb0s62Xz8?si=10PHYP5PlnUqZhzd
 
 
 
+<div class="iframe-block">
+			        <iframe src="https://yandex.ru/map-widget/v1/?um=constructor%3A0122c6012617059be249685a0ae36aedd1febe517773639f5d6f91b1374cb26e&amp;source=constructor" width="900" height="500" frameborder="0"></iframe>
+			</div>
+            

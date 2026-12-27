@@ -168,6 +168,36 @@ main.wrapper .current-menu-item > a, main.container .pushkin_menu .sidebar a.act
   main.container .pushkin_menu.about-menu { grid-template-columns: 260px minmax(0,1fr); }
 }
 @media (max-width: 991px) {
+  main.wrapper .page:has(.page-menu) .page-content p[align="justify"] {
+    text-align: start;
+  }
+  .page-menu-toggle:not([hidden]) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    width: 100%;
+    min-height: 48px;
+    padding: 10px 16px;
+    border: 1px solid var(--frame);
+    border-radius: var(--button-radius);
+    background: var(--paper);
+    color: var(--navy);
+    font: 500 16px/1.4 var(--font);
+    text-align: left;
+    cursor: pointer;
+  }
+  .page-menu-toggle::after {
+    content: "";
+    flex: none;
+    width: 9px;
+    height: 9px;
+    border: solid currentColor;
+    border-width: 0 2px 2px 0;
+    transform: translateY(-2px) rotate(45deg);
+  }
+  .page-menu-toggle[aria-expanded="true"] { margin-bottom: 8px; }
+  .page-menu-toggle[aria-expanded="true"]::after { transform: translateY(2px) rotate(225deg); }
   main.container .pushkin_menu.about-menu { grid-template-columns: minmax(0,1fr); }
   main.wrapper .page-menu > div > ul, main.container .sidebar .sidebar-links {
     display: grid;

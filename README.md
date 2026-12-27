@@ -8,7 +8,7 @@
 
 ```powershell
 node --version
-node museum-preview.cjs
+node tools/museum-preview.cjs
 ```
 
 Откройте [локальную главную страницу](http://127.0.0.1:8791/). Для остановки нажмите **Ctrl+C**. Если порт занят, проверьте, не запущена ли уже другая копия сервера. После правок серверного кода перезапустите процесс.
@@ -16,6 +16,8 @@ node museum-preview.cjs
 При открытии HTML с диска серверные формы и лента запланированных новостей недоступны. Для загрузки Bootstrap, веб-шрифтов и внешних материалов нужен интернет.
 
 ## Где что менять
+
+В [tools/](tools/) собраны скрипты предпросмотра, сборки и проверок. В [tools/audits/](tools/audits/) лежат [аудит со снимками](tools/audits/audit-2026-12-27/index.html), [реестр внешних адресов](tools/audits/audit-2026-12-27/resources.csv) и предыдущие отчёты. Архив страниц находится в [tools/archive/](tools/archive/). Для локальных журналов используйте `tools/logs/`. Папка `tools/` не входит в публичный сайт.
 
 | Задача | Файлы |
 |---|---|
@@ -26,8 +28,8 @@ node museum-preview.cjs
 | Навигация и настройки чтения | [home-nav.js](meow.average/glavnaya/home-nav.js) |
 | Афиша и экспорт в календарь | [Карточки полной афиши](meow.average/tem-sobytia/afisha.html) и [events.js](meow.average/glavnaya/events.js) |
 | Новости | [editorial/news.json](editorial/news.json) и [news.js](meow.average/glavnaya/news.js) |
-| Поиск | [search.js](meow.average/search.js) и [build-search.cjs](build-search.cjs) |
-| Формы и модерация | [museum-preview.cjs](museum-preview.cjs), [отзывы](meow.average/glavnaya/reviews/reviews.js), [обращения](meow.average/obratnaya-svyaz/request.js) |
+| Поиск | [search.js](meow.average/search.js) и [tools/build-search.cjs](tools/build-search.cjs) |
+| Формы и модерация | [tools/museum-preview.cjs](tools/museum-preview.cjs), [отзывы](meow.average/glavnaya/reviews/reviews.js), [обращения](meow.average/obratnaya-svyaz/request.js) |
 
 ## Как добавить страницу
 
@@ -42,22 +44,22 @@ node museum-preview.cjs
 Запускайте команды из корня по порядку. При ошибке исправьте причину до следующего шага.
 
 ```powershell
-node sync-layout.cjs
-node build-search.cjs
-node verify-site.cjs
-node verify-links.cjs
-node verify-submissions.cjs
+node tools/sync-layout.cjs
+node tools/build-search.cjs
+node tools/verify-site.cjs
+node tools/verify-links.cjs
+node tools/verify-submissions.cjs
 git diff --check
 git status --short
 ```
 
 | Команда | Что происходит |
 |---|---|
-| `sync-layout.cjs` | Перезаписывает шапку, меню и подвал внутренних страниц из главной, формирует `sitemap.xml`. Страница 404 обрабатывается отдельно. |
-| `build-search.cjs` | Пересобирает `meow.average/search-index.js` из HTML. |
-| `verify-site.cjs` | Проверяет структуру страниц, стили, навигацию и подключение поиска. |
-| `verify-links.cjs` | Проверяет локальные ссылки и якоря во всём репозитории. Внешние адреса только подсчитывает. |
-| `verify-submissions.cjs` | Запускает изолированный тест заявок, согласий, отзывов и отложенных новостей во временной папке. |
+| `tools/sync-layout.cjs` | Перезаписывает шапку, меню и подвал внутренних страниц из главной, формирует `sitemap.xml`. Страница 404 обрабатывается отдельно. |
+| `tools/build-search.cjs` | Пересобирает `meow.average/search-index.js` из HTML. |
+| `tools/verify-site.cjs` | Проверяет структуру страниц, стили, навигацию и подключение поиска. |
+| `tools/verify-links.cjs` | Проверяет локальные ссылки и якоря во всём репозитории. Внешние адреса только подсчитывает. |
+| `tools/verify-submissions.cjs` | Запускает изолированный тест заявок, согласий, отзывов и отложенных новостей во временной папке. |
 
 Первые две команды меняют файлы. Смотрите разницу перед коммитом. При правке только текста страницы достаточно пересобрать поиск. При изменении только CSS генераторы не нужны.
 
@@ -73,12 +75,12 @@ git status --short
 
 - Выполните сборку и проверки. На телефоне и компьютере проверьте меню, поиск, афишу, режим чтения и формы. Отдельно откройте внешние ссылки на билеты и документы.
 - Сверьте даты и контакты. Замените демонстрационные отзывы в `glavnaya/reviews/reviews.json` и резервном `examples.js`, проверьте подписи в блоках отзывов.
-- Корень публичного сайта — `meow.average/`. Формируйте поставку из веб-файлов. Исключите рабочие DOCX, отчёты, архивы, логи и приватные данные. Проверьте домен в `sync-layout.cjs` перед сборкой XML-карты.
+- Корень публичного сайта — `meow.average/`. Формируйте поставку из веб-файлов. Исключите рабочие DOCX, отчёты, архивы, логи и приватные данные. Проверьте домен в `tools/sync-layout.cjs` перед сборкой XML-карты.
 - На статическом хостинге отдельно нужны обработчики `/api/news`, `/api/requests`, `/api/reviews` и выдача модерируемых отзывов по пути `/glavnaya/reviews/reviews.json`. Для неизвестных адресов сервер должен отдавать `404.html` с кодом 404.
-- Процесс `museum-preview.cjs` предназначен для локального просмотра. Автоматического развёртывания в репозитории нет.
+- Процесс `tools/museum-preview.cjs` предназначен для локального просмотра. Автоматического развёртывания в репозитории нет.
 
 ## Документация
 
 [Архитектура и зависимости](ARCHITECTURE.md) · [Единый реестр задач](ROADMAP.md)
 
-[Инструкции для агентов](AGENTS.md) · [Состояние проекта](MUSEUM-STATUS.md) · [Аудит от 24.12.2026](AUDIT-2026-12-24.md) · [Пожелания музея](museum-wishlist.html)
+[Инструкции для агентов](AGENTS.md) · [Состояние проекта](MUSEUM-STATUS.md) · [Аудит от 24.12.2026](tools/audits/AUDIT-2026-12-24.md) · [Пожелания музея](museum-wishlist.html)

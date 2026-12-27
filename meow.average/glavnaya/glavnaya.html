@@ -362,8 +362,24 @@
     loadFeedbackWidget();
   } else if (choice !== 'reject') {
     notice.hidden = false;
+    // При Tab браузер может прокрутить карточку под закреплённую плашку.
+    function revealFocus({target}) {
+      if (!target.closest('main, .hero, footer') || !target.matches(':focus-visible')) return;
+      requestAnimationFrame(() => {
+        if (notice.hidden || target !== document.activeElement) return;
+        const rect = target.getBoundingClientRect();
+        const overlap = rect.bottom - notice.getBoundingClientRect().top + 8;
+        const header = document.querySelector('.sticky-head').getBoundingClientRect();
+        const back = document.querySelector('.museum-back-top')?.getBoundingClientRect();
+        const room = rect.top - Math.max(header.bottom, back?.bottom || 0) - 8;
+        const shift = Math.min(Math.max(0, overlap), room);
+        if (shift) window.scrollBy({top: shift, behavior: 'instant'});
+      });
+    }
+    document.addEventListener('focusin', revealFocus);
     notice.querySelectorAll('[data-choice]').forEach(button => {
       button.addEventListener('click', () => {
+        document.removeEventListener('focusin', revealFocus);
         notice.hidden = true;
         try { sessionStorage.setItem(choiceKey, button.dataset.choice); } catch {}
         if (button.dataset.choice === 'accept') loadFeedbackWidget();

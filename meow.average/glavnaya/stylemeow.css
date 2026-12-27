@@ -1,6 +1,5 @@
 @import url("../stylemeow.css");
 
-
 body button {
   border-radius: var(--button-radius);
 }
@@ -8,13 +7,38 @@ body button {
   width: 22px;
   border-radius: 3px;
 }
-main.wrap > h2.sec {
-  margin-block: clamp(88px, 8vw, 120px) clamp(48px, 4vw, 64px);
+body > main.wrap.container {
+  --section-space: clamp(40px, 5vw, 72px);
+  --heading-space: clamp(20px, 2vw, 32px);
+  --card-inset: clamp(16px, 2vw, 24px);
+  padding-block: clamp(20px, 3vw, 40px) var(--section-space);
+  margin-bottom: 0;
 }
+
+main.wrap > h2.sec,
+main.wrap .rev > h2.sec {
+  margin-block: var(--section-space) var(--heading-space);
+}
+main.wrap > h2.sec:first-child,
+main.wrap .rev > h2.sec { margin-top: 0; }
+main.wrap h2.sec::after { margin-top: 10px; }
+
+main.wrap > .rev {
+  width: 100%;
+  margin-block: var(--section-space) 0;
+}
+main.wrap .reviews-note { margin: 0 0 12px; }
+main.wrap .rev .review,
+main.wrap .links section,
+main.wrap > .card { padding: var(--card-inset); }
+main.wrap > .card p { margin-bottom: 16px; }
+main.wrap .links { gap: clamp(16px, 2vw, 24px); }
+main.wrap .links section { min-height: 0; }
 
 .hero {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
+  min-height: 0;
   margin: 0;
   background: #fff;
 }
@@ -22,19 +46,28 @@ main.wrap > h2.sec {
 .hero .slide {
   position: relative;
   grid-area: 1 / 1;
-  justify-content: flex-start;
-  padding: 32px 20px 60px;
-  gap: 12px;
+  flex-direction: row;
+  width: min(100%, 990px);
+  margin-inline: auto;
+  text-align: left;
+  padding: 24px 24px 54px;
+  gap: clamp(24px, 5vw, 72px);
   visibility: hidden;
   transition: opacity .45s, visibility .45s;
 }
 
 .hero .slide.on { visibility: visible; }
 
+.slide-copy {
+  display: grid;
+  flex: 1;
+  justify-items: start;
+  gap: 16px;
+}
+
 .slide img {
-  width: min(100%, clamp(250px, 35vh, 354px));
+  width: min(36%, 300px);
   height: auto;
-  margin-bottom: 10px;
   border-radius: 16px;
   box-shadow: 0 10px 24px #1b2a3821, 0 1px 3px #1b2a3814;
 }
@@ -54,8 +87,6 @@ main.wrap > h2.sec {
 }
 
 .slide .btn {
-  margin-top: auto;
-
   padding: 11px 26px;
   border-radius: var(--button-radius);
 }
@@ -92,17 +123,24 @@ main.wrap > h2.sec {
 
 @media (max-width: 600px) {
   .hero .slide {
+    flex-direction: column;
+    text-align: center;
     padding-top: 20px;
     gap: 10px;
   }
 
+  .slide-copy {
+    flex: none;
+    justify-items: center;
+    gap: 12px;
+  }
+
   .slide img {
-    width: min(100%, 28vh, 250px);
+    width: min(100%, 24vh, 210px);
     margin-bottom: 6px;
   }
 }
 
-.afisha-dots button[aria-current="true"] { text-decoration: underline 2px currentColor; text-underline-offset: 5px; }
 body .hero .slide .btn, body main .btn.soft { border: 1px solid currentColor; }
 main .card .btn.pos-banner-btn_2:is(:hover, :focus-visible, :active) {
   background-color: var(--accent);
@@ -119,46 +157,10 @@ main .card .btn.pos-banner-btn_2:is(:hover, :focus-visible, :active) {
   text-align: center;
 }
 .hours.row > * { margin-top: 0; }
-.hours .hours-day, .afisha-date time, .afisha-time { color: var(--accent); }
+.hours .hours-day { color: var(--accent); }
 .hours b { color: var(--navy); }
-.afisha-card, .afisha-photo, .links section { border: 1px solid var(--frame); }
+.links section { border: 1px solid var(--frame); }
 
-.afisha-dots { margin: 0 0 16px; }
-.afisha-view {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
-}
-/* Все даты занимают одни и те же ячейки. Высоту задаёт самый высокий набор карточек. */
-.afisha-view .afisha-group {
-  display: contents;
-  visibility: hidden;
-  animation: none;
-}
-.afisha-view .afisha-group.on { visibility: visible; }
-.afisha-date { grid-area: 1 / 1 / 2 / -1; }
-.afisha-group > .row {
-  grid-area: 2 / 2;
-  margin-top: 0;
-  row-gap: 1rem;
-}
-.afisha-group > .row > div { margin-top: 0; }
-.afisha-view .afisha-arrow {
-  position: static;
-  transform: none;
-  grid-row: 2;
-  align-self: center;
-}
-#afishaPrev { grid-column: 1; }
-#afishaNext { grid-column: 3; }
-.afisha-time {
-  margin-top: auto;
-  font-variant-numeric: tabular-nums;
-}
-@media (max-width: 575px) {
-  .afisha-view .afisha-arrow { width: 44px; }
-  .afisha-group > .row > div { padding-inline: 2px; }
-  .afisha-card { padding: 16px; }
-}
 @media (pointer: coarse) {
   .hero .dots button { width: 44px; height: 44px; }
 }
@@ -177,7 +179,7 @@ main .card .btn.pos-banner-btn_2:is(:hover, :focus-visible, :active) {
   scroll-snap-align: start;
   border: 1px solid var(--frame);
   border-radius: 16px;
-  padding: clamp(18px, 3vw, 32px);
+  padding: var(--card-inset);
   gap: 14px;
   overflow-wrap: anywhere;
 }
@@ -214,3 +216,15 @@ main .card .btn.pos-banner-btn_2:is(:hover, :focus-visible, :active) {
   .news-carousel .item { flex-basis: 100%; }
   .news-actions .all-news { padding-inline: 12px; }
 }
+
+.upcoming {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+  gap: var(--card-gap);
+}
+.upcoming .afisha-card { border: 1px solid var(--frame); padding: var(--card-inset); }
+.upcoming .afisha-card :is(h3,p) { margin: 0; }
+.upcoming time { font-weight: 600; }
+.upcoming .afisha-time { margin-top: auto; }
+.upcoming > p { text-align: center; margin: 0; }
+.afisha-preview .news-actions { justify-content: center; }

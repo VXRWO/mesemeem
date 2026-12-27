@@ -2,3 +2,66 @@
 @import url("../stylemeow.css");
 
 :root { --content-width: 1180px; }
+
+.save-event, .event-filters button {
+  background: white;
+  color: var(--navy);
+  border: 1px solid var(--steel);
+  min-height: 44px;
+  padding: 6px 12px;
+  font: 500 15px var(--font);
+}
+.archive-note, .event-filters + p { text-align:center; margin: 12px auto; }
+.event-filters {
+  display:grid;
+  grid-template-columns: repeat(auto-fit,minmax(min(175px,100%),1fr));
+  align-items:end;
+  gap:12px;
+  margin-block:20px;
+}
+.event-filters label { font:500 15px var(--font); }
+.event-filters select {
+  display:block;
+  width:100%;
+  margin-top:6px;
+  min-height:44px;
+  border:1px solid var(--steel);
+  background:white;
+  color:var(--navy);
+  border-radius:var(--button-radius);
+  padding:6px;
+}
+.event-filters button { color:white; background:var(--navy); }
+.afisha [hidden] { display:none !important; }
+.afisha .afisha-arrow:disabled { visibility:hidden; }
+.afisha .afisha-group:not(.on) { display:none; }
+.afisha-group .row { justify-content:center; }
+.afisha-group .row > div { flex-grow:1; max-width:540px; }
+.afisha-card .save-event { align-self:start; }
+
+.afisha .afisha-view { display: grid; grid-template-columns: auto minmax(0,1fr) auto; gap: 12px; }
+.afisha-view .afisha-group.on { display: contents; }
+.afisha-date { grid-area: 1 / 1 / 2 / -1; margin: 0; }
+.afisha .afisha-group > .row {
+  grid-area: 2 / 2;
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(min(245px,100%),1fr));
+  gap: var(--card-gap);
+  margin: 0;
+}
+.afisha .afisha-group > .row > div { width: 100%; padding: 0; margin: 0; max-width: none; }
+.afisha-view .afisha-arrow { position: static; transform: none; grid-row: 2; align-self: center; }
+.afisha-view #afishaPrev { grid-column: 1; }
+.afisha-view #afishaNext { grid-column: 3; }
+.afisha-dots { margin-bottom: 16px; }
+.afisha-dots button[aria-current="true"] { text-decoration: underline 2px; text-underline-offset: 5px; }
+.afisha-card { border: 1px solid var(--frame); padding: var(--card-inset); }
+.afisha-card :is(h3,p) { margin: 0; }
+.afisha-time { margin-top: auto; }
+.afisha :is(label,select,button,.afisha-card) { min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
+@media(max-width: 760px) {
+  .afisha .afisha-view { grid-template-columns: 44px minmax(0,1fr) 44px; gap: 6px; }
+  .afisha-view .afisha-arrow { grid-row: 1; width: 44px; padding: 0; }
+  .afisha-date { grid-column: 2; }
+  .afisha .afisha-group > .row { grid-column: 1 / -1; }
+}

@@ -1,2 +1,29 @@
 /* Shared site theme; section overrides can be added below. */
 @import url("../stylemeow.css");
+
+main.container:not(.wrap) > ul:not([class]) {
+  padding: 0;
+  list-style: none;
+}
+main.container > ul > li > a {
+  display: block;
+  padding: 16px var(--card-inset);
+  border: 1px solid var(--frame);
+  border-radius: var(--card-radius);
+  background: var(--paper);
+  text-decoration: none;
+}
+main.container > ul > li > a:is(:hover,:focus-visible) {
+  border-color: var(--accent);
+  text-decoration: underline;
+}
+main.container > ul > li > a[href$=".pdf" i]::after {
+  content: "PDF";
+  display: inline-block;
+  margin-left: 12px;
+  color: var(--navy);
+  background: #edf2f6;
+  padding: 2px 8px;
+  border-radius: var(--button-radius);
+  font: 600 13px/1.6 var(--font);
+}

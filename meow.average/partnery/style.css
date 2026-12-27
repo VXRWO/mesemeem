@@ -5,6 +5,15 @@
     .partners-page{max-width:1000px;width:100%;font-family:'Golos Text',sans-serif;color:#333;padding-bottom:36px}
     .partners-intro{font-size:17px;line-height:1.75;margin:0 0 18px}
     .partners-section{margin-top:34px}
+    #association { scroll-margin-top: 60px; }
+    .association-map {
+      display: block;
+      width: 100%;
+      height: clamp(320px, 60vh, 500px);
+      border: 1px solid var(--frame);
+      border-radius: var(--card-radius);
+      margin-bottom: 12px;
+    }
     .partners-section h2{color:var(--navy,#24384b);font-size:25px;font-weight:600;margin:0 0 18px;padding-bottom:12px;border-bottom:2px solid var(--orange,#b8602c)}
     .partners-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0;padding:0;list-style:none}
     .partners-list li{min-width:0;padding:17px 19px;border:1px solid var(--frame,#e0e0e0);border-left:4px solid var(--orange,#b8602c);border-radius:7px;background:var(--paper,#fff);line-height:1.5}

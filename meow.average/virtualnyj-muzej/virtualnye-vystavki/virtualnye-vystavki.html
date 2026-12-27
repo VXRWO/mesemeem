@@ -1,0 +1,1220 @@
+<!DOCTYPE html>
+<html lang="ru"><head>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Виртуальные выставки — Якутский музей</title><style>
+/* Плавный переход между страницами */
+@keyframes pageIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+body{animation:pageIn .35s ease-out}
+body.page-leave{opacity:0;transition:opacity .25s ease}
+@media (prefers-reduced-motion:reduce){body{animation:none;transition:none}}
+</style>
+
+
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Noto+Sans+JP:wght@500&display=swap">
+<link rel="stylesheet" href="../../search.css">
+</head><body>
+<div class="sticky-head">
+<header class="top site-header">
+  <a class="brand" href="../../glavnaya/glavnaya.html" aria-label="Якутский музей — на главную">
+    <img src="../../announcements/photo_2026-12-24_02-05-20.jpg" width="827" height="333" alt="Якутский музей">
+  </a>
+  <div class="top-main">
+    <div class="title">Якутский государственный объединённый музей истории и культуры народов Севера им. Ем. Ярославского</div>
+  </div>
+  <div class="header-tools">
+    <button class="tool-pill" id="vision-toggle" type="button" aria-pressed="false" aria-label="Крупный текст и высокая контрастность" title="Крупный текст и высокая контрастность">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12Q12 -3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3.3"/></svg>
+    </button>
+    <button type="button" class="tool-pill language-picker" aria-label="Язык: Русский" aria-controls="language-options" aria-expanded="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M3 9h18M3 15h18"/></svg>
+      <span aria-hidden="true">РУ</span>
+      <svg class="language-chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="m3 6 5 5 5-5"/></svg>
+    </button>
+    <div id="language-options" role="group" aria-label="Выбор языка" hidden>
+      <button type="button" data-code="РУ" aria-pressed="true">Русский</button>
+      <button type="button" data-code="EN" aria-pressed="false">Английский</button>
+      <button type="button" data-code="САХ" aria-pressed="false">Саха</button>
+    </div>
+    <button class="tool-pill" id="search-toggle" type="button" aria-expanded="false" aria-controls="museum-search" aria-label="Поиск по сайту" title="Поиск по сайту">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg>
+    </button>
+    <form id="museum-search" role="search" autocomplete="off" novalidate hidden>
+      <input type="search" name="s" maxlength="100" placeholder="Поиск по сайту" aria-label="Поисковый запрос" required>
+      <button class="tool-pill" type="submit">Найти</button>
+    </form>
+  </div>
+</header>
+
+
+<!-- Меню -->
+<nav class="museum-nav home-nav" aria-label="Основное меню">
+  <button class="sections-toggle" type="button" aria-expanded="false">Разделы музея</button>
+  <details name="home-sections">
+    <summary>Главная</summary>
+    <div class="home-panel">
+      <a href="../../glavnaya/glavnaya.html#page-top"><span>Главные объявления</span></a>
+      <a href="../../glavnaya/glavnaya.html#news-title"><span>Новости</span></a>
+      <a href="../../glavnaya/glavnaya.html#afisha"><span>Актуальные афиши</span></a>
+      <a href="../../glavnaya/glavnaya.html#useful-links"><span>Полезные ссылки</span></a>
+    </div>
+  </details>
+  <details name="home-sections">
+    <summary>О музее</summary>
+    <div class="home-panel">
+      <a href="../../o-muzee/o-muzee.html#tab-history"><span>НАМ 140 ЛЕТ</span></a>
+      <a href="../../o-muzee/o-muzee.html#tab-staff"><span>Руководство и структура</span></a>
+      <a href="../../filialy/filialy.html"><span>Филиалы</span></a>
+      <a href="../../partnery/partnery.html"><span>Партнёры и спонсоры</span></a>
+      <a href="../../partnery/partnery.html#association"><span>Ассоциация музеев Республики Саха (Якутия)</span></a>
+      <a href="../../dokumenty/dokumenty.html"><span>Документы</span></a>
+      <a href="../../press-centr/press-centr.html"><span>Пресс-центр</span></a>
+    </div>
+  </details>
+  <details name="home-sections">
+    <summary>Выставки и события</summary>
+    <div class="home-panel">
+      <a href="../../tem-sobytia/afisha.html"><span>Афиша</span></a>
+      <a href="../../postoyannye-ekspozicii/postoyannye-ekspozicii.html"><span>Постоянные экспозиции</span></a>
+      <a href="../../vyezdnye-vystavki/vyezdnye-vystavki.html"><span>Выездные выставки</span></a>
+      <a href="../../tem-sobytia/sobytiya.html"><span>Архив выставок и мероприятий</span></a>
+    </div>
+  </details>
+  <details name="home-sections">
+    <summary>Посетителям</summary>
+    <div class="home-panel">
+      <a href="../../pravila-poseshheniya/pravila-poseshheniya.html"><span>Правила посещения музея</span></a>
+      <a href="../../spravochnik/adresa.html"><span>Адреса и график работы</span></a>
+      <a href="../../posetitelyam/posetitelyam.html"><span>Билеты, льготы и услуги</span></a>
+      <a href="../../detyam/detyam.html"><span>Музей детям</span></a>
+      <a href="../../dopolnitelnoe-obrazovanie/dopolnitelnoe-obrazovanie.html"><span>Дополнительное образование</span></a>
+      <a href="../../dostupnyj-muzej/dostupnyj-muzej.html"><span>Доступный музей</span></a>
+      <a href="../../obratnaya-svyaz/obratnaya-svyaz.html#request-form"><span>Заявка на экскурсию и подписка</span></a>
+      <a href="../../obratnaya-svyaz/obratnaya-svyaz.html"><span>Обратная связь</span></a>
+      <a href="../../otsenka/nezavisimaya-otsenka.html"><span>Независимая оценка качества</span></a>
+      <a href="../../voprosy/voprosy.html"><span>Часто задаваемые вопросы</span></a>
+    </div>
+  </details>
+  <details class="current-section" name="home-sections">
+    <summary>Виртуальный музей</summary>
+    <div class="home-panel">
+      <a href="../../virtualnyj-muzej/virtualnye-vystavki/virtualnye-vystavki.html" aria-current="page"><span>Выставки</span></a>
+      <a href="../../virtualnyj-muzej/virtualnye-ekskursii/virtualnye-ekskursii.html"><span>Экскурсии</span></a>
+      <a href="../../virtualnyj-muzej/virtualnye-tury/virtualnye-tury.html"><span>Туры</span></a>
+      <a href="../../virtualnyj-muzej/lektsii/lektsii.html"><span>Лекции</span></a>
+      <a href="../../virtualnyj-muzej/master-klassy/master-klassy.html"><span>Мастер-классы</span></a>
+      <a href="../../virtualnyj-muzej/muzei-3d/muzei-3d.html"><span>Музейные предметы в 3D</span></a>
+    </div>
+  </details>
+  <details name="home-sections">
+    <summary>Музейное собрание</summary>
+    <div class="home-panel">
+      <a href="../../tem-fondi/fondy.html"><span>О собрании и концепция комплектования</span></a>
+      <a href="../../priroda-severa/priroda-severa.html"><span>Природа и палеонтология Севера</span></a>
+      <a href="../../tem-fondi/grafika-i-arheologiya.html"><span>Археология и древнейшие пласты истории</span></a>
+      <a href="../../tem-fondi/kollekciya-odezhdy.html"><span>Этнография и традиционная культура народов Якутии</span></a>
+      <a href="../../tem-fondi/istoricheskaya-kollekciya.html"><span>История освоения Севера</span></a>
+      <a href="../../voennaya-istoriya/voennaya-istoriya.html"><span>Военная история Якутии</span></a>
+      <a href="../../personalii/personalii.html"><span>Персоналии</span></a>
+      <a href="../../tem-fondi/kollekciya-dokumentov.html"><span>Общественная и политическая жизнь</span></a>
+      <a href="../../iskusstvo/iskusstvo.html"><span>Искусство, архитектура и дизайн</span></a>
+      <a href="../../izdaniya/izdaniya.html"><span>Издания</span></a>
+      <a href="../../tem-fondi/kollekciya-hraniteley.html"><span>Хранители рассказывают</span></a>
+      <a href="../../spravochnik/zakaz.html"><span>Заказ материала из фондов</span></a>
+    </div>
+  </details>
+  <a class="btn nav-tickets" href="../../payment.html">Купить билеты</a>
+</nav>
+</div>
+<script src="../../glavnaya/home-nav.js" defer></script>
+<script src="../../search-index.js" defer></script>
+<script src="../../search.js" defer></script>
+
+
+<main class="container py-4 virtual-directory">
+  <nav class="breadcrumbs" aria-label="Путь по сайту"><ol><li><a href="../../glavnaya/glavnaya.html">Главная</a></li><li><a href="../virtualnyj-muzej.html">Виртуальный музей</a></li></ol></nav>
+  <h1>Виртуальные выставки</h1>
+  <div class="exhibit-tools" hidden>
+    <label>Поиск по выставкам<input type="search" placeholder="Название или фамилия"></label>
+    <label>Формат<select>
+      <option value="">Все материалы</option>
+      <option value="gallery">Галереи</option>
+      <option value="pdf">Документы PDF</option>
+      <option value="video">Видео</option>
+    </select></label>
+    <button type="button">Сбросить</button>
+  </div>
+  <p role="status" id="results"></p>
+  <div class="exhibits">
+    <article data-format="gallery">
+      <a target="_blank" rel="noopener noreferrer" href="../../vir-vistavki/музей/герои%20и%20подвиги/YAKUTIYA_GiP_.jpg">
+        <img loading="lazy" src="covers/gallery-1.jpg" alt="">
+        <span>Галерея · 20 слайдов</span>
+        <h2>ГЕРОИ И ПОДВИГИ</h2>
+      </a><template><a href="../../vir-vistavki/музей/герои%20и%20подвиги/YAKUTIYA_GiP_2.jpg"></a><a href="../../vir-vistavki/музей/герои%20и%20подвиги/YAKUTIYA_GiP_3.jpg"></a><a href="../../vir-vistavki/музей/герои%20и%20подвиги/YAKUTIYA_GiP_4.jpg"></a><a href="../../vir-vistavki/музей/герои%20и%20подвиги/YAKUTIYA_GiP_5.jpg"></a><a href="../../vir-vistavki/музей/герои%20и%20подвиги/YAKUTIYA_GiP_6.jpg"></a><a href="../../vir-vistavki/музей/герои%20и%20подвиги/YAKUTIYA_GiP_7.jpg"></a><a href="../../vir-vistavki/музей/герои%20и%20подвиги/YAKUTIYA_GiP_8.jpg"></a><a href="../../vir-vistavki/музей/герои%20и%20подвиги/YAKUTIYA_GiP_9.jpg"></a><a href="../../vir-vistavki/музей/герои%20и%20подвиги/YAKUTIYA_GiP_10.jpg"></a><a href="../../vir-vistavki/музей/герои%20и%20подвиги/YAKUTIYA_GiP_11.jpg"></a><a href="../../vir-vistavki/музей/герои%20и%20подвиги/YAKUTIYA_GiP_12.jpg"></a><a href="../../vir-vistavki/музей/герои%20и%20подвиги/YAKUTIYA_GiP_13.jpg"></a><a href="../../vir-vistavki/музей/герои%20и%20подвиги/YAKUTIYA_GiP_14.jpg"></a><a href="../../vir-vistavki/музей/герои%20и%20подвиги/YAKUTIYA_GiP_15.jpg"></a><a href="../../vir-vistavki/музей/герои%20и%20подвиги/YAKUTIYA_GiP_16.jpg"></a><a href="../../vir-vistavki/музей/герои%20и%20подвиги/YAKUTIYA_GiP_17.jpg"></a><a href="../../vir-vistavki/музей/герои%20и%20подвиги/YAKUTIYA_GiP_18.jpg"></a><a href="../../vir-vistavki/музей/герои%20и%20подвиги/YAKUTIYA_GiP_19.jpg"></a><a href="../../vir-vistavki/музей/герои%20и%20подвиги/YAKUTIYA_GiP_20.jpg"></a></template>
+    </article>
+    <article data-format="gallery">
+      <a target="_blank" rel="noopener noreferrer" href="../../vir-vistavki/музей/маршал%20победы/Planshet_MarshallPibedy_1-1-1536x1075.jpg">
+        <img loading="lazy" src="covers/gallery-2.jpg" alt="">
+        <span>Галерея · 25 слайдов</span>
+        <h2>Маршал Победы. 130 лет</h2>
+      </a><template><a href="../../vir-vistavki/музей/маршал%20победы/Planshet_MarshallPibedy_2-1536x1075.jpg"></a><a href="../../vir-vistavki/музей/маршал%20победы/Planshet_MarshallPibedy_3-1536x1075.jpg"></a><a href="../../vir-vistavki/музей/маршал%20победы/Planshet_MarshallPibedy_4-1536x1075.jpg"></a><a href="../../vir-vistavki/музей/маршал%20победы/Planshet_MarshallPibedy_5-1536x1075.jpg"></a><a href="../../vir-vistavki/музей/маршал%20победы/Planshet_MarshallPibedy_6-1536x1075.jpg"></a><a href="../../vir-vistavki/музей/маршал%20победы/Planshet_MarshallPibedy_7-1536x1075.jpg"></a><a href="../../vir-vistavki/музей/маршал%20победы/Planshet_MarshallPibedy_8-1536x1075.jpg"></a><a href="../../vir-vistavki/музей/маршал%20победы/Planshet_MarshallPibedy_9-1536x1075.jpg"></a><a href="../../vir-vistavki/музей/маршал%20победы/Planshet_MarshallPibedy_10-1536x1075.jpg"></a><a href="../../vir-vistavki/музей/маршал%20победы/Planshet_MarshallPibedy_11-1536x1075.jpg"></a><a href="../../vir-vistavki/музей/маршал%20победы/Planshet_MarshallPibedy_12-1536x1075.jpg"></a><a href="../../vir-vistavki/музей/маршал%20победы/Planshet_MarshallPibedy_13-1536x1075.jpg"></a><a href="../../vir-vistavki/музей/маршал%20победы/Planshet_MarshallPibedy_14-1536x1075.jpg"></a><a href="../../vir-vistavki/музей/маршал%20победы/Planshet_MarshallPibedy_15-1536x1075.jpg"></a><a href="../../vir-vistavki/музей/маршал%20победы/Planshet_MarshallPibedy_16-1536x1075.jpg"></a><a href="../../vir-vistavki/музей/маршал%20победы/Planshet_MarshallPibedy_17-1536x1075.jpg"></a><a href="../../vir-vistavki/музей/маршал%20победы/Planshet_MarshallPibedy_18-1536x1075.jpg"></a><a href="../../vir-vistavki/музей/маршал%20победы/Planshet_MarshallPibedy_19-1536x1075.jpg"></a><a href="../../vir-vistavki/музей/маршал%20победы/Planshet_MarshallPibedy_20-1536x1075.jpg"></a><a href="../../vir-vistavki/музей/маршал%20победы/Planshet_MarshallPibedy_21-1536x1075.jpg"></a><a href="../../vir-vistavki/музей/маршал%20победы/Planshet_MarshallPibedy_22-1536x1075.jpg"></a><a href="../../vir-vistavki/музей/маршал%20победы/Planshet_MarshallPibedy_23-1536x1075.jpg"></a><a href="../../vir-vistavki/музей/маршал%20победы/Planshet_MarshallPibedy_24-1536x1075.jpg"></a><a href="../../vir-vistavki/музей/маршал%20победы/Planshet_MarshallPibedy_25-1536x1075.jpg"></a></template>
+    </article>
+    <article data-format="gallery">
+      <a target="_blank" rel="noopener noreferrer" href="../../vir-vistavki/музей/дом%20музей/1.jpg">
+        <img loading="lazy" src="covers/gallery-3.jpg" alt="">
+        <span>Галерея · 19 слайдов</span>
+        <h2>Виртуальная выставка «Иллюстрации олонхо «Элэс Боотур» художника-иллюстратора Республики Саха (Якутия) Иннокентия Юрьевича Пестрякова, посвящённая Дню Олонхо 2023 г.</h2>
+      </a><template><a href="../../vir-vistavki/музей/дом%20музей/2.jpg"></a><a href="../../vir-vistavki/музей/дом%20музей/4.jpg"></a><a href="../../vir-vistavki/музей/дом%20музей/5.jpg"></a><a href="../../vir-vistavki/музей/дом%20музей/6-1.jpg"></a><a href="../../vir-vistavki/музей/дом%20музей/7.jpg"></a><a href="../../vir-vistavki/музей/дом%20музей/8-1.jpg"></a><a href="../../vir-vistavki/музей/дом%20музей/9-1.jpg"></a><a href="../../vir-vistavki/музей/дом%20музей/10.jpg"></a><a href="../../vir-vistavki/музей/дом%20музей/11.jpg"></a><a href="../../vir-vistavki/музей/дом%20музей/12.jpg"></a><a href="../../vir-vistavki/музей/дом%20музей/13.jpg"></a><a href="../../vir-vistavki/музей/дом%20музей/14.jpg"></a><a href="../../vir-vistavki/музей/дом%20музей/15.jpg"></a><a href="../../vir-vistavki/музей/дом%20музей/16.jpg"></a><a href="../../vir-vistavki/музей/дом%20музей/17.jpg"></a><a href="../../vir-vistavki/музей/дом%20музей/18.jpg"></a><a href="../../vir-vistavki/музей/дом%20музей/19.jpg"></a><a href="../../vir-vistavki/музей/дом%20музей/20.jpg"></a></template>
+    </article>
+    <article data-format="gallery">
+      <a target="_blank" rel="noopener noreferrer" href="../../vir-vistavki/музей/сталинград/01.jpg">
+        <img loading="lazy" src="covers/gallery-4.jpg" alt="">
+        <span>Галерея · 20 слайдов</span>
+        <h2>Сталинград 1942-1943. Символ мужества и героизма</h2>
+      </a><template><a href="../../vir-vistavki/музей/сталинград/02.jpg"></a><a href="../../vir-vistavki/музей/сталинград/03.jpg"></a><a href="../../vir-vistavki/музей/сталинград/04.jpg"></a><a href="../../vir-vistavki/музей/сталинград/05.jpg"></a><a href="../../vir-vistavki/музей/сталинград/06.jpg"></a><a href="../../vir-vistavki/музей/сталинград/07.jpg"></a><a href="../../vir-vistavki/музей/сталинград/08.jpg"></a><a href="../../vir-vistavki/музей/сталинград/09.jpg"></a><a href="../../vir-vistavki/музей/сталинград/010.jpg"></a><a href="../../vir-vistavki/музей/сталинград/011.jpg"></a><a href="../../vir-vistavki/музей/сталинград/012.jpg"></a><a href="../../vir-vistavki/музей/сталинград/013.jpg"></a><a href="../../vir-vistavki/музей/сталинград/014.jpg"></a><a href="../../vir-vistavki/музей/сталинград/015.jpg"></a><a href="../../vir-vistavki/музей/сталинград/016.jpg"></a><a href="../../vir-vistavki/музей/сталинград/017.jpg"></a><a href="../../vir-vistavki/музей/сталинград/018.jpg"></a><a href="../../vir-vistavki/музей/сталинград/019.jpg"></a><a href="../../vir-vistavki/музей/сталинград/020.jpg"></a></template>
+    </article>
+    <article data-format="pdf">
+      <a target="_blank" rel="noopener noreferrer" href="../../vir-vistavki/музей/1-chast-virtualnaya-vystavka-T-r-b-t-dojdum-Saham-sire-2024.pdf">
+        <img loading="lazy" src="covers/1.jpg" alt="">
+        <span>PDF · 34 стр. · 2,2 МБ</span>
+        <h2>«Төрөөбүт дойдум -Сахам сирэ!»</h2>
+      </a>
+    </article>
+    <article data-format="pdf">
+      <a target="_blank" rel="noopener noreferrer" href="../../vir-vistavki/музей/100-let-snajperu-Dmitriyu-Alekseevichu-Gulyaevu.pdf">
+        <img loading="lazy" src="covers/2.jpg" alt="">
+        <span>PDF · 62 стр. · 5,2 МБ</span>
+        <h2>100 лет снайперу Дмитрию Алексеевичу Гуляеву</h2>
+      </a>
+    </article>
+    <article data-format="pdf">
+      <a target="_blank" rel="noopener noreferrer" href="../../vir-vistavki/музей/100l-IK.pdf">
+        <img loading="lazy" src="covers/3.jpg" alt="">
+        <span>PDF · 19 стр. · 33,7 МБ</span>
+        <h2>Выставка к 100-летию Кульбертинова</h2>
+      </a>
+    </article>
+    <article data-format="pdf">
+      <a target="_blank" rel="noopener noreferrer" href="../../vir-vistavki/музей/105-letie-YAkutskogo-oblastnogo-inorodcheskogo-sezda-konvertirovan.pdf">
+        <img loading="lazy" src="covers/4.jpg" alt="">
+        <span>PDF · 16 стр. · 2,4 МБ</span>
+        <h2>105-летие Якутского областного инородческого съезда</h2>
+      </a>
+    </article>
+    <article data-format="pdf">
+      <a target="_blank" rel="noopener noreferrer" href="../../vir-vistavki/музей/12-iyunya-1.pdf">
+        <img loading="lazy" src="covers/5.jpg" alt="">
+        <span>PDF · 17 стр. · 1,0 МБ</span>
+        <h2>Рожденная 12 июня</h2>
+      </a>
+    </article>
+    <article data-format="pdf">
+      <a target="_blank" rel="noopener noreferrer" href="../../vir-vistavki/музей/1812-yakutskij-polk.pdf">
+        <img loading="lazy" src="covers/6.jpg" alt="">
+        <span>PDF · 30 стр. · 1,7 МБ</span>
+        <h2>Отечественная война 1812 г. и Якутский пехотный полк</h2>
+      </a>
+    </article>
+    <article data-format="pdf">
+      <a target="_blank" rel="noopener noreferrer" href="../../vir-vistavki/музей/AI-Gogolev-yubilej.pdf">
+        <img loading="lazy" src="covers/7.jpg" alt="">
+        <span>PDF · 11 стр. · 1,6 МБ</span>
+        <h2>К 85-летию со дня рождения Анатолия Игнатьевича Гоголева</h2>
+      </a>
+    </article>
+    <article data-format="pdf">
+      <a target="_blank" rel="noopener noreferrer" href="../../vir-vistavki/музей/Albom.pdf">
+        <img loading="lazy" src="covers/8.jpg" alt="">
+        <span>PDF · 54 стр. · 9,0 МБ</span>
+        <h2>Виртуальная выставка к 135-летию историка, одного из организаторов краеведческого движения в Якутии Григория Андреевича Попова (1887-1942)</h2>
+      </a>
+    </article>
+    <article data-format="pdf">
+      <a target="_blank" rel="noopener noreferrer" href="../../vir-vistavki/музей/Alsib75.pdf">
+        <img loading="lazy" src="covers/9.jpg" alt="">
+        <span>PDF · 22 стр. · 25,2 МБ</span>
+        <h2>АЛСИБ — 75 лет</h2>
+      </a>
+    </article>
+    <article data-format="pdf">
+      <a target="_blank" rel="noopener noreferrer" href="../../vir-vistavki/музей/Ammosovskaj-aa5yylar-t-r-ttemite-35-syla.pdf">
+        <img loading="lazy" src="covers/10.jpg" alt="">
+        <span>PDF · 14 стр. · 1,3 МБ</span>
+        <h2>«Аммосовскай ааҕыылар» төрүттэммитэ 35 сыла</h2>
+      </a>
+    </article>
+    <article data-format="pdf">
+      <a target="_blank" rel="noopener noreferrer" href="../../vir-vistavki/музей/Batas_i_batyja_vystavka_v2.pdf">
+        <img loading="lazy" src="covers/11.jpg" alt="">
+        <span>PDF · 7 стр. · 0,2 МБ</span>
+        <h2>Батас и Батыйа</h2>
+      </a>
+    </article>
+    <article data-format="pdf">
+      <a target="_blank" rel="noopener noreferrer" href="../../vir-vistavki/музей/Bratya-Pavlovy.pdf">
+        <img loading="lazy" src="covers/12.jpg" alt="">
+        <span>PDF · 32 стр. · 2,0 МБ</span>
+        <h2>Братья Павловы</h2>
+      </a>
+    </article>
+    <article data-format="pdf">
+      <a target="_blank" rel="noopener noreferrer" href="../../vir-vistavki/музей/choron.pdf">
+        <img loading="lazy" src="covers/13.jpg" alt="">
+        <span>PDF · 25 стр. · 1,0 МБ</span>
+        <h2>ЧОРОНЫ Гипотезы происхождения</h2>
+      </a>
+    </article>
+    <article data-format="pdf">
+      <a target="_blank" rel="noopener noreferrer" href="../../vir-vistavki/музей/Deti-muzeyu.pdf">
+        <img loading="lazy" src="covers/14.jpg" alt="">
+        <span>PDF · 48 стр. · 4,1 МБ</span>
+        <h2>«Дети – музею»</h2>
+      </a>
+    </article>
+    <article data-format="pdf">
+      <a target="_blank" rel="noopener noreferrer" href="../../vir-vistavki/музей/Drevnyaya-YAkutiya.pdf">
+        <img loading="lazy" src="covers/15.jpg" alt="">
+        <span>PDF · 21 стр. · 2,2 МБ</span>
+        <h2>Древняя Якутия «Эпоха камня»</h2>
+      </a>
+    </article>
+    <article data-format="pdf">
+      <a target="_blank" rel="noopener noreferrer" href="../../vir-vistavki/музей/EKSPEDITSIYA-1925-30gg.pdf">
+        <img loading="lazy" src="covers/16.jpg" alt="">
+        <span>PDF · 38 стр. · 4,5 МБ</span>
+        <h2>Якутская комплексная экспедиция 1925-30ые гг.</h2>
+      </a>
+    </article>
+    <article data-format="pdf">
+      <a target="_blank" rel="noopener noreferrer" href="../../vir-vistavki/музей/Emelyan-YAroslavskij-i-YAkutiya.pdf">
+        <img loading="lazy" src="covers/17.jpg" alt="">
+        <span>PDF · 31 стр. · 7,4 МБ</span>
+        <h2>Емельян Ярославский и Якутия</h2>
+      </a>
+    </article>
+    <article data-format="pdf">
+      <a target="_blank" rel="noopener noreferrer" href="../../vir-vistavki/музей/fotoalbom-CHMP.pdf">
+        <img loading="lazy" src="covers/18.jpg" alt="">
+        <span>PDF · 78 стр. · 3,2 МБ</span>
+        <h2>Ко дню создания Черкехского историко-мемориального музея «Якутская политическая ссылка»</h2>
+      </a>
+    </article>
+    <article data-format="pdf">
+      <a target="_blank" rel="noopener noreferrer" href="../../vir-vistavki/музей/G.G.-Kolesov.pdf">
+        <img loading="lazy" src="covers/19.jpg" alt="">
+        <span>PDF · 122 стр. · 9,4 МБ</span>
+        <h2>ВИРТУАЛЬНАЯ ВЫСТАВКА «ОЛОҤХОНУ ҮЙЭТИППИТ СҮДҮ КИҺИБИТ», ПОСВЯЩЕННАЯ 90-ЛЕТИЮ СО ДНЯ РОЖДЕНИЯ ГАВРИЛА ГАВРИЛЬЕВИЧА КОЛЕСОВА</h2>
+      </a>
+    </article>
+    <article data-format="pdf">
+      <a target="_blank" rel="noopener noreferrer" href="../../vir-vistavki/музей/G.I.-CHiryaev-versiya-3-1.pdf">
+        <img loading="lazy" src="covers/20.jpg" alt="">
+        <span>PDF · 106 стр. · 20,5 МБ</span>
+        <h2>ВИРТУАЛЬНАЯ ВЫСТАВКА «СЛАВНЫЙ СЫН ЗЕМЛИ ЯКУТСКОЙ» К 100-ЛЕТИЮ СО ДНЯ РОЖДЕНИЯ ГАВРИИЛА ИОСИФОВИЧА ЧИРЯЕВА</h2>
+      </a>
+    </article>
+    <article data-format="pdf">
+      <a target="_blank" rel="noopener noreferrer" href="../../vir-vistavki/музей/Generaly-yakutyane.-2018-g.pdf">
+        <img loading="lazy" src="covers/21.jpg" alt="">
+        <span>PDF · 11 стр. · 0,7 МБ</span>
+        <h2>Генералы – якутяне</h2>
+      </a>
+    </article>
+    <article data-format="pdf">
+      <a target="_blank" rel="noopener noreferrer" href="../../vir-vistavki/музей/Habarovskij-protsess-szhatyj.pdf">
+        <img loading="lazy" src="covers/22.jpg" alt="">
+        <span>PDF · 6 стр. · 74,5 МБ</span>
+        <h2>Суд во имя мира. На пути к Хабаровскому процессу</h2>
+      </a>
+    </article>
+    <article data-format="pdf">
+      <a target="_blank" rel="noopener noreferrer" href="../../vir-vistavki/музей/ISTORIYA-ODNOGO-EKSPONATA.pdf">
+        <img loading="lazy" src="covers/23.jpg" alt="">
+        <span>PDF · 5 стр. · 0,8 МБ</span>
+        <h2>История одного экспоната Семейная реликвия семьи Лыткиных</h2>
+      </a>
+    </article>
+    <article data-format="pdf">
+      <a target="_blank" rel="noopener noreferrer" href="../../vir-vistavki/музей/K-100-LETIYU-ORGANIZATSII-YAKUTSKOJ-EKSPEDITSII-AN-SSSR-1925-1930.pdf">
+        <img loading="lazy" src="covers/24.jpg" alt="">
+        <span>PDF · 32 стр. · 3,8 МБ</span>
+        <h2>К 100-ЛЕТИЮ ОРГАНИЗАЦИИ ЯКУТСКОЙ ЭКСПЕДИЦИИ АН СССР(1925-1930)</h2>
+      </a>
+    </article>
+    <article data-format="pdf">
+      <a target="_blank" rel="noopener noreferrer" href="../../vir-vistavki/музей/K-Dnyu-borby-s-korruptsiej.pdf">
+        <img loading="lazy" src="covers/25.jpg" alt="">
+        <span>PDF · 24 стр. · 1,0 МБ</span>
+        <h2>ПОСУЛ, МЗДА, ПОЧЕСТЬ: из истории коррупции XVII-XIX вв.</h2>
+      </a>
+    </article>
+    <article data-format="pdf">
+      <a target="_blank" rel="noopener noreferrer" href="../../vir-vistavki/музей/M.K.-Ammosov-aata-Saha-gosudarstvennaj-universitetygar.pdf">
+        <img loading="lazy" src="covers/26.jpg" alt="">
+        <span>PDF · 15 стр. · 2,2 МБ</span>
+        <h2>«Аммосовскай ааҕыылар» төрүттэммитэ 35 сыла</h2>
+      </a>
+    </article>
+    <article data-format="pdf">
+      <a target="_blank" rel="noopener noreferrer" href="../../vir-vistavki/музей/M.K.-Ammosov-vehi-zhizni-k-120-letiyu-so-dnya-rozhdeniya.pdf">
+        <img loading="lazy" src="covers/27.jpg" alt="">
+        <span>PDF · 108 стр. · 13,4 МБ</span>
+        <h2>М.К. Аммосов вехи жизни (к 120-летию со дня рождения)</h2>
+      </a>
+    </article>
+    <article data-format="pdf">
+      <a target="_blank" rel="noopener noreferrer" href="../../vir-vistavki/музей/na-belom-parohode-Emelyan-YAroslavskij.pdf">
+        <img loading="lazy" src="covers/28.jpg" alt="">
+        <span>PDF · 30 стр. · 4,6 МБ</span>
+        <h2>«Я хотела бы проплыть с ВЫСТАВКОЙ на белом пароходе «Емельян Ярославский» по Лене»…</h2>
+      </a>
+    </article>
+    <article data-format="pdf">
+      <a target="_blank" rel="noopener noreferrer" href="../../vir-vistavki/музей/Nikolayu-Efimovichu-Popovu-80-let-.pdf">
+        <img loading="lazy" src="covers/29.jpg" alt="">
+        <span>PDF · 34 стр. · 2,2 МБ</span>
+        <h2>СУДЬБА ЦЕННОГО РАБОТНИКА</h2>
+      </a>
+    </article>
+    <article data-format="pdf">
+      <a target="_blank" rel="noopener noreferrer" href="../../vir-vistavki/музей/Nyurnbergskij-protsess_compressed.pdf">
+        <img loading="lazy" src="covers/30.jpg" alt="">
+        <span>PDF · 10 стр. · 48,6 МБ</span>
+        <h2>Без срока давности... Нюрнбергский процесс</h2>
+      </a>
+    </article>
+    <article data-format="pdf">
+      <a target="_blank" rel="noopener noreferrer" href="../../vir-vistavki/музей/ohlopkov.pdf">
+        <img loading="lazy" src="covers/31.jpg" alt="">
+        <span>PDF · 7 стр. · 1,1 МБ</span>
+        <h2>Ко Дню Героев Отечества. Снайпер без промаха Федор Матвеевич Охлопков</h2>
+      </a>
+    </article>
+    <article data-format="pdf">
+      <a target="_blank" rel="noopener noreferrer" href="../../vir-vistavki/музей/Ojunskij-i-Balanov..pdf">
+        <img loading="lazy" src="covers/32.jpg" alt="">
+        <span>PDF · 21 стр. · 1,2 МБ</span>
+        <h2>П.А.Ойунский и И.Д.Баланов: на истоке становления физической культуры ЯАССР</h2>
+      </a>
+    </article>
+    <article data-format="pdf">
+      <a target="_blank" rel="noopener noreferrer" href="../../vir-vistavki/музей/Operatsiya-Bagration.pdf">
+        <img loading="lazy" src="covers/33.jpg" alt="">
+        <span>PDF · 30 стр. · 73,6 МБ</span>
+        <h2>80-летию операции «Багратион»</h2>
+      </a>
+    </article>
+    <article data-format="pdf">
+      <a target="_blank" rel="noopener noreferrer" href="../../vir-vistavki/музей/P.A.Romanov-pervyj-yakutskij-genetik.pdf">
+        <img loading="lazy" src="covers/34.jpg" alt="">
+        <span>PDF · 24 стр. · 3,1 МБ</span>
+        <h2>Дом-музей «Якутская ссылка» или «Романовка»…</h2>
+      </a>
+    </article>
+    <article data-format="pdf">
+      <a target="_blank" rel="noopener noreferrer" href="../../vir-vistavki/музей/Petr-Pervyj.pdf">
+        <img loading="lazy" src="covers/35.jpg" alt="">
+        <span>PDF · 16 стр. · 1,2 МБ</span>
+        <h2>Петр 1 Великий (1672 – 1725)</h2>
+      </a>
+    </article>
+    <article data-format="pdf">
+      <a target="_blank" rel="noopener noreferrer" href="../../vir-vistavki/музей/Pobeda-na-dalnem-vostoke.pdf">
+        <img loading="lazy" src="covers/36.jpg" alt="">
+        <span>PDF · 18 стр. · 5,9 МБ</span>
+        <h2>Победа на Дальнем Востоке</h2>
+      </a>
+    </article>
+    <article data-format="pdf">
+      <a target="_blank" rel="noopener noreferrer" href="../../vir-vistavki/музей/Polnaya-virtualnaya-vystavka.P.L.KAZARYAN-dop.pdf">
+        <img loading="lazy" src="covers/37.jpg" alt="">
+        <span>PDF · 40 стр. · 5,6 МБ</span>
+        <h2>Виртуальная выставка «Профессор Павел Левонович Казарян: ученый, исследователь, наставник»</h2>
+      </a>
+    </article>
+    <article data-format="pdf">
+      <a target="_blank" rel="noopener noreferrer" href="../../vir-vistavki/музей/Prezentatsiya-Burnashov-R.A..pdf">
+        <img loading="lazy" src="covers/38.jpg" alt="">
+        <span>PDF · 51 стр. · 3,9 МБ</span>
+        <h2>ВИРТУАЛЬНАЯ ВЫСТАВКА «ҮЛЭТЭ, ОЛОҔО БҮГҮҤҤҮ КҮҤҤЭ САЛҔАНАР», ПОСВЯЩЕННАЯ 75-ЛЕТИЮ СО ДНЯ РОЖДЕНИЯ РОБЕРТА АНДРЕЕВИЧА БУРНАШЕВА</h2>
+      </a>
+    </article>
+    <article data-format="pdf">
+      <a target="_blank" rel="noopener noreferrer" href="../../vir-vistavki/музей/Prezentatsiya-Desyatkin-T.G.2.pdf">
+        <img loading="lazy" src="covers/39.jpg" alt="">
+        <span>PDF · 82 стр. · 19,6 МБ</span>
+        <h2>ВИРТУАЛЬНАЯ ВЫСТАВКА «ЗОЛОТО, АЛМАЗЫ И ЕГО ЖИЗНЬ», ПОСВЯЩЕННАЯ 95-ЛЕТИЮ СО ДНЯ РОЖДЕНИЯ ТАРАСА ГАВРИЛОВИЧА ДЕСЯТКИНА</h2>
+      </a>
+    </article>
+    <article data-format="pdf">
+      <a target="_blank" rel="noopener noreferrer" href="../../vir-vistavki/музей/Prezentatsiya-dlya-Uroka-Gosudarstvennosti-2022.pdf">
+        <img loading="lazy" src="covers/40.jpg" alt="">
+        <span>PDF · 22 стр. · 1,6 МБ</span>
+        <h2>ВИРТУАЛЬНАЯ ВЫСТАВКА «УРОК ГОСУДАРСТВЕННОСТИ РЕСПУБЛИКИ САХА (ЯКУТИЯ)», посвященная 100-летию образования республики, 85-летию Первого Президента Республики Саха (Якутия) М.Е. Николаева</h2>
+      </a>
+    </article>
+    <article data-format="pdf">
+      <a target="_blank" rel="noopener noreferrer" href="../../vir-vistavki/музей/Prezentatsiya-Grigoreva-L.N.pdf">
+        <img loading="lazy" src="covers/41.jpg" alt="">
+        <span>PDF · 91 стр. · 8,7 МБ</span>
+        <h2>ВИРТУАЛЬНАЯ ВЫСТАВКА «СИЛЬНАЯ ЖЕНЩИНА – СИЛЬНАЯ РЕСПУБЛИКА (ТОҤ БУОРУ ТОБУЛУ ҮҮНЭН ТАКХСЫБЫТ СИБЭККИ)» К 85-ЛЕТИЮ ЛЮЛИИ НИКОЛАЕВНЫ ГРИГОРЬЕВОЙ</h2>
+      </a>
+    </article>
+    <article data-format="pdf">
+      <a target="_blank" rel="noopener noreferrer" href="../../vir-vistavki/музей/Prezentatsiya-I.V.-Konstantinov-redakt.pdf">
+        <img loading="lazy" src="covers/42.jpg" alt="">
+        <span>PDF · 24 стр. · 2,5 МБ</span>
+        <h2>Виртуальная выставка к 90-летию со дня рождения</h2>
+      </a>
+    </article>
+    <article data-format="pdf">
+      <a target="_blank" rel="noopener noreferrer" href="../../vir-vistavki/музей/Prezentatsiya-K.V.-Rastorguev.pdf">
+        <img loading="lazy" src="covers/43.jpg" alt="">
+        <span>PDF · 50 стр. · 12,2 МБ</span>
+        <h2>ВИРТУАЛЬНАЯ ВЫСТАВКА «ПОМНИМ С ЛЮБОВЬЮ», ПОСВЯЩЕННАЯ 75-ЛЕТИЮ СО ДНЯ РОЖДЕНИЯ КОНСТАНТИНА ВАСИЛЬЕВИЧА РАСТОРГУЕВА</h2>
+      </a>
+    </article>
+    <article data-format="pdf">
+      <a target="_blank" rel="noopener noreferrer" href="../../vir-vistavki/музей/Prezentatsiya-Microsoft-PowerPoint.pdf">
+        <img loading="lazy" src="covers/44.jpg" alt="">
+        <span>PDF · 46 стр. · 5,7 МБ</span>
+        <h2>ВИРТУАЛЬНАЯ ВЫСТАВКА «ВЫДАЮЩИЙСЯ ИССЛЕДОВАТЕЛЬ ИСТОРИИ СЕВЕРО-ВОСТОКА АЗИИ», ПОСВЯЩЕННАЯ 110-ЛЕТИЮ СО ДНЯ РОЖДЕНИЯ ФЕДОТА ГРИГОРЬЕВИЧА САФРОНОВА</h2>
+      </a>
+    </article>
+    <article data-format="pdf">
+      <a target="_blank" rel="noopener noreferrer" href="../../vir-vistavki/музей/Prezentatsiya-MNA-I.pdf">
+        <img loading="lazy" src="covers/45.jpg" alt="">
+        <span>PDF · 37 стр. · 2,8 МБ</span>
+        <h2>К 160-летию со дня рождения автора и исполнительницы якутского эпоса Олонхо, фольклориста, этнографа Марии Николаевны Андросовой-Ионовой</h2>
+      </a>
+    </article>
+    <article data-format="pdf">
+      <a target="_blank" rel="noopener noreferrer" href="../../vir-vistavki/музей/Prezentatsiya-Tyungyuryadov-Z.T.pdf">
+        <img loading="lazy" src="covers/46.jpg" alt="">
+        <span>PDF · 22 стр. · 1,1 МБ</span>
+        <h2>Саха интеллигенциятын чаҕылхай бэрэстэбиитэлэ</h2>
+      </a>
+    </article>
+    <article data-format="pdf">
+      <a target="_blank" rel="noopener noreferrer" href="../../vir-vistavki/музей/Prezentatsiya1.pdf">
+        <img loading="lazy" src="covers/47.jpg" alt="">
+        <span>PDF · 110 стр. · 12,5 МБ</span>
+        <h2>ВИРТУАЛЬНАЯ ВЫСТАВКА «Ю.Н. ПРОКОПЬЕВ: ПРИНЦИПАМ СВОИМ НЕ ИЗМЕНИЛ», ПОСВЯЩЕННАЯ 90-ЛЕТИЮ СО ДНЯ РОЖДЕНИЯ ЮРИЯ НИКОЛАЕВИЧА ПРОКОПЬЕВА</h2>
+      </a>
+    </article>
+    <article data-format="pdf">
+      <a target="_blank" rel="noopener noreferrer" href="../../vir-vistavki/музей/Rozhdennyj-dlya-schastya-naroda.pdf">
+        <img loading="lazy" src="covers/48.jpg" alt="">
+        <span>PDF · 88 стр. · 14,8 МБ</span>
+        <h2>Рожденный для счастья народа</h2>
+      </a>
+    </article>
+    <article data-format="pdf">
+      <a target="_blank" rel="noopener noreferrer" href="../../vir-vistavki/музей/S.A.Novgorodov.pdf">
+        <img loading="lazy" src="covers/49.jpg" alt="">
+        <span>PDF · 26 стр. · 1,5 МБ</span>
+        <h2>К 130-летию со дня рождения Семена Андреевича Новгородова и ко Дню родного языка</h2>
+      </a>
+    </article>
+    <article data-format="pdf">
+      <a target="_blank" rel="noopener noreferrer" href="../../vir-vistavki/музей/SHepeleva-N.S.3.pdf">
+        <img loading="lazy" src="covers/50.jpg" alt="">
+        <span>PDF · 112 стр. · 8,3 МБ</span>
+        <h2>ВИРТУАЛЬНАЯ ВЫСТАВКА «ЭРЭЛЧЭЭНЭ ДОҔОРУМ», ПОСВЯЩЕННАЯ 100-ЛЕТИЮ СО ДНЯ РОЖДЕНИЯ НАДЕЖДЫ СЕМЕНОВНЫ ШЕПЕЛЁВОЙ</h2>
+      </a>
+    </article>
+    <article data-format="pdf">
+      <a target="_blank" rel="noopener noreferrer" href="../../vir-vistavki/музей/Slajd-Aldan.pdf">
+        <img loading="lazy" src="covers/51.jpg" alt="">
+        <span>PDF · 133 стр. · 11,6 МБ</span>
+        <h2>«ИЗ ИСТОРИИ РАЗВИТИЯ АЛДАНСКОЙ ЗОЛОТОЙ ПРОМЫШЛЕННОСТИ»</h2>
+      </a>
+    </article>
+    <article data-format="pdf">
+      <a target="_blank" rel="noopener noreferrer" href="../../vir-vistavki/музей/Snaryazhenie-krasnoarmejtsa-1941-i-1945-gg.-2018-g.pdf">
+        <img loading="lazy" src="covers/52.jpg" alt="">
+        <span>PDF · 31 стр. · 2,9 МБ</span>
+        <h2>Снаряжение красноармейца 1941 и 1945 гг.</h2>
+      </a>
+    </article>
+    <article data-format="pdf">
+      <a target="_blank" rel="noopener noreferrer" href="../../vir-vistavki/музей/Soyuz-yakutov-prezentatsiya.pdf">
+        <img loading="lazy" src="covers/53.jpg" alt="">
+        <span>PDF · 21 стр. · 3,8 МБ</span>
+        <h2>Союз якутов к 120-летию со дня создания</h2>
+      </a>
+    </article>
+    <article data-format="pdf">
+      <a target="_blank" rel="noopener noreferrer" href="../../vir-vistavki/музей/Stranitsy-zhizni-I.N.-Barahova.pdf">
+        <img loading="lazy" src="covers/54.jpg" alt="">
+        <span>PDF · 45 стр. · 7,5 МБ</span>
+        <h2>Страницы жизни И.Н. Барахова</h2>
+      </a>
+    </article>
+    <article data-format="pdf">
+      <a target="_blank" rel="noopener noreferrer" href="../../vir-vistavki/музей/Strelov.pdf">
+        <img loading="lazy" src="covers/55.jpg" alt="">
+        <span>PDF · 24 стр. · 1,9 МБ</span>
+        <h2>«Стрелов Е.Д.: известный и неизвестный»</h2>
+      </a>
+    </article>
+    <article data-format="pdf">
+      <a target="_blank" rel="noopener noreferrer" href="../../vir-vistavki/музей/svyatochnye-gadaniya.pdf">
+        <img loading="lazy" src="covers/56.jpg" alt="">
+        <span>PDF · 10 стр. · 0,5 МБ</span>
+        <h2>Святочные гадания</h2>
+      </a>
+    </article>
+    <article data-format="pdf">
+      <a target="_blank" rel="noopener noreferrer" href="../../vir-vistavki/музей/Tokijskij-protsess_compressed.pdf">
+        <img loading="lazy" src="covers/57.jpg" alt="">
+        <span>PDF · 4 стр. · 30,8 МБ</span>
+        <h2>Токийский процесс. Международный трибунал по-американски</h2>
+      </a>
+    </article>
+    <article data-format="pdf">
+      <a target="_blank" rel="noopener noreferrer" href="../../vir-vistavki/музей/Trudovoj-front-na-beregah-Arktiki.pdf">
+        <img loading="lazy" src="covers/58.jpg" alt="">
+        <span>PDF · 35 стр. · 3,9 МБ</span>
+        <h2>Трудовой фронт на берегах Арктики в годы Великой Отечественной войны</h2>
+      </a>
+    </article>
+    <article data-format="pdf">
+      <a target="_blank" rel="noopener noreferrer" href="../../vir-vistavki/музей/TSugel-2023.pdf">
+        <img loading="lazy" src="covers/59.jpg" alt="">
+        <span>PDF · 24 стр. · 2,0 МБ</span>
+        <h2>Виртуальная выставка “100 лет бракосочетанию МК.Аммосова и РИ.Цугель”</h2>
+      </a>
+    </article>
+    <article data-format="pdf">
+      <a target="_blank" rel="noopener noreferrer" href="../../vir-vistavki/музей/U-istokov-obrazovaniya-YAkutskoj-ASSR.pdf">
+        <img loading="lazy" src="covers/60.jpg" alt="">
+        <span>PDF · 18 стр. · 1,1 МБ</span>
+        <h2>У истоков образования Якутской АССР</h2>
+      </a>
+    </article>
+    <article data-format="pdf">
+      <a target="_blank" rel="noopener noreferrer" href="../../vir-vistavki/музей/Vasilev-Stepan-Vasilevich.pdf">
+        <img loading="lazy" src="covers/61.jpg" alt="">
+        <span>PDF · 17 стр. · 1,4 МБ</span>
+        <h2>Васильев Степан Васильевич “К 125-летию со дня рождения”</h2>
+      </a>
+    </article>
+    <article data-format="pdf">
+      <a target="_blank" rel="noopener noreferrer" href="../../vir-vistavki/музей/vhozhdenie-yakutii-v-sostav-rossii.pdf">
+        <img loading="lazy" src="covers/62.jpg" alt="">
+        <span>PDF · 27 стр. · 1,7 МБ</span>
+        <h2>Вхождение Якутиив состав Российского государства в XVII в.</h2>
+      </a>
+    </article>
+    <article data-format="pdf">
+      <a target="_blank" rel="noopener noreferrer" href="../../vir-vistavki/музей/Virt.vystavka-F.F.-Kornilovoj-Rakoshi.pdf">
+        <img loading="lazy" src="covers/63.jpg" alt="">
+        <span>PDF · 60 стр. · 4,5 МБ</span>
+        <h2>ВИРТУАЛЬНАЯ ВЫСТАВКА «ИЗ ВЕНГРИИ С ЛЮБОВЬЮ», ПОСВЯЩЕННАЯ 120-ЛЕТИЮ СО ДНЯ РОЖДЕНИЯ ФЕОДОРЫ ФЕДОРОВНЫ КОРНИЛОВОЙ – РАКОШИ</h2>
+      </a>
+    </article>
+    <article data-format="pdf">
+      <a target="_blank" rel="noopener noreferrer" href="../../vir-vistavki/музей/Virtualnaya-vystavka-k-80-letiyu-B.F.Neustroeva-Mandar-Uus-2025.pdf">
+        <img loading="lazy" src="covers/64.jpg" alt="">
+        <span>PDF · 12 стр. · 0,7 МБ</span>
+        <h2>«По благословеню Суорун Омоллоона»</h2>
+      </a>
+    </article>
+    <article data-format="pdf">
+      <a target="_blank" rel="noopener noreferrer" href="../../vir-vistavki/музей/Virtualnaya-vystavka-K.M.-Mamontov-1.pdf">
+        <img loading="lazy" src="covers/65.jpg" alt="">
+        <span>PDF · 38 стр. · 2,2 МБ</span>
+        <h2>ВИРТУАЛЬНАЯ ВЫСТАВКА «АЛГЫСТААХ ААТТААХ МУОСЧУТ»</h2>
+      </a>
+    </article>
+    <article data-format="pdf">
+      <a target="_blank" rel="noopener noreferrer" href="../../vir-vistavki/музей/virtualnaya-vystavka-yolochnye-igrushki-1.pdf">
+        <img loading="lazy" src="covers/66.jpg" alt="">
+        <span>PDF · 12 стр. · 1,5 МБ</span>
+        <h2>Выставка старинных ёлочных игрушек «Игрушки из бабушкиного сундука»</h2>
+      </a>
+    </article>
+    <article data-format="pdf">
+      <a target="_blank" rel="noopener noreferrer" href="../../vir-vistavki/музей/virtvystavka-maak-2026.pdf">
+        <img loading="lazy" src="covers/67.jpg" alt="">
+        <span>PDF · 15 стр. · 1,3 МБ</span>
+        <h2>Компас Ричарда Карловича Маака: Вилюйский округ</h2>
+      </a>
+    </article>
+    <article data-format="pdf">
+      <a target="_blank" rel="noopener noreferrer" href="../../vir-vistavki/музей/VO-BLAGO-NARODA.pdf">
+        <img loading="lazy" src="covers/68.jpg" alt="">
+        <span>PDF · 22 стр. · 2,0 МБ</span>
+        <h2>«ВО БЛАГО НАРОДА»</h2>
+      </a>
+    </article>
+    <article data-format="pdf">
+      <a target="_blank" rel="noopener noreferrer" href="../../vir-vistavki/музей/Voiny-yakutyane-v-Vostochno-prusskoj-operatsii-1945.pdf">
+        <img loading="lazy" src="covers/69.jpg" alt="">
+        <span>PDF · 12 стр. · 3,0 МБ</span>
+        <h2>Воины-якутяне –участники взятия Кёнигсберга, 1945г.</h2>
+      </a>
+    </article>
+    <article data-format="pdf">
+      <a target="_blank" rel="noopener noreferrer" href="../../vir-vistavki/музей/VOV-Hatyryk.pdf">
+        <img loading="lazy" src="covers/70.jpg" alt="">
+        <span>PDF · 29 стр. · 0,9 МБ</span>
+        <h2>ХРОНИКА ПОБЕДЫ ОДНОГО СЕЛА…</h2>
+      </a>
+    </article>
+    <article data-format="pdf">
+      <a target="_blank" rel="noopener noreferrer" href="../../vir-vistavki/музей/Vperedi-byla-Pobeda.pdf">
+        <img loading="lazy" src="covers/71.jpg" alt="">
+        <span>PDF · 50 стр. · 2,7 МБ</span>
+        <h2>Впереди была Победа!</h2>
+      </a>
+    </article>
+    <article data-format="pdf">
+      <a target="_blank" rel="noopener noreferrer" href="../../vir-vistavki/музей/Vstavaj-strana-ogromnaya.pdf">
+        <img loading="lazy" src="covers/72.jpg" alt="">
+        <span>PDF · 20 стр. · 2,1 МБ</span>
+        <h2>Вставай, страна огромная…</h2>
+      </a>
+    </article>
+    <article data-format="pdf">
+      <a target="_blank" rel="noopener noreferrer" href="../../vir-vistavki/музей/Vystavka-Obrazovanie-YAkutskoj-ASSR-.pdf">
+        <img loading="lazy" src="covers/73.jpg" alt="">
+        <span>PDF · 22 стр. · 1,3 МБ</span>
+        <h2>Образование Якутской АССР</h2>
+      </a>
+    </article>
+    <article data-format="pdf">
+      <a target="_blank" rel="noopener noreferrer" href="../../vir-vistavki/музей/Vystavka-TSena-Pobedy.pdf">
+        <img loading="lazy" src="covers/74.jpg" alt="">
+        <span>PDF · 15 стр. · 1,0 МБ</span>
+        <h2>Цена Победы</h2>
+      </a>
+    </article>
+    <article data-format="pdf">
+      <a target="_blank" rel="noopener noreferrer" href="../../vir-vistavki/музей/Vystavka-YAkutskij-muzej.pdf">
+        <img loading="lazy" src="covers/75.jpg" alt="">
+        <span>PDF · 39 стр. · 0,9 МБ</span>
+        <h2>ЖИЗНЬ И БЫТ ЯКУТОВ В XVI-XVII ВВ.</h2>
+      </a>
+    </article>
+    <article data-format="pdf">
+      <a target="_blank" rel="noopener noreferrer" href="../../vir-vistavki/музей/Vystavka.-Aelita-MaksimovnaAmmosova.pdf">
+        <img loading="lazy" src="covers/76.jpg" alt="">
+        <span>PDF · 25 стр. · 0,9 МБ</span>
+        <h2>АЭЛИТА АММОСОВА 100 лет со дня рождения</h2>
+      </a>
+    </article>
+    <article data-format="pdf">
+      <a target="_blank" rel="noopener noreferrer" href="../../vir-vistavki/музей/Vystavka.-Larionov.pdf">
+        <img loading="lazy" src="covers/77.jpg" alt="">
+        <span>PDF · 35 стр. · 2,6 МБ</span>
+        <h2>Дьолум диэн республика, норуот туһугар үлэлээбитим</h2>
+      </a>
+    </article>
+    <article data-format="pdf">
+      <a target="_blank" rel="noopener noreferrer" href="../../vir-vistavki/музей/Vystavka.-Pryadeznikov-I.N..pdf">
+        <img loading="lazy" src="covers/78.jpg" alt="">
+        <span>PDF · 28 стр. · 1,3 МБ</span>
+        <h2>Делегат XIII Всероссийского, IV Всесоюзного съездов, член Президиума ЯЦИК, ЦИК СССР и Совета национальностей: к 135-летию со дня рождения государственного и общественного деятеля Ильи Николаевича Прядезникова</h2>
+      </a>
+    </article>
+    <article data-format="pdf">
+      <a target="_blank" rel="noopener noreferrer" href="../../vir-vistavki/музей/yakutmuseum.pdf">
+        <img loading="lazy" src="covers/79.jpg" alt="">
+        <span>PDF · 31 стр. · 2,4 МБ</span>
+        <h2>Емельян Ярославский и якутская молодежь</h2>
+      </a>
+    </article>
+    <article data-format="pdf">
+      <a target="_blank" rel="noopener noreferrer" href="../../vir-vistavki/музей/YAkutskaya-lajka.pdf">
+        <img loading="lazy" src="covers/80.jpg" alt="">
+        <span>PDF · 16 стр. · 0,8 МБ</span>
+        <h2>Якутская лайка</h2>
+      </a>
+    </article>
+    <article data-format="pdf">
+      <a target="_blank" rel="noopener noreferrer" href="../../vir-vistavki/музей/YAkutskaya-natsionalnaya-voennaya-shkola.pdf">
+        <img loading="lazy" src="covers/81.jpg" alt="">
+        <span>PDF · 97 стр. · 5,1 МБ</span>
+        <h2>Якутская национальная военная школа</h2>
+      </a>
+    </article>
+    <article data-format="pdf">
+      <a target="_blank" rel="noopener noreferrer" href="../../vir-vistavki/музей/YAkutskij-bukvar-V.pdf">
+        <img loading="lazy" src="covers/82.jpg" alt="">
+        <span>PDF · 16 стр. · 1,0 МБ</span>
+        <h2>В.М. Ионов и якутский букварь</h2>
+      </a>
+    </article>
+    <article data-format="pdf">
+      <a target="_blank" rel="noopener noreferrer" href="../../vir-vistavki/музей/YAkutyane-Geroi-Sovetskogo-Soyuza.-2018-g.pdf">
+        <img loading="lazy" src="covers/83.jpg" alt="">
+        <span>PDF · 28 стр. · 1,9 МБ</span>
+        <h2>Якутяне – Герои Советского Союза</h2>
+      </a>
+    </article>
+    <article data-format="pdf">
+      <a target="_blank" rel="noopener noreferrer" href="../../vir-vistavki/музей/YAkutyane-polnye-kavalery-ordena-Slavy.-2018-g.pdf">
+        <img loading="lazy" src="covers/84.jpg" alt="">
+        <span>PDF · 6 стр. · 0,5 МБ</span>
+        <h2>Якутяне – полные кавалеры ордена Славы</h2>
+      </a>
+    </article>
+    <article data-format="pdf">
+      <a target="_blank" rel="noopener noreferrer" href="../../vir-vistavki/музей/YAkutyane-uchastniki-osvobozhdeniya-Pravoberezhnoj-Ukrainy-Moldavii-Belorussii-i-Pribaltiki.pdf">
+        <img loading="lazy" src="covers/85.jpg" alt="">
+        <span>PDF · 33 стр. · 1,9 МБ</span>
+        <h2>Якутяне – участники освобождения Правобережной Украины, Молдавии, Белоруссии и Прибалтики</h2>
+      </a>
+    </article>
+    <article data-format="pdf">
+      <a target="_blank" rel="noopener noreferrer" href="../../vir-vistavki/музей/YAkutyane-zashhitniki-Leningrada.pdf">
+        <img loading="lazy" src="covers/87.jpg" alt="">
+        <span>PDF · 58 стр. · 7,8 МБ</span>
+        <h2>Якутяне – защитники Ленинграда</h2>
+      </a><a class="alternate" target="_blank" rel="noopener noreferrer" href="../../vir-vistavki/музей/YAkutyane-zashhitniki-Leningrada%20(1).pdf">Другая версия · 3,5 МБ</a>
+    </article>
+    <article data-format="pdf">
+      <a target="_blank" rel="noopener noreferrer" href="../../vir-vistavki/музей/YARKM-v-gody-VOV.pdf">
+        <img loading="lazy" src="covers/88.jpg" alt="">
+        <span>PDF · 30 стр. · 1,0 МБ</span>
+        <h2>ЯРКМ в годы ВОВ</h2>
+      </a>
+    </article>
+    <article data-format="pdf">
+      <a target="_blank" rel="noopener noreferrer" href="../../vir-vistavki/музей/zhenshhiny-frontoviki.pdf">
+        <img loading="lazy" src="covers/89.jpg" alt="">
+        <span>PDF · 26 стр. · 0,9 МБ</span>
+        <h2>Женщины-фронтовики</h2>
+      </a>
+    </article>
+    <article data-format="pdf">
+      <a target="_blank" rel="noopener noreferrer" href="../../vir-vistavki/музей/ZHENSHHINY-HHv.pdf">
+        <img loading="lazy" src="covers/90.jpg" alt="">
+        <span>PDF · 21 стр. · 3,6 МБ</span>
+        <h2>Из истории женского движения Якутии начала ХХ в.</h2>
+      </a>
+    </article>
+    <article data-format="video">
+      <a target="_blank" rel="noopener noreferrer" href="https://rutube.ru/video/29f6b42810ae0e5333db6a2dcbf88392/">
+        <span>Rutube ↗</span>
+        <h2>“ДЬИЭТЭЭҔИ КЫЛААТ” куйаар ситиминэн быыстапка</h2>
+      </a>
+    </article>
+    <article data-format="video">
+      <a target="_blank" rel="noopener noreferrer" href="https://rutube.ru/video/cd4595ecd950b91a4757dc7c5c620d70/">
+        <span>Rutube ↗</span>
+        <h2>Быыстапка “Омуктар олохторо” сурунаалга И.Барахов ыстатыйалара”</h2>
+      </a>
+    </article>
+    <article data-format="video">
+      <a target="_blank" rel="noopener noreferrer" href="https://rutube.ru/video/755084b2241c3263df89906dfcd5a53b/">
+        <span>Rutube ↗</span>
+        <h2>Виртуальная выставка “Бастакы снайпер”</h2>
+      </a>
+    </article>
+    <article data-format="video">
+      <a target="_blank" rel="noopener noreferrer" href="https://rutube.ru/video/6b10f81db5b0c73b5374be65c1f7c57b/">
+        <span>Rutube ↗</span>
+        <h2>Виртуальная выставка по письмам Героя Советского союза Федора Кузьмича Попова “Суруйда Суэдэр Боппуок”</h2>
+      </a>
+    </article>
+    <article data-format="video">
+      <a target="_blank" rel="noopener noreferrer" href="https://rutube.ru/video/e58b7fb03b9075aea8b92498c2bbab76/">
+        <span>Rutube ↗</span>
+        <h2>Былатыан Ойуунускай – сахалартан бастакы тыл луохтуура</h2>
+      </a>
+    </article>
+    <article data-format="video">
+      <a target="_blank" rel="noopener noreferrer" href="https://rutube.ru/video/8408f2f29248d4805e9de9cd50e9283d/">
+        <span>Rutube ↗</span>
+        <h2>«Деятельность, посвященная музею»</h2>
+      </a>
+    </article>
+    <article data-format="video">
+      <a target="_blank" rel="noopener noreferrer" href="https://rutube.ru/video/0cd8d78d8c34c6d4fec4a613d679fd5e/">
+        <span>Rutube ↗</span>
+        <h2>Блокадница Ленинграда Вера Васильевна Данилова</h2>
+      </a>
+    </article>
+    <article data-format="video">
+      <a target="_blank" rel="noopener noreferrer" href="https://rutube.ru/video/2f3b9b40a2b109a13a0953478b2a7f0c/">
+        <span>Rutube ↗</span>
+        <h2>«СТРАНИЦЫ ИСТОРИИ ИГР «ДЕТИ АЗИИ»</h2>
+      </a>
+    </article>
+    <article data-format="video">
+      <a target="_blank" rel="noopener noreferrer" href="https://rutube.ru/video/51b25252f6406eb8f1211ab62768cdc4/">
+        <span>Rutube ↗</span>
+        <h2>«ЫРААХ ЫЛЛЫК ЫЫРЫНАН, ААСПЫТ ҮЙЭ ААРТЫКТАРЫНАН»</h2>
+      </a>
+    </article>
+    <article data-format="video">
+      <a target="_blank" rel="noopener noreferrer" href="https://rutube.ru/video/3c8e0e5cacdb57ca6e10c1ba21589687/">
+        <span>Rutube ↗</span>
+        <h2>Стерх – Grus leugeranus – Кыталык</h2>
+      </a>
+    </article>
+    <article data-format="video">
+      <a target="_blank" rel="noopener noreferrer" href="https://rutube.ru/video/64c7f842524d95881ea15fbca5a22e87/">
+        <span>Rutube ↗</span>
+        <h2>Стерх – Grus leugeranus – Кыталык</h2>
+      </a>
+    </article>
+    <article data-format="video">
+      <a target="_blank" rel="noopener noreferrer" href="https://rutube.ru/video/675d302ac485eb0f033bbbede9f8e7ff/">
+        <span>Rutube ↗</span>
+        <h2>Потомки повторяют путь дедов</h2>
+      </a>
+    </article>
+    <article data-format="video">
+      <a target="_blank" rel="noopener noreferrer" href="https://rutube.ru/video/243e5856781721a9d388256a5182bf40/">
+        <span>Rutube ↗</span>
+        <h2>Yйэтитээччилэр</h2>
+      </a>
+    </article>
+    <article data-format="video">
+      <a target="_blank" rel="noopener noreferrer" href="https://rutube.ru/video/f8db43a0eff2f4f9733535626916b58f/">
+        <span>Rutube ↗</span>
+        <h2>Виртуальная выставка к 80-летию Василия Васильевича Колмогорова</h2>
+      </a>
+    </article>
+    <article data-format="video">
+      <a target="_blank" rel="noopener noreferrer" href="https://rutube.ru/video/d674e2bd721675cce6c3601043dc85ef/">
+        <span>Rutube ↗</span>
+        <h2>“Михаил Ефимович Николаев – первый Президент Республики Саха”</h2>
+      </a>
+    </article>
+    <article data-format="video">
+      <a target="_blank" rel="noopener noreferrer" href="https://rutube.ru/video/5f0e6e73745136ed66156080fdb3c322/">
+        <span>Rutube ↗</span>
+        <h2>Виртуальная экскурсия по Республиканскому музею истории государственности РС(Я) им. М.К. Аммосова</h2>
+      </a>
+    </article>
+    <article data-format="video">
+      <a target="_blank" rel="noopener noreferrer" href="https://rutube.ru/video/ad4603b61ced62ab6b0f8cf868af90f5/">
+        <span>Rutube ↗</span>
+        <h2>“Якутия и космос”</h2>
+      </a>
+    </article>
+    <article data-format="video">
+      <a target="_blank" rel="noopener noreferrer" href="https://rutube.ru/video/82ba67b90efcad690cf8cdc2342507d2/">
+        <span>Rutube ↗</span>
+        <h2>«Мы против коррупции»</h2>
+      </a>
+    </article>
+    <article data-format="video">
+      <a target="_blank" rel="noopener noreferrer" href="https://rutube.ru/video/d7b010bfce87fc72137d8b45008cf1fb/">
+        <span>Rutube ↗</span>
+        <h2>«27 сентября – День Государственности Республики Саха (Якутия)»</h2>
+      </a>
+    </article>
+    <article data-format="video">
+      <a target="_blank" rel="noopener noreferrer" href="https://rutube.ru/video/006bc6505dfcd309aaa4d699dc38e28a/">
+        <span>Rutube ↗</span>
+        <h2>Видеозапись № 20</h2>
+      </a>
+    </article>
+    <article data-format="video">
+      <a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v=122CEyXUlNE">
+        <span>YouTube ↗</span>
+        <h2>«…сей чин – яко око наше и стряпчий о делах государственных…»</h2>
+      </a>
+    </article>
+    <article data-format="video">
+      <a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v=Slcd-dwoHRU">
+        <span>YouTube ↗</span>
+        <h2>Онлайн – фотовыставка “Моя республика”</h2>
+      </a>
+    </article>
+    <article data-format="video">
+      <a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v=2pDw2f9dwqQ">
+        <span>YouTube ↗</span>
+        <h2>Видеозапись № 23</h2>
+      </a>
+    </article>
+    <article data-format="video">
+      <a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v=LSrrZphrPQo">
+        <span>YouTube ↗</span>
+        <h2>Видеозапись № 24</h2>
+      </a>
+    </article>
+    <article data-format="video">
+      <a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v=-Dacmwbi674">
+        <span>YouTube ↗</span>
+        <h2>Видеозапись № 25</h2>
+      </a>
+    </article>
+    <article data-format="video">
+      <a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v=D32ji9inuiU">
+        <span>YouTube ↗</span>
+        <h2>Видеозапись № 26</h2>
+      </a>
+    </article>
+    <article data-format="video">
+      <a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v=qI2cF9ma-l8">
+        <span>YouTube ↗</span>
+        <h2>Видеозапись № 27</h2>
+      </a>
+    </article>
+    <article data-format="video">
+      <a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v=P9kjkKGuGlA">
+        <span>YouTube ↗</span>
+        <h2>Видеозапись № 28</h2>
+      </a>
+    </article>
+    <article data-format="video">
+      <a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v=sMBpxb81lYY">
+        <span>YouTube ↗</span>
+        <h2>Видеозапись № 29</h2>
+      </a>
+    </article>
+    <article data-format="video">
+      <a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v=y0i-4MoFGXU">
+        <span>YouTube ↗</span>
+        <h2>Видеозапись № 30</h2>
+      </a>
+    </article>
+    <article data-format="video">
+      <a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v=pLx0acD0vv0">
+        <span>YouTube ↗</span>
+        <h2>Видеозапись № 31</h2>
+      </a>
+    </article>
+    <article data-format="video">
+      <a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v=SpvwiDoaki0">
+        <span>YouTube ↗</span>
+        <h2>Видеозапись № 32</h2>
+      </a>
+    </article>
+    <article data-format="video">
+      <a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v=Wih8yzS-pDM">
+        <span>YouTube ↗</span>
+        <h2>Видеозапись № 33</h2>
+      </a>
+    </article>
+    <article data-format="video">
+      <a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v=0aHi91zY4HA">
+        <span>YouTube ↗</span>
+        <h2>Видеозапись № 34</h2>
+      </a>
+    </article>
+    <article data-format="video">
+      <a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v=3bsMCh7sY6s">
+        <span>YouTube ↗</span>
+        <h2>Выставка «Сибирь многоликая», посвященная Дню государственности Республики Саха (Якутия)</h2>
+      </a>
+    </article>
+    <article data-format="video">
+      <a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v=7TOLhopCpac">
+        <span>YouTube ↗</span>
+        <h2>«История экспозиции Якутского музея»</h2>
+      </a>
+    </article>
+    <article data-format="video">
+      <a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v=ueGXsl8xI4o">
+        <span>YouTube ↗</span>
+        <h2>«Үрүҥ күн сырдыгын көрөөрү…»</h2>
+      </a>
+    </article>
+    <article data-format="video">
+      <a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v=T4oxjqVF4r0">
+        <span>YouTube ↗</span>
+        <h2>Якутия – XXI век</h2>
+      </a>
+    </article>
+    <article data-format="video">
+      <a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v=6yzhUE4gjdE">
+        <span>YouTube ↗</span>
+        <h2>“Мой дед защитник Родины”</h2>
+      </a>
+    </article>
+    <article data-format="video">
+      <a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v=lnr5FeXPF4w">
+        <span>YouTube ↗</span>
+        <h2>Фрегат Паллада как символ русского мира</h2>
+      </a>
+    </article>
+    <article data-format="video">
+      <a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v=Isy6PH6mP8k">
+        <span>YouTube ↗</span>
+        <h2>Якутяне – кавалеры ордена Александра Невского</h2>
+      </a>
+    </article>
+    <article data-format="video">
+      <a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v=M2zwMdgdnSk">
+        <span>YouTube ↗</span>
+        <h2>О первом синематографе Якутии Василия Приютова</h2>
+      </a>
+    </article>
+    <article data-format="video">
+      <a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v=EFa1bTL50V0">
+        <span>YouTube ↗</span>
+        <h2>Октябрьскай нэһилиэк сэрии сылларыгар</h2>
+      </a>
+    </article>
+    <article data-format="video">
+      <a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v=kCkqRc8YknY">
+        <span>YouTube ↗</span>
+        <h2>На службе родине</h2>
+      </a>
+    </article>
+    <article data-format="video">
+      <a target="_blank" rel="noopener noreferrer" href="https://rutube.ru/video/600b0963a39f8e8e19400c15467e238f/">
+        <span>Rutube ↗</span>
+        <h2>Виртуальная выставка “Ефимов Георгий Семенович”</h2>
+      </a>
+    </article>
+    <article data-format="video">
+      <a target="_blank" rel="noopener noreferrer" href="https://rutube.ru/video/32f8e20c8707782fe759d758cae47864/">
+        <span>Rutube ↗</span>
+        <h2>Избранные народом Таттинцы</h2>
+      </a>
+    </article>
+    <article data-format="video">
+      <a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v=9sqBsnGSEbg">
+        <span>YouTube ↗</span>
+        <h2>Война и мир в письмах учителя Егорова Н.В.</h2>
+      </a>
+    </article>
+    <article data-format="video">
+      <a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v=RTgb0s62Xz8">
+        <span>YouTube ↗</span>
+        <h2>Ко Дню России и к 130-летию дома Федота Романова историческая реконструкция «Романовка»</h2>
+      </a>
+    </article>
+  </div>
+  <button id="more" hidden>Показать ещё</button>
+  <dialog id="gallery" aria-labelledby="gallery-title">
+    <div class="gallery-bar">
+      <strong id="gallery-title"></strong>
+      <button id="close-gallery">Закрыть</button>
+    </div>
+    <div class="gallery-view" tabindex="0" role="region" aria-label="Изображение выставки">
+      <a target="_blank" rel="noopener noreferrer" id="original"><img alt=""></a>
+    </div>
+    <div class="gallery-bar">
+      <div class="gallery-buttons">
+        <button id="gallery-minus" aria-label="Уменьшить">−</button>
+        <button id="gallery-fit" title="Вписать изображение в окно" aria-label="Сбросить масштаб">100%</button>
+        <button id="gallery-plus" aria-label="Увеличить">+</button>
+      </div>
+      <div class="gallery-buttons">
+        <button id="previous" aria-label="Предыдущий слайд">←</button>
+        <span aria-live="polite"></span>
+        <button id="next" aria-label="Следующий слайд">→</button>
+      </div>
+    </div>
+  </dialog>
+  <script type="module" src="catalog.js"></script>
+  <dialog id="pdf-reader" aria-labelledby="pdf-title">
+    <div class="pdf-panel">
+      <div class="pdf-heading">
+        <strong id="pdf-title"></strong>
+        <button type="button" id="pdf-close" autofocus>Закрыть</button>
+      </div>
+      <div class="pdf-view" tabindex="0" role="region" aria-label="Страница выставки">
+        <canvas role="img"></canvas>
+      </div>
+      <div class="pdf-controls">
+        <div>
+          <button id="pdf-prev" aria-label="Предыдущая страница">←</button>
+          <label><input id="pdf-page" type="number" min="1" value="1" aria-label="Номер страницы"> из <span id="pdf-count">…</span></label>
+          <button id="pdf-next" aria-label="Следующая страница">→</button>
+        </div>
+        <div>
+          <button id="pdf-minus" aria-label="Уменьшить">−</button>
+          <button id="pdf-fit" title="Вписать страницу в окно" aria-label="Вписать страницу в окно">100%</button>
+          <button id="pdf-plus" aria-label="Увеличить">+</button>
+        </div>
+        <button id="pdf-full">На весь экран</button>
+        <a id="pdf-download" download>Скачать PDF</a>
+      </div>
+      <div class="pdf-info">
+        <span role="status"></span>
+        <a id="pdf-open" target="_blank" rel="noopener">Открыть оригинал ↗</a>
+      </div>
+    </div>
+  </dialog>
+  <script type="module" src="reader.js"></script>
+</main>
+
+
+<script src="../../meowjs.js"></script>
+<script async src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-intro">
+      <div class="footer-brand">
+        <a class="footer-logo" href="../../glavnaya/glavnaya.html" aria-label="Якутский музей — на главную"><img src="../../announcements/лого%20в%20белом.png" alt=""></a>
+      </div>
+      <p class="footer-name">Государственное бюджетное учреждение культуры Республики Саха (Якутия) «Якутский государственный объединённый музей истории и культуры народов Севера им. Ем. Ярославского»</p>
+    </div>
+
+    <div class="footer-columns">
+      <div class="footer-brand">
+        <p class="footer-motto"><a href="../../glavnaya/glavnaya.html" aria-label="Первый музей Якутии — на главную">ПЕРВЫЙ МУЗЕЙ ЯКУТИИ</a></p>
+        <p>Тепло в холоде</p>
+      </div>
+      <div>
+        <h2 id="contacts">Время работы</h2>
+        <p>Вторник — воскресенье, <strong>10:00–17:00</strong></p>
+        <p class="footer-sanitary-day">Санитарный день — последний вторник месяца.</p>
+        <h2>Контакты</h2>
+        <address>
+          <p>677000, Республика Саха (Якутия),<br>г. Якутск, пр. Ленина, 5/2</p>
+          <a href="https://yandex.ru/maps/?text=Якутск%20проспект%20Ленина%205%2F2">Как добраться</a>
+          <a href="tel:+74112343527">Тел. (4112) 34 35 27</a>
+          <a href="tel:+74112425174">(4112) 42 51 74 <span>(для СМИ и посетителей)</span></a>
+          <a href="mailto:museum1887@mail.ru">museum1887@mail.ru</a>
+        </address>
+      </div>
+      <div class="footer-actions">
+        <h2>Посетителям</h2>
+        <a class="btn" href="../../pravila-poseshheniya/pravila-poseshheniya.html">Правила посещения музея</a>
+        <a class="btn" href="../../posetitelyam/posetitelyam.html">О билетах, льготах и услугах</a>
+        <a class="btn" href="../../voprosy/voprosy.html">Часто задаваемые вопросы</a>
+        <details class="footer-docs">
+          <summary class="btn">Прозрачный музей</summary>
+          <a href="../../corrup/protivodeystvie-korrupcii.html">Противодействие коррупции</a>
+          <a href="../../otsenka/nezavisimaya-otsenka.html">Независимая оценка качества</a>
+          <a href="../../gosudarstvennoe-zadanie/gosudarstvennoe-zadanie.html">Государственное задание и отчёт</a>
+          <a href="../../o-muzee/o-muzee.html#tab-anticorruption">Сведения о закупках</a>
+        </details>
+      </div>
+      <div>
+        <h2>Мы в сети</h2>
+        <div class="footer-social">
+          <a target="_blank" rel="noopener noreferrer" href="https://vk.com/yakutmuseum" aria-label="ВКонтакте" title="ВКонтакте">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 5h4c.4 4.7 2.4 7.7 5 8.4V5h3.8v4.8c2.4-.25 4.3-2.8 5-4.8h4a11 11 0 0 1-5.3 6.8A11 11 0 0 1 23.3 19H19c-.8-2.8-2.8-5.1-5.2-5.4V19C5.7 19 1.6 14 1 5Z"/></svg>
+          </a>
+          <a target="_blank" rel="noopener noreferrer" href="https://max.ru/id1435030820_gos" aria-label="MAX" title="MAX">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2a10 10 0 1 1-5 18.7L2 22l1-5A10 10 0 0 1 12 2Zm0 4a6 6 0 0 0-5.3 8.8L6.5 17l2.2-.3A6 6 0 1 0 12 6Z"/></svg>
+          </a>
+          <a target="_blank" rel="noopener noreferrer" href="https://rutube.ru/channel/25608786/" aria-label="Rutube" title="Rutube">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M3 6h11a5 5 0 0 1 1.6 9.7L21 21h-5l-5-5H7v5H3Zm4 3v4h7a2 2 0 1 0 0-4Z"/><circle cx="20" cy="4" r="2.5"/></svg>
+          </a>
+          <a target="_blank" rel="noopener noreferrer" href="https://ok.ru/group/70000000624645" aria-label="Одноклассники" title="Одноклассники">
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><circle cx="12" cy="6" r="4"/><path d="M5.5 13Q12 17 18.5 13M7 21l5-5 5 5"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-legal">
+      <p>Якутский музей является обладателем исключительных прав на все изображения интерьеров и музейных предметов из собрания Якутского музея, а также на все изображения и текстовую информацию, которые размещены на официальном сайте.</p>
+      <div class="footer-meta">
+        <span>© 1887–2026. Якутский музей</span>
+        <a class="footer-feedback" href="../../obratnaya-svyaz/obratnaya-svyaz.html">Обратная связь</a>
+        <a href="../../dokumenty/dokumenty.html#personal-data">Персональные данные</a>
+        <a href="../../dokumenty/dokumenty.html">Нормативные документы</a>
+        <a href="../../karta-sajta/karta-sajta.html">Карта сайта</a>
+        <span class="age-rating" aria-label="Для детей от пяти лет" role="img">5+</span>
+      </div>
+    </div>
+  </div>
+</footer>
+</body></html>

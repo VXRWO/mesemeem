@@ -1,2 +1,28 @@
 /* Shared site theme; section overrides can be added below. */
 @import url("../stylemeow.css");
+
+.ministry-page .wrapper.container { max-width: none; padding: 0; }
+.ministry-page .archive-index { margin-block: 12px 24px; }
+.ministry-page .archive-index summary { padding: 12px; cursor: pointer; }
+.ministry-page .left-menu { max-height: 45vh; overflow: auto; }
+.ministry-page .news {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(min(370px,100%),1fr));
+  gap: var(--card-gap);
+}
+.ministry-page .news-item-right {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  color: var(--slate);
+  font-size: 14px;
+}
+.ministry-page .news-item-title {
+  display: block;
+  margin-block: 12px;
+  font: 600 21px/1.35 var(--font);
+  color: var(--navy);
+  text-decoration: none;
+}
+.ministry-page .news-item-title:hover { text-decoration: underline; }

@@ -1,3 +1,29 @@
 @import url("../stylemeow.css");
 
 :root { --content-width: 900px; }
+
+.visitor-request {
+  display:grid;
+  gap:18px;
+  max-width:640px;
+  margin:32px auto;
+  padding:clamp(16px,4vw,36px);
+  border:1px solid var(--steel);
+  border-radius:16px;
+}
+.visitor-request :is(input[type=email],select,textarea,button) {
+  display:block;
+  width:100%;
+  min-width:0;
+  border:1px solid var(--slate);
+  border-radius:6px;
+  margin-top:6px;
+  padding:10px;
+  color:var(--navy);
+  background:white;
+  font:inherit;
+}
+.visitor-request label { min-width:0; }
+.visitor-request button { background:var(--navy);color:white; }
+.visitor-request [type=checkbox] { width:20px; height:20px; vertical-align:middle; }
+.visitor-request [role=status]:empty { display:none; }

@@ -64,12 +64,11 @@
   color: #222;
 }
 
-.museum-tab-panel>p {
-  text-indent: 28px;
+.museum-tab-panel > p {
   margin-top: 0;
   margin-bottom: 16px;
   line-height: 1.65;
-  text-align: justify;
+  text-align: start;
 }
 
 /* Списки документов */
